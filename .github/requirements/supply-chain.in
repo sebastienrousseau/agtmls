@@ -4,3 +4,6 @@
 pip-audit==2.10.1
 zizmor==1.33.1
 actionlint-py==1.7.12.25
+# filelock < 4.3.0 (via pip-audit's cachecontrol): CVE-2026-144333 and 29
+# related OSV advisories, fixed in 4.3.0.
+filelock>=4.3.0

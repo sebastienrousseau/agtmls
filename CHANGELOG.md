@@ -13,6 +13,9 @@ All notable changes to AgtMLS are recorded here.
   #169): coverage 7.17.3 -> 7.17.5, ruff 0.17.5 -> 0.17.6,
   cyclonedx-python-lib 11.12.0 -> 11.13.0, zizmor 1.32.0 -> 1.33.1, and
   the certifi floor in `twine.in` 2026.10.19 -> 2026.11.20.
+- filelock 4.2.10 -> 4.3.3 in the supply-chain tooling, with a
+  `>=4.3.0` floor in `supply-chain.in`: CVE-2026-144333 and the related
+  OSV advisories that failed the dependency-advisories job.
 
 ## 0.0.35 - 2026-11-17
 
