@@ -7,6 +7,13 @@ All notable changes to AgtMLS are recorded here.
 
 ## Unreleased
 
+### Dependencies
+
+- CI tooling, hash-pinned under `.github/requirements/` (Dependabot
+  #169): coverage 7.17.3 -> 7.17.5, ruff 0.17.5 -> 0.17.6,
+  cyclonedx-python-lib 11.12.0 -> 11.13.0, zizmor 1.32.0 -> 1.33.1, and
+  the certifi floor in `twine.in` 2026.10.19 -> 2026.11.20.
+
 ## 0.0.35 - 2026-11-17
 
 In lockstep with the AgtMLS family: from this release agtmls, agtmls-spec,

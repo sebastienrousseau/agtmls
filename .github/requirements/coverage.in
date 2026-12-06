@@ -1,4 +1,4 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-coverage==7.17.3
+coverage==7.17.5
 skills-ref==0.1.1
