@@ -7,6 +7,14 @@ All notable changes to AgtMLS are recorded here.
 
 ## Unreleased
 
+### Changed
+
+- `KEYS.asc` trusts the CachyOS workstation's signing key,
+  `SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`, so commits
+  and release tags signed there verify. Every key line now names the
+  GitHub noreply address instead of a personal one; existing tags still
+  verify.
+
 ### Dependencies
 
 - CI tooling, hash-pinned under `.github/requirements/` (Dependabot
