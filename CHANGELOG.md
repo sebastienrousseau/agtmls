@@ -14,6 +14,14 @@ All notable changes to AgtMLS are recorded here.
   and release tags signed there verify. Every key line now names the
   GitHub noreply address instead of a personal one; existing tags still
   verify.
+- Conduct reports go through the repository's private GitHub reporting
+  form instead of the noreply address, which cannot receive mail.
+
+### Fixed
+
+- `CITATION.cff` lists its licence as `[Apache-2.0, MIT]`, which CFF 1.2
+  accepts; the `Apache-2.0 OR MIT` expression failed schema validation.
+  The licence consistency check reads the list form.
 
 ### Dependencies
 
