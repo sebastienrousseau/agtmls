@@ -24,6 +24,14 @@ All notable changes to AgtMLS are recorded here.
 - filelock 4.2.10 -> 4.3.3 in the supply-chain tooling, with a
   `>=4.3.0` floor in `supply-chain.in`: CVE-2026-144333 and the related
   OSV advisories that failed the dependency-advisories job.
+- CI tooling regenerated with `compile.sh` (Dependabot #172): coverage
+  7.17.5 -> 7.18.0, cyclonedx-python-lib 11.13.0 -> 11.14.0, certifi
+  2026.10.23 -> 2026.11.20, and the transitive pins at their current
+  releases.
+- CI actions: ossf/scorecard-action 2.5.0 -> 2.6.0 (#164),
+  github/codeql-action 4.39.3 -> 4.39.5 (#167),
+  DavidAnson/markdownlint-cli2-action 25.0.0 -> 25.1.0 (#168),
+  step-security/harden-runner 2.22.4 -> 2.24.0 (#171).
 
 ## 0.0.35 - 2026-11-17
 
