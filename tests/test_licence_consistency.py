@@ -73,6 +73,13 @@ class ConsistencyTests(BrokenTreeCase):
         path.write_text(re.sub(r"(?m)^license:\n(  - .*\n)+", "license:\n  - MIT\n", text), encoding="utf-8")
         self.assert_fails(SCRIPT, "FAIL: CITATION.cff: license is 'MIT'")
 
+    def test_citation_list_that_ends_the_file_reads(self) -> None:
+        path = self.restore_later("CITATION.cff")
+        text = path.read_text(encoding="utf-8")
+        body = re.sub(r"(?m)^license:\n(  - .*\n)+", "", text)
+        path.write_text(f"{body}license:\n  - Apache-2.0\n  - MIT", encoding="utf-8")
+        self.assert_clean(SCRIPT)
+
     def test_citation_scalar_expression_still_reads(self) -> None:
         path = self.restore_later("CITATION.cff")
         text = path.read_text(encoding="utf-8")
