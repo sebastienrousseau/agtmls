@@ -9,7 +9,9 @@ grant does not apply to it, so this fails on a single drift. It reads:
 
 - every JSON file: any `license`, `licenseDeclared` or `licenseConcluded`
   string, and CycloneDX `licenses[].expression`;
-- `CITATION.cff`'s `license:` line.
+- `CITATION.cff`'s `license:` key. CFF 1.2 takes one SPDX identifier or a
+  list of them, and a list means the user may pick any one, so the list
+  `[Apache-2.0, MIT]` is how CFF writes `Apache-2.0 OR MIT`.
 
 SPDX headers and skill frontmatter are checked by
 validate-licence-headers.py against the same expression. Two things are
@@ -32,7 +34,8 @@ from _lib import licence  # noqa: E402  (scripts path first)
 SKIP_DIRS = {".git", "dist", "__pycache__", ".ruff_cache", ".agtmls", "node_modules", ".venv"}
 RECORDS = ("docs", "evidence")
 LABEL_KEYS = {"license", "licenseDeclared", "licenseConcluded"}
-CITATION_LICENSE = re.compile(r"^license:\s*(.+?)\s*$", re.MULTILINE)
+CITATION_LICENSE = re.compile(r"^license:[ \t]*(.*?)[ \t]*$", re.MULTILINE)
+CITATION_ITEM = re.compile(r"[ \t]*-[ \t]+(\S+?)[ \t]*$")
 
 
 def labels(value: object, where: str = ""):
@@ -92,14 +95,26 @@ def json_problems(path: Path, wanted: str) -> list[str]:
     ]
 
 
+def citation_list(rest: str) -> str:
+    """The `- id` items under a bare `license:` key, as one OR expression."""
+    items = []
+    for line in rest.splitlines()[1:]:
+        item = CITATION_ITEM.match(line)
+        if item is None:
+            break
+        items.append(item.group(1).strip("'\""))
+    return " OR ".join(items)
+
+
 def citation_problems(wanted: str) -> list[str]:
     path = ROOT / "CITATION.cff"
     if not path.is_file():
         return []
-    match = CITATION_LICENSE.search(path.read_text(encoding="utf-8"))
+    text = path.read_text(encoding="utf-8")
+    match = CITATION_LICENSE.search(text)
     if match is None:
         return ["CITATION.cff: no `license:` line"]
-    found = match.group(1).strip("'\"")
+    found = match.group(1).strip("'\"") or citation_list(text[match.end() :])
     return [] if found == wanted else [f"CITATION.cff: license is {found!r}, not {wanted!r}"]
 
 
