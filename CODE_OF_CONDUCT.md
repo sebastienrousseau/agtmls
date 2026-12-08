@@ -39,5 +39,8 @@ Examples of unacceptable behavior:
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the project maintainer at `sebastienrousseau@users.noreply.github.com`. All
-complaints will be reviewed and investigated promptly and fairly.
+reported privately to the project maintainer through GitHub's private
+reporting form,
+<https://github.com/sebastienrousseau/agtmls/security/advisories/new>; only
+the maintainer can read a report sent there. All complaints will be reviewed
+and investigated promptly and fairly.
