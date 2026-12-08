@@ -67,6 +67,18 @@ class ConsistencyTests(BrokenTreeCase):
         path.write_text(re.sub(r"(?m)^license:.*$", "license: MIT", text), encoding="utf-8")
         self.assert_fails(SCRIPT, "FAIL: CITATION.cff: license is 'MIT'")
 
+    def test_citation_list_that_names_only_mit_is_refused(self) -> None:
+        path = self.restore_later("CITATION.cff")
+        text = path.read_text(encoding="utf-8")
+        path.write_text(re.sub(r"(?m)^license:\n(  - .*\n)+", "license:\n  - MIT\n", text), encoding="utf-8")
+        self.assert_fails(SCRIPT, "FAIL: CITATION.cff: license is 'MIT'")
+
+    def test_citation_scalar_expression_still_reads(self) -> None:
+        path = self.restore_later("CITATION.cff")
+        text = path.read_text(encoding="utf-8")
+        path.write_text(re.sub(r"(?m)^license:\n(  - .*\n)+", f"license: {EXPRESSION}\n", text), encoding="utf-8")
+        self.assert_clean(SCRIPT)
+
     def test_recorded_evidence_is_left_as_recorded(self) -> None:
         """Agent transcripts quote what a fixture said at the time; they are records, not labels."""
         self.overwrite("docs/evidence/old-run.json", '{"license": "MIT"}\n')

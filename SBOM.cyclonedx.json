@@ -3746,7 +3746,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f2f0eaa20ca939048aac5a1809276aece5865eb21ce961efe76d934761574f38"
+          "content": "c0b1b55fac5bd33003398e75714d1e837a0b6ce116cf5067eb848a68257bd583"
         }
       ],
       "name": "scripts/validate-licence-consistency.py",
@@ -5509,7 +5509,7 @@
       "type": "application",
       "version": "0.0.35"
     },
-    "timestamp": "2026-11-17T11:42:37Z",
+    "timestamp": "2026-12-08T19:04:03Z",
     "tools": {
       "components": [
         {
