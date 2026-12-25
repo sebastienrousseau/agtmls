@@ -301,8 +301,8 @@ wheel ceiling, `checks (all)`.
 
 **Strong.** Zero runtime deps, committed `dependency-baseline.json` with
 SHA-256 hash verification (`scripts/check-dependencies.py`), `pip-audit` (PyPI
-+ OSV), `zizmor`, `actionlint`, CodeQL, `REUSE.toml` + `LICENSES/`, signed
-tags and `index.json`, Sigstore provenance, SPDX + CycloneDX schema
+and OSV), `zizmor`, `actionlint`, CodeQL, `REUSE.toml` and `LICENSES/`, signed
+tags and `index.json`, Sigstore provenance, SPDX and CycloneDX schema
 validation, remote alert/issue preflight (`--check-remote`), and 0 open alerts
 on `agtmls`.
 
