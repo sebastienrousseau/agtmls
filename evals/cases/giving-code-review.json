@@ -15,5 +15,9 @@
       "prompt": "raise line coverage to 98 percent",
       "owner": "noyalib-coverage-campaign"
     }
+  ],
+  "stay_quiet": [
+    "rename local variable x to count in utils.py",
+    "what port does HTTPS use by default"
   ]
 }

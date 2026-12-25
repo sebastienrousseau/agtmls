@@ -190,6 +190,22 @@ def _evolution_commands(sub) -> None:
     policy_cmd.add_argument("--publisher")
     policy_cmd.add_argument("--json", action="store_true")
 
+    fleet_cmd = sub.add_parser("fleet", help="run read-only audit, lockfile verify and licence checks across repositories")
+    fleet_cmd.add_argument("directory", type=Path)
+    fleet_cmd.add_argument("--format", choices=["text", "json", "sarif"], default="text")
+    fleet_cmd.add_argument("--strict", action="store_true")
+
+    claims_cmd = sub.add_parser("check-claims", help="verify session transcript claims against recorded tool outputs")
+    claims_cmd.add_argument("transcript", type=Path)
+    claims_cmd.add_argument("--json", action="store_true")
+
+    usage_cmd = sub.add_parser("usage", help="record or summarize opt-in local skill usage with zero prompt text")
+    usage_cmd.add_argument("--target", type=Path, default=Path.cwd())
+    usage_cmd.add_argument("--record", action="store_true")
+    usage_cmd.add_argument("--skill")
+    usage_cmd.add_argument("--outcome", choices=["invoked", "pass", "fail", "skipped"], default="invoked")
+    usage_cmd.add_argument("--json", action="store_true")
+
     sub.add_parser("release-check", help="run the release-focused checks")
 
 
@@ -199,6 +215,8 @@ def _audit_commands(sub) -> None:
     audit_cmd.add_argument("path", nargs="?", type=Path, help="path to skill directory or markdown file")
     audit_cmd.add_argument("--all", action="store_true", help="audit all skills in registry")
     audit_cmd.add_argument("--foreign", metavar="PATH|GIT-URL@SHA", help="audit every skill in a repository that is not this registry")
+    audit_cmd.add_argument("--diff", metavar="BASE..HEAD", help="audit a git diff for instruction-file and gate-loosening drift")
+    audit_cmd.add_argument("--diff-root", type=Path, help="git repository root for --diff (defaults to cwd)")
     audit_cmd.add_argument("--strict", action="store_true", help="fail on warnings")
     audit_cmd.add_argument("--pedantic", action="store_true", help="also report emoji-presentation selectors at LOW")
     audit_cmd.add_argument("--json", action="store_true", help="output JSON (the same as --format json)")
@@ -258,6 +276,11 @@ def _install_commands(sub, agents: list[str]) -> None:
         "--dry-run",
         action="store_true",
         help="print every planned change and exit without touching disk",
+    )
+    install.add_argument(
+        "--upgrade",
+        action="store_true",
+        help="replace stale published skills while preserving hand edits and converging renames",
     )
     install.add_argument(
         "--no-verify",

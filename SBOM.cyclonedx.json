@@ -831,7 +831,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "76f103e1df0bf4aa02ff7d5f6af8294a35422fff33fa6fa73fd7803071423b26"
+          "content": "3bb6683d8cbd3ffeed092c48b090e66b2f29c4422154451c900b4e78c9241e40"
         }
       ],
       "name": "checks.json",
@@ -1282,7 +1282,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "92e6ad819d733e2f6de29ecff19f761fc5d936ebdfc209275afe2ce681e61652"
+          "content": "205b2f78ce8f9bfad703250d1c8f785ba8d5418ec9c5f94b7c55ba3eebc664e1"
         }
       ],
       "name": "evals/cases/agent-loop-design.json",
@@ -1293,7 +1293,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2829c22f39e0777e0ac5512ab72d625e3eb660ca160dcd91669651e2d46ed3f6"
+          "content": "08276d1a7f1b3f5180be9ff2f989d2653b95da749be7631d93e2aecda447bbf5"
         }
       ],
       "name": "evals/cases/ai-supply-chain-security.json",
@@ -1304,7 +1304,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7b3e634e013419923cec40e9740b655097ed211aa3749db02ef1f5ee4e2b7616"
+          "content": "8f343eb76086b1b0fb3efffd930db50e6030aef023d9b605848f32fbe330cfb1"
         }
       ],
       "name": "evals/cases/anti-slop-pr-and-writing.json",
@@ -1315,7 +1315,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5aa992d8624900f45590cb1ce7673611d3c8abfdcede0494dd2b5a36d330f933"
+          "content": "c7f48dc29a837223f4ac9a438f3c100f25cb1aa9d8ecd020058f280a88b3092b"
         }
       ],
       "name": "evals/cases/authoring-portable-skills.json",
@@ -1326,7 +1326,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "23da4d0ed2e08e39450f5f29e7382558e8f5ebb2ff27eee4f56fcbc44a1de31e"
+          "content": "705538acb98f83510c4fc4caafe735bc40de8d921b9211d435708e85b158d340"
         }
       ],
       "name": "evals/cases/brainstorming.json",
@@ -1337,7 +1337,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c24507c232436ee3d6d05b005814c5307cabeadf108ea685a914f4a25f5b13ad"
+          "content": "dcf19047dd58d1afe4a364d6df66d8be6e45d75b7a1eb605e6c8909309f6a523"
         }
       ],
       "name": "evals/cases/cross-language-port.json",
@@ -1348,7 +1348,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "36270864f4500a81219ea5d4fe8b1e28b7a9c0616fe7e550bcbe84b50bb5a2d7"
+          "content": "d38bd97239c0c313249256fa83e06c59ec195d4aaa0c144b0890b21e73db9f62"
         }
       ],
       "name": "evals/cases/giving-code-review.json",
@@ -1359,7 +1359,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "bbf4b1ff3ef426316925eb7c2587158a123365212d0d63cacbba0f879ede27c1"
+          "content": "d3fe07b6eca1be316e735790b8e620d8a076039c19468aa95038a2a8054af731"
         }
       ],
       "name": "evals/cases/handoff.json",
@@ -1370,7 +1370,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8f25680080a68b46c2ad6eb3111c19eaff087687e6105c58ed3c1fcef50c71a0"
+          "content": "2746be18a688800878c0743c47ceae4c0d1fc70adec3cdee17e55f8842c7a82a"
         }
       ],
       "name": "evals/cases/incident-response.json",
@@ -1524,7 +1524,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b3e661fdcde761178d4c4e5c25f28dd6f2e839267c2ec78a50e2f9c89e82c4e1"
+          "content": "83a5e27fbed701bdb0c996b9e991aad29520b80272c58d719aa20828c8d29866"
         }
       ],
       "name": "evals/cases/pr-review-and-release.json",
@@ -1535,7 +1535,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1959af255367fb753321016e43c48e1454f150a5670cd7ac3f07d464d33c432d"
+          "content": "f51bf1c7d930594583daf3332fbbaec19e5f68967bdcc7e86a7cd9fc446e79a4"
         }
       ],
       "name": "evals/cases/receiving-code-review.json",
@@ -1546,7 +1546,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cff3bb47490f81f72183ddb7c87b964bfa5561403c07b6da68eeb13b80353952"
+          "content": "4e260a06970a9e68ddb0e0659fcbbd4c23d2a32f1e424eef1f15ce9d4c671b4f"
         }
       ],
       "name": "evals/cases/refactoring-safely.json",
@@ -1557,7 +1557,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "46d0cb756c637d0512b1b3b806d75a044409d3e652ce033d541dd092e7e3ac58"
+          "content": "3b19f5d694fdcb27bfc2432945ecc30c5298ae71a933f2eb994d82ea4adf5828"
         }
       ],
       "name": "evals/cases/systematic-debugging.json",
@@ -1568,7 +1568,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f89682a9fe525e8c2aa6e4ffce8f6e0b698e0178515f74e7b61ebe2f33127926"
+          "content": "22274f711fe392e3a993f8931f11cfcfbd0829748574593b6f1d3c24da274f50"
         }
       ],
       "name": "evals/cases/test-driven-development.json",
@@ -1579,7 +1579,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0b29da718e759916349d7aed5a9c8d00175e01e0d40192fc153b45d0042481e6"
+          "content": "435f56fd8345e50b2a037851b4d491ff5187804e33833f4cd4847ed540efc4dd"
         }
       ],
       "name": "evals/cases/using-agtmls.json",
@@ -1590,7 +1590,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "69b00b0dc13b8b756970ff60e4bb08818d7742498104ba73b2401a5856adc6ba"
+          "content": "b7df104928275193016bd1acb5d2cb7e4c2fa2a1a32c24e7f08c4f0263e2a6b8"
         }
       ],
       "name": "evals/cases/verification-before-completion.json",
@@ -1601,7 +1601,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a3b12503d68274a27e701cb285b71a109a553dcf465f82c1cd42ac183c543210"
+          "content": "2afea6c318b5af4188654978a022430f2952028e6847621aa42fba878e0c651b"
         }
       ],
       "name": "evals/cases/vetting-a-skill-before-install.json",
@@ -1612,7 +1612,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5c37ae85fa9097da28ac8590b357195ba061353016e0b42333a6809d4cf7d9cb"
+          "content": "362ec526dbf4f4e068c2569ce7cabb516a6db5f8c45dd430a42cfa3ba0f8bd22"
         }
       ],
       "name": "evals/cases/web-research-and-source-triage.json",
@@ -1623,7 +1623,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "93a8f8ecdb55bdb3c71a956582a3fe2ecbc8054afef59e9fd00bf692694e7443"
+          "content": "4c41a9b355d34ea8737c0741eef6a24cb989f4b8cad9d2d80981b2527b841dca"
         }
       ],
       "name": "evals/cases/writing-plans.json",
@@ -2477,6 +2477,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/_lib/capabilities.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5680a53f1d6f682a65530ea702dba47bc44cf68a316af1ada56c92aeb2f67a3a"
+        }
+      ],
+      "name": "scripts/_lib/capabilities.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/_lib/checksums.py",
       "hashes": [
         {
@@ -2488,11 +2499,22 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/_lib/claims.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33bbb723a4d7c20dc24ed60b0fc7a8f22981f475af2d4d7a7b2962c4c225d075"
+        }
+      ],
+      "name": "scripts/_lib/claims.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/_lib/cli_args.py",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "da3a571997a38b8aaff6d1e0e954ef789cfb4b66a0d4ac04717778bd9e6d720e"
+          "content": "8db241d0bd7b9962e2b32ca3d89b3b91a140cbf0b594fd272698eaf764c740dd"
         }
       ],
       "name": "scripts/_lib/cli_args.py",
@@ -2503,7 +2525,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a6a18e68c1a3679bb6ff766d6c97fb1c453f9327438becb666ea4ffda35e56d6"
+          "content": "67cbe7e3a286da3636ce8739063d5ef0f5b315c8c23a5df4bdba85209f5c2bb4"
         }
       ],
       "name": "scripts/_lib/cli_parser.py",
@@ -2565,6 +2587,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/_lib/drift.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29fc598cd0f8818e0b1dfcd71bd446518aac889fe8ffbbe701b551fe896ce303"
+        }
+      ],
+      "name": "scripts/_lib/drift.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/_lib/efficacy.py",
       "hashes": [
         {
@@ -2598,11 +2631,22 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/_lib/fleet.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eab4bc29437fc7c3eaf71a1cad0d34fbb904261fead2752dbc1a670463a85f21"
+        }
+      ],
+      "name": "scripts/_lib/fleet.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/_lib/foreign.py",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e7a5c1cebd900323e177871c63028c8b09e800ef003b616b9d95f583685f370e"
+          "content": "0f3f5616727a81d607832d5950064aa0077e073261da316aac9133b1656bd45c"
         }
       ],
       "name": "scripts/_lib/foreign.py",
@@ -2635,7 +2679,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "264d6456e3ab4d90cc59b8c3fe2a37546633f5226e6773f4bfc4f984d2d6ac04"
+          "content": "d5a44c32e709d2962cd68c2c579dfef2229c301c24a185fa7992a081c616830b"
         }
       ],
       "name": "scripts/_lib/installer.py",
@@ -2840,6 +2884,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/_lib/tx.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5c047540a4939f791be1203439f3e2b7322c14232e9434dfce95d1b9c57b6253"
+        }
+      ],
+      "name": "scripts/_lib/tx.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/_lib/uninstall_steps.py",
       "hashes": [
         {
@@ -2848,6 +2903,17 @@
         }
       ],
       "name": "scripts/_lib/uninstall_steps.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/upgrade.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "20a35a624af4656444edfa68b9e61e09fe9d2a34743b7a0eb232086f92c1057a"
+        }
+      ],
+      "name": "scripts/_lib/upgrade.py",
       "type": "file"
     },
     {
@@ -2870,6 +2936,17 @@
         }
       ],
       "name": "scripts/_lib/uplift_agents.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/usage.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b04e177638d1bc80cf555e24c8679335dbae4b4b2afa13afa140bf38061a6dd7"
+        }
+      ],
+      "name": "scripts/_lib/usage.py",
       "type": "file"
     },
     {
@@ -2932,7 +3009,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4bef2e20db75ce0e5ec5e9dc1f8124174b2e6a559fac10af2f9023fd3b92eb74"
+          "content": "73b09d955438a822e96b2ab63156f19072d256e7a2e45e4108b37da79fbcf74b"
         }
       ],
       "name": "scripts/agtmls.py",
@@ -2954,7 +3031,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "45e6fd22620f0a549da89de70db96d3a7b1c03495bb3af6291398633f112ca51"
+          "content": "faf51d17fb32ed0a978af65d1d15e7ecab9c23dc554d37981836e0d05344bcf7"
         }
       ],
       "name": "scripts/audit-skill.py",
@@ -2980,6 +3057,17 @@
         }
       ],
       "name": "scripts/bump-version.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/check-claims.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b566114db143dbff61e7ac289c0301065c86157926ff2aa3d2bb61abdfd5a7d3"
+        }
+      ],
+      "name": "scripts/check-claims.py",
       "type": "file"
     },
     {
@@ -3068,6 +3156,17 @@
         }
       ],
       "name": "scripts/export-registry.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/fleet-audit.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa0161369f126d08908ff285a4c0d94f4c377538c28f7ee8f00e98b95baa2dec"
+        }
+      ],
+      "name": "scripts/fleet-audit.py",
       "type": "file"
     },
     {
@@ -3167,6 +3266,17 @@
         }
       ],
       "name": "scripts/generate-provenance.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/generate-released-digests.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a03ca98dd1f51d287d6d82713ceb5dcff9dabbac1d3f60fe005f5ef47571ffb"
+        }
+      ],
+      "name": "scripts/generate-released-digests.py",
       "type": "file"
     },
     {
@@ -3467,11 +3577,22 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/session-usage.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6d1faf9dcfa07a4ae6d682fe759202a05b5d2ec611a87e2a7aa2b3d7afa632b2"
+        }
+      ],
+      "name": "scripts/session-usage.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/setup-workspace.sh",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "19d4c6aa511e37ea4fb6a356c79dd3290612799f90b0ff530e3ac45e473c1f1a"
+          "content": "9b047e138ed22cf2be8ed8d662f4914db958f2998b738b4a0e9c457b1b98841b"
         }
       ],
       "name": "scripts/setup-workspace.sh",
@@ -3746,7 +3867,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "21aa2af94d65f52425a56b2b6914931a203a5dffc3b315442cf9a2fe87de07b3"
+          "content": "f645f39203d3d670dd409f614a833b48270368335c55ef2373eb76c9c06369db"
         }
       ],
       "name": "scripts/validate-cli-surface.py",
@@ -3801,7 +3922,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ee5904c72545a0c639dc1bf9b6af670643798ca4eb42ab35a085c0e1737d6498"
+          "content": "5344c6184195bc9a47ca35a90be17c7ab056e0234275d2c9e8a502a0bf0e6605"
         }
       ],
       "name": "scripts/validate-eval-cases.py",
@@ -3933,7 +4054,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "bdf3f3c9668848973d2c1a9c1fd2c45084e6c3d3e32ca1e8207edc9f212638ef"
+          "content": "9d078a43bfcdf708250fc131b80306fbd2a595bc6adfb7a2596838c8aa291216"
         }
       ],
       "name": "scripts/validate-prose-hygiene.py",
@@ -5641,7 +5762,7 @@
       "type": "application",
       "version": "0.0.35"
     },
-    "timestamp": "2026-12-25T22:46:19Z",
+    "timestamp": "2026-12-25T23:14:22Z",
     "tools": {
       "components": [
         {

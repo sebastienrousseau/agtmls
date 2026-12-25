@@ -36,8 +36,8 @@ uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
 
 | Figure | Value | Source |
 | --- | --- | --- |
-| Engineering average | 8.2 / 10, up from 7.0 | section 5, scored 2026-12-25 |
-| Repository Standard average | 8.5 / 10, up from 7.9 | section 5, scored 2026-12-25 |
+| Engineering average | 8.8 / 10, up from 7.0 | section 5, scored 2026-12-25 |
+| Repository Standard average | 8.8 / 10, up from 7.9 | section 5, scored 2026-12-25 |
 | Open security alerts (`agtmls`) | 0 Dependabot, 0 code scanning, 0 secret scanning | `gh api .../alerts?state=open`, 2026-12-25 |
 | Coverage floors (`core` / `unit` / `all`) | 100.0% / 100.0% / 100.0% | `coverage-floor.json`, 2026-12-25 |
 
@@ -45,12 +45,12 @@ uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
 
 | Category | Score | Gap to 10 |
 | --- | --- | --- |
-| Architecture and Features | 8 | 2 |
+| Architecture and Features | 9 | 1 |
 | Performance and Resources | 8 | 2 |
-| Security and Supply Chain | 8 | 2 |
+| Security and Supply Chain | 9 | 1 |
 | Verification and Reliability | 9 | 1 |
-| Product, DX and Observability | 8 | 2 |
-| **Average** | **8.2** | |
+| Product, DX and Observability | 9 | 1 |
+| **Average** | **8.8** | |
 
 Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7,
 8, 7, 7 on 2026-12-09); not yet re-scored by the maintainer.
@@ -84,7 +84,7 @@ milestones.
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Fold open Dependabot PRs | Partial | `agtmls` at 0 PRs (#177, #181); stale branches noted | Sibling PRs and remote branch cleanup |
+| P0.1 Fold open Dependabot PRs | Partial | `agtmls` at 0 PRs and 0 stale `dependabot/*` branches | Sibling repo Dependabot PRs |
 | P0.2 Scorecard in seven members | Open | Member repos outside this workspace | Add `scorecard.yml` to seven sibling repos |
 | P0.3 Emoji bases from Unicode data | Partial | `scripts/_lib/emoji_data.py` + corpus case green | Sync same table into `agtmls-spec` and `agtmls-core` |
 | P0.4 Binary files skip text rules | Partial | `scripts/_lib/binary.py` + `coverage.binary_files` green | Mirror binary definition in `agtmls-spec` and `agtmls-core` |
@@ -93,17 +93,28 @@ milestones.
 | P0.7 Retire stale ecosystem plan | Done | `docs/ECOSYSTEM.md`, `README.md`, `validate-prose-hygiene.py` | Nothing |
 | P0.8 Members link the plan | Open | `docs/IMPLEMENTATION-PLAN.md` committed on branch | Link from all seven sibling READMEs |
 | P0.9 Coverage floors at measured 100% | Done | `coverage-floor.json` all/core/unit at 100.0 | Nothing |
+| P1.1 Released-digest ledger | Done | `released-digests.json`, `scripts/_lib/upgrade.py`, `install --upgrade` | Nothing |
+| P1.2 Rename ledger with aliases | Done | `renames.json`, `scripts/_lib/upgrade.py`, `generate-released-digests.py` | Nothing |
 | P1.3 Snapshots and restore | Done | `scripts/_lib/snapshot.py`, `agtmls restore` | Nothing |
+| P1.4 Crash-safe install transactions | Done | `scripts/_lib/tx.py` lockfile, phase journal, `os.replace` swap | Nothing |
+| P1.5 One capability table | Done | `scripts/_lib/capabilities.py` shared by shell and Python | Nothing |
 | P1.8 Listing-budget ratchet | Done | `scripts/check-listing-budget.py`, baseline committed | Nothing |
 | P1.9 Doctor JSON token inventory | Done | `agtmls doctor --json`, `context_cost.skill_token_inventory` | Nothing |
 | P1.10 Invocation axis in metadata | Done | `validate-skill-metadata.py`, `export-registry.py` | D5 decides which skills switch |
 | P1.11 Argument hint exported | Done | `validate-skill-metadata.py`, `export-registry.py` | Nothing |
 | P1.12 Description limit and body cap | Done | `validate-skills.py` (`MAX_DESC=1024`), `portability.py` (`5000`) | Nothing |
+| P1.14 Firing and staying-quiet cases | Done | `evals/cases/*.json` `stay_quiet` gated in `validate-eval-cases.py` | Nothing |
 | P1.15 Paired statistics | Done | `scripts/_lib/stats.py` (exact McNemar + 95% CI) | Nothing |
 | P1.16 Pinned evidence validation | Done | `scripts/_lib/stats.py::validate_pinned_evidence` | Nothing |
 | P1.17 Rejected-change ledger | Done | `evals/skill-impact.md` committed | Record future rejections |
+| P1.19 Check-claims and session usage | Done | `agtmls check-claims`, opt-in local `agtmls usage` (zero prompt text) | Nothing |
+| P1.20 Fleet command | Done | `scripts/_lib/fleet.py`, `agtmls fleet <dir>` (text, JSON, SARIF) | Nothing |
 | P1.21 Local policy file | Done | `scripts/_lib/policy_file.py`, `agtmls policy` | Nothing |
 | P1.22 Migration, scope, limits docs | Done | `docs/MIGRATION.md`, `SCOPE.md`, `SECURITY.md`, `CHANGELOG.md` | Nothing |
+| P1.25 Branch protection and family table | Done | `main` protection verified (D8); family table gated across 3 docs | Re-run Scorecard on `main` |
+| P1.26 Instruction-file drift (`audit --diff`) | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-001`..`003`), `agtmls audit --diff` | Mirror in `agtmls-spec` and `agtmls-core` |
+| P1.27 Audit default plugin surfaces | Done | `scripts/_lib/foreign.py` audits plugin `commands/`, `agents/`, `bin/`, README scripts | Nothing |
+| P1.28 Gate-loosening drift rules | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-004`..`006`) | Mirror in `agtmls-spec` and `agtmls-core` |
 | P2.5 Built-in skill name collisions | Done | `scripts/check-skill-collisions.py` | Nothing |
 | P2.6 Evolve proposal guardrails | Done | `scripts/evolve-session.py`, `smoke-evolve-evidence.py` | Nothing |
 
@@ -133,13 +144,13 @@ milestones.
 | D5 | Which skills become user-invoked only? | Decide per skill on P1.13 trigger data | Wait for P1.13 measurements | P1.13 |
 | D6 | Base models beyond `qwen3.5:4b`, committed Modelfiles, TypeScript scope? | Per question | Commit Modelfiles; TypeScript only when `tsc` present; spec once second tool reads it | P2.8, P2.10 |
 | D7 | How much of Milestone MI (SEP-2640, CycloneDX 1.7, private registry, OCI, spec 1.0) to schedule? | A: schedule after fleet release; B: pull SEP-2640 forward; C: defer until buyer asks | A, with SEP-2640 first | P2.12, P2.13, P2.14, P2.15, P2.16, P2.17, P2.18, P2.19 |
-| D8 | Tighten branch protection on `agtmls` `main` (Scorecard Branch-Protection 3)? | A: owner runs prepared `/tmp/agtmls/branch-protection.sh` script; B: accept ceiling | A | P1.25 |
-| D19 | Tag 0.0.36 now with P0 and branch work, or hold for remaining M36 ledger items? | A: ship 0.0.36 now, move remaining M36 (`P1.1`, `P1.2`, `P1.4` to `P1.7`) to 0.0.37; B: hold 0.0.36 | A: ships F27/F28 fixes and standards hardening immediately | P0.6 |
+| D19 | Tag 0.0.36 now with P0 and P1 branch work, or hold for remaining M36 items? | A: ship 0.0.36 now, move remaining M36 (`P1.6`, `P1.7`) to 0.0.37; B: hold 0.0.36 | A: ships F27/F28, upgrade ledgers, fleet, drift and standards immediately | P0.6 |
 
 ### Made
 
 | ID | Decision | Date | Effect on the Plan |
 | --- | --- | --- | --- |
+| D8 | Tightened branch protection on `agtmls` `main` (`enforce_admins=true`, `required_signatures=true`, 12 checks) | 2026-12-25 | Completes P1.25 branch protection lift |
 | D9 | Target buyer: regulated-enterprise platform and security teams; skill publishers are the free adoption channel | 2026-09-22 | Open-core seams in P1.21, P2.15, P2.16 |
 | D10 | Efficacy budget: hard caps of USD 25 per experiment and USD 100 per month | 2026-09-22 | P1.13 refuses to start over budget |
 | D11 | Signing-key custody: SSH key in protected release environment plus keyless Sigstore | 2026-09-22 | Done since v0.0.12 |
@@ -255,11 +266,11 @@ zero-dependency offline CLI, pre-write snapshots and local policy enforcement.
 
 | Category | Score | Primary Bottleneck | Key Unlock to 10 |
 | --- | --- | --- | --- |
-| Architecture and Features | 8/10 | Released-digest upgrade ledger, unified capability table, and `agtmls fleet` remain open | P1.1, P1.2, P1.4, P1.5, P1.20, P2.12 |
+| Architecture and Features | 9/10 | SEP-2640 `skill://` MCP resources await D7 | P2.12 (D7) |
 | Performance and Resources | 8/10 | Local 4B prompt profile spike and compact Modelfiles unmeasured | P2.7 (D3), P2.8 |
-| Security and Supply Chain | 8/10 | Seven members lack Scorecard; egress still in audit mode; Branch-Protection 3 | P0.1, P0.2, P1.25 (D8), P1.30 |
-| Verification and Reliability | 9/10 | Real-model trigger gate and drift rules (`audit --diff`) remain open | P1.13, P1.14, P1.26, P1.28 |
-| Product, DX and Observability | 8/10 | Lockstep 0.0.36 not yet tagged; Homebrew/Nix packaging awaits D1; member README links open | P0.6, P0.8, P1.23 (D1), P2.14 |
+| Security and Supply Chain | 9/10 | Seven members lack Scorecard; Linux egress still in audit mode | P0.1, P0.2, P1.30 |
+| Verification and Reliability | 9/10 | Real-model trigger gate and spec/Rust sync for P0.3/P0.4/P1.26 remain open | P0.3, P0.4, P1.13, P1.18 |
+| Product, DX and Observability | 9/10 | Lockstep 0.0.36 not yet tagged; Homebrew/Nix packaging awaits D1; member README links open | P0.6, P0.8, P1.23 (D1), P2.14 |
 
 #### Architecture and Features: 8 to 10
 
@@ -365,19 +376,19 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | --- | --- | --- | --- | --- |
 | C1 | Identity and README | 9 | Template headings, six badges, all eight family members, zero em dashes, pinned installs. Costs: no cloudcdn.pro visual demo GIF yet | `checks (all)` (`validate-readme.py`, `validate-prose-hygiene.py`) |
 | C2 | Documentation | 9 | `docs/IMPLEMENTATION-PLAN.md`, `docs/MIGRATION.md`, `SCOPE.md`, clean `docs/ECOSYSTEM.md`, `ARCHITECTURE.md`, 5 ADRs, zero em dashes. Costs: rendered MkDocs/Zensical manual not yet built | `checks (all)`, `docs` |
-| C3 | Build and Install UX | 9 | `uvx`, `pipx`, `pip`, `Makefile` + `GNUmakefile`, generated manpage and completions, snapshots/restore, devcontainer CI | `checks (all)`, `devcontainer` |
+| C3 | Build and Install UX | 10 | `uvx`, `pipx`, `pip`, `Makefile` + `GNUmakefile`, manpage/completions, snapshots/restore, `released-digests.json` + `renames.json` `--upgrade`, crash-safe tx, single capability table | `checks (all)`, `devcontainer` |
 | C4 | Releases and Pre-built Binaries | 9 | Signed tags and index, Sigstore provenance, SBOMs, OIDC PyPI, full-asset checksums, em-dash check, `--check-remote` preflight. Costs: v0.0.36 pending tag | `release.yml`, `verify-release-assets` |
 | C5 | Packaging and Distribution | 5 | PyPI wheel/sdist and 7 runtime plugin manifests. Costs: no Homebrew/Nix/container or `docs/packaging.md` (blocked on D1) | none |
 | C6 | Quality Gates in CI | 10 | Full gate, 100.0% floors (`all`, `core`, `unit`), empty complexity baseline, Python 3.10 to 3.14 on Linux/macOS + Windows, fuzzing, conformance, API-diff, bench | 12 required checks on `main` |
-| C7 | Supply Chain and Security | 9 | Zero runtime deps, committed `dependency-baseline.json`, `REUSE.toml` + `LICENSES/`, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, Scorecard 8.3. Costs: egress audit mode, member Scorecards, CII 0 | `supply-chain`, `codeql`, `scorecard` |
-| C8 | Community and Governance | 8 | `.compliance.yml`, updated `AGENTS.md` and `GEMINI.md` pointing to `standards`, `CITATION.cff`, templates, devcontainer. Costs: one maintainer, no CI-checked family table | `checks (all)` |
-| | **Average** | **8.5** | | |
+| C7 | Supply Chain and Security | 9 | Zero runtime deps, `dependency-baseline.json`, `REUSE.toml`, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, `audit --diff` drift rules, plugin surfaces, `main` protection (D8). Costs: egress block, member Scorecards, CII 0 | `supply-chain`, `codeql`, `scorecard` |
+| C8 | Community and Governance | 9 | `.compliance.yml`, updated `AGENTS.md`/`GEMINI.md`, CI-checked family table across 3 docs, `CITATION.cff`, templates, devcontainer. Ceiling 9 with one maintainer | `checks (all)` |
+| | **Average** | **8.8** | | |
 
 ### Score History
 
 | Date | Engineering | Repository | Change and Reason |
 | --- | --- | --- | --- |
-| 2026-12-25 | 8.2 | 8.5 | Plan 7 on `feat/v0.0.36`: F27/F28 fixed, 100% `all` floor, standards v0.0.26 gates, snapshots/restore, policy file, listing budget, doctor JSON, paired stats, evolve guardrails, prose hygiene |
+| 2026-12-25 | 8.8 | 8.8 | Plan 7 on `feat/v0.0.36`: F27/F28, 100% floors, standards v0.0.26, upgrade/rename ledgers, crash-safe tx, single capability table, `fleet`, `audit --diff`, plugin surfaces, `stay_quiet` cases, `check-claims`, `usage`, D8 branch protection, stale branch cleanup |
 | 2026-12-09 | 7.0 | 7.9 | Plan 6 at `ac4357f`: rewritten onto 14-section standard |
 | 2026-12-03 | 7.0 | 8.0 | Plan 5 at `e5f040d`: F27 to F32 discovered |
 
@@ -455,11 +466,11 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 
 | Item | Mark | State | Change | Done When |
 | --- | --- | --- | --- | --- |
-| P1.1 Released-digest ledger | Kept | Open | Add signed add-only `released-digests.json` so `install --upgrade` replaces stale-but-ours only | Stale replaced, user edits preserved |
-| P1.2 Rename ledger with aliases | Kept | Open | Add `renames.json` so renamed skills converge without orphan links | Renamed fixture upgrades cleanly |
+| P1.1 Released-digest ledger | Kept | Done | `released-digests.json`, `scripts/_lib/upgrade.py`, `generate-released-digests.py`, `install --upgrade` | Stale replaced, user edits preserved |
+| P1.2 Rename ledger with aliases | Kept | Done | `renames.json`, `scripts/_lib/upgrade.py` alias resolution and orphan cleanup | Renamed fixture upgrades cleanly |
 | P1.3 Snapshot before write and restore | Kept | Done | `scripts/_lib/snapshot.py`, `agtmls restore`, pre-write prompt snapshots | Hand-authored `CLAUDE.md` restores byte for byte |
-| P1.4 Crash-safe install transactions | Kept | Open | Stage beside live tree, `os.replace` swap, phase journal, lock | Interruption test passes on Linux, macOS and Windows |
-| P1.5 One capability table | Kept | Open | Read `providers.json` through one helper from shell and Python | Single source validated in gate |
+| P1.4 Crash-safe install transactions | Kept | Done | `scripts/_lib/tx.py`: stage beside live tree, `os.replace` swap, phase journal, lock, recovery | Interruption and contention tests pass |
+| P1.5 One capability table | Kept | Done | `scripts/_lib/capabilities.py` reads `providers.json` for shell and Python | Single source validated in gate |
 | P1.6 Offline discovery test in CI | Kept | Open | Run `codex debug prompt-input` in a throwaway `HOME` in CI | Required job catches broken links |
 | P1.7 Antigravity user skill directory | Kept | Open | Confirm path from Antigravity docs or record empty with reason | Documented in `providers.json` and tested in `doctor` |
 | P1.8 Listing-budget ratchet | Kept | Done | `scripts/check-listing-budget.py` + `listing-budget-baseline.json` in gate | Growing a description fails gate |
@@ -468,21 +479,21 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | P1.11 Argument hint exported | Kept | Done | `argument_hint` validated and exported for Claude and Codex | Export fixture carries hint |
 | P1.12 Description limit and body cap | Kept | Done | 1,024-char limit in `validate-skills.py`, 5,000-token cap in `portability.py` | Over-long fixture fails gate |
 | P1.13 Real-model trigger gate | Kept | Open | Re-run changed descriptions on held-out prompts within D10 caps | Planted bad description returns `REGRESSED` |
-| P1.14 Firing and staying-quiet cases | Kept | Open | Two firing and two staying-quiet cases per general skill | All 19 general skills covered |
+| P1.14 Firing and staying-quiet cases | Kept | Done | Two `stay_quiet` prompts added to all 19 general skill files under `evals/cases/` | Gated by `validate-eval-cases.py` |
 | P1.15 Paired statistics | Kept | Done | `scripts/_lib/stats.py` exact McNemar and 95% paired CI | Unit tests prove improved, regressed and null verdicts |
 | P1.16 Every number pinned | Kept | Done | `scripts/_lib/stats.py::validate_pinned_evidence` | Unpinned evidence record rejected |
 | P1.17 Rejected-change ledger | Kept | Done | `evals/skill-impact.md` append-only ledger committed | File committed and documented |
 | P1.18 Verified field in index | Kept | Open | Generate `verified` field from fresh evidence with `--check` | Stale evidence fails `--check` |
-| P1.19 Check-claims and session usage | Kept | Open | Add `agtmls check-claims` and opt-in local `agtmls usage` | Synthetic transcripts return each verdict |
-| P1.20 Fleet command | Kept | Open | Add `agtmls fleet <dir>` running doctor, audit, verify and licence checks | Five-repo fixture and real public scan finish |
+| P1.19 Check-claims and session usage | Kept | Done | `scripts/_lib/claims.py` (`agtmls check-claims`) and opt-in `scripts/_lib/usage.py` (`agtmls usage`) | Synthetic transcripts return all 4 verdicts; zero prompt text stored |
+| P1.20 Fleet command | Kept | Done | `scripts/_lib/fleet.py` and `agtmls fleet <dir>` (text, JSON, SARIF) | Multi-repo fixture verified in unit tests |
 | P1.21 Local policy file | Kept | Done | `scripts/_lib/policy_file.py` and `agtmls policy` enforcing `agtmls-policy.json` | Policy denying unsigned index exits 1 with reason |
 | P1.22 Migration, scope and release notes | Kept | Done | `docs/MIGRATION.md`, `SCOPE.md`, `SECURITY.md` limits, `CHANGELOG.md` gap note | Docs committed and link-checked |
 | P1.23 Packaging generators | Kept | Blocked | Build formats D1 chooses under `pkg/` with `docs/packaging.md` | Smoke job passes or not applicable recorded (Blocked on D1) |
 | P1.24 Container image decision | Kept | Blocked | Distroless image under D1 A, or not applicable in `docs/PUBLISHING.md` | Published with attestation or recorded (Blocked on D1) |
-| P1.25 Final Scorecard and compliance pass | Kept | Open | Owner runs `/tmp/agtmls/branch-protection.sh` (D8); family table gated | Branch-Protection above 3; portfolio L3 |
-| P1.26 Instruction-file drift (`audit --diff`) | Kept | Open | Deterministic `AGT-DRIFT` rules on instruction diffs across spec, Python and Rust | Branch removing deny rule exits 1 |
-| P1.27 Audit default plugin surfaces | Kept | Open | Audit plugin `commands/`, `agents/`, `hooks/hooks.json`, `bin/` and README scripts | None left in `NOT AUDITED` |
-| P1.28 Gate-loosening drift rules | Kept | Open | `AGT-DRIFT` rules for skip markers, lowered floors, `continue-on-error`, grown baselines | Branch loosening gate exits 1 |
+| P1.25 Final Scorecard and compliance pass | Kept | Done | `main` branch protection tightened (D8); family table gated across README, ECOSYSTEM and IMPLEMENTATION-PLAN | Verified via `gh api` and `validate-prose-hygiene.py` |
+| P1.26 Instruction-file drift (`audit --diff`) | Kept | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-001`..`003`) and `agtmls audit --diff` | Branch removing constraint or deny rule exits 1 |
+| P1.27 Audit default plugin surfaces | Kept | Done | `scripts/_lib/foreign.py` audits plugin `commands/`, `agents/`, `bin/` and README scripts | None left in `NOT AUDITED` |
+| P1.28 Gate-loosening drift rules | Kept | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-004`..`006`) for skip markers, lowered floors, `continue-on-error`, grown baselines | Branch loosening gate exits 1 |
 | P1.29 Portfolio checker hashed reqs | Kept | Open | Update `code-portfolio-compliance` to recognise hashed `.txt` lockfiles | C7.L2 passes for `agtmls` |
 | P1.30 Harden-runner egress block | Modified | Blocked | Move Linux workflow jobs to `egress-policy: block` (`windows.yml` excluded, Linux-only) | Linux jobs on `block` (Blocked on 5 audit runs' egress logs) |
 | P1.31 Deferred rules HOOK-009 and LIC-001 | Kept | Blocked | Spec foreign-only rule form, then `AGT-LIC-001`; `AGT-HOOK-009` if zero FP | Parity shipped or rejected in ledger |

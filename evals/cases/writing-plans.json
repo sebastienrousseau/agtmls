@@ -15,5 +15,9 @@
       "prompt": "compare noyalib to saphyr",
       "owner": "noyalib-external-positioning"
     }
+  ],
+  "stay_quiet": [
+    "delete the unused import on line 3 of app.py",
+    "convert 68 degrees Fahrenheit to Celsius"
   ]
 }

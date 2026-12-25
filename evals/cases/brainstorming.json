@@ -15,5 +15,9 @@
       "prompt": "how do I tag a release",
       "owner": "pr-review-and-release"
     }
+  ],
+  "stay_quiet": [
+    "fix the typo on line 14 of README.md",
+    "what does chmod 0600 mean"
   ]
 }

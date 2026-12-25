@@ -54,6 +54,12 @@ def identity_problems(cf: Path, case: dict, kind: str, names: set[str], seen: se
 
 MIN_POSITIVE = 3
 MIN_NEGATIVE = 2
+MIN_STAY_QUIET = 2
+
+
+def general_skill_names() -> set[str]:
+    """General skills under skills/ (excluding opt-in packs)."""
+    return {p.name for p in sorted(SKILLS_DIR.iterdir()) if (p / "SKILL.md").is_file()}
 
 
 def owner_problems(label: str, case: dict, names: set[str]) -> list[str]:
@@ -68,9 +74,18 @@ def owner_problems(label: str, case: dict, names: set[str]) -> list[str]:
     return errors
 
 
-def prompt_problems(cf: Path, case: dict, names: set[str]) -> list[str]:
-    """At least three positive prompts, and at least two negatives that name
-    the skill which should win them."""
+def _stay_quiet_problems(label: Path, case: dict, general: set[str]) -> list[str]:
+    skill = case.get("skill")
+    if not isinstance(skill, str) or skill not in general:
+        return []
+    quiet = case.get("stay_quiet")
+    if string_list(quiet) and len(quiet) >= MIN_STAY_QUIET:
+        return []
+    return [f"{label}: stay_quiet needs at least {MIN_STAY_QUIET} prompts"]
+
+
+def prompt_problems(cf: Path, case: dict, names: set[str], general: set[str]) -> list[str]:
+    """At least three positive prompts, two negatives, and two stay_quiet prompts for general skills."""
     label = cf.relative_to(ROOT)
     errors = []
     positive = case.get("positive")
@@ -82,19 +97,20 @@ def prompt_problems(cf: Path, case: dict, names: set[str]) -> list[str]:
     )
     if not pairs or len(negative) < MIN_NEGATIVE:
         errors.append(f"{label}: negative needs at least {MIN_NEGATIVE} {{prompt, owner}} entries")
-    return errors + owner_problems(str(label), case, names)
+    return errors + _stay_quiet_problems(label, case, general) + owner_problems(str(label), case, names)
 
 
 def validate_routing(names: set[str]) -> list[str]:
     errors: list[str] = []
     seen: set[str] = set()
+    general = general_skill_names()
     for cf in sorted(ROUTING_DIR.glob("*.json")):
         case, problems = load_case(cf)
         errors += problems
         if problems:
             continue
         errors += identity_problems(cf, case, "routing", names, seen)
-        errors += prompt_problems(cf, case, names)
+        errors += prompt_problems(cf, case, names, general)
     missing = sorted(names - seen)
     if missing:
         errors.append(f"missing routing cases: {', '.join(missing)}")

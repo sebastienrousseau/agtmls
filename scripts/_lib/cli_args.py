@@ -81,3 +81,27 @@ def policy_args(args) -> list[str]:
     option(cmd, "--publisher", args.publisher)
     switch(cmd, "--json", args.json)
     return cmd
+
+
+def fleet_args(args) -> list[str]:
+    """Arguments forwarded to fleet-audit.py."""
+    cmd = [str(args.directory.resolve()), "--format", args.format]
+    switch(cmd, "--strict", args.strict)
+    return cmd
+
+
+def claims_args(args) -> list[str]:
+    """Arguments forwarded to check-claims.py."""
+    cmd = [str(args.transcript.resolve())]
+    switch(cmd, "--json", args.json)
+    return cmd
+
+
+def usage_args(args) -> list[str]:
+    """Arguments forwarded to session-usage.py."""
+    cmd = ["--target", str(args.target.resolve())]
+    switch(cmd, "--record", args.record)
+    option(cmd, "--skill", args.skill)
+    option(cmd, "--outcome", args.outcome)
+    switch(cmd, "--json", args.json)
+    return cmd

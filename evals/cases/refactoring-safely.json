@@ -15,5 +15,9 @@
       "prompt": "explain YAML merge keys",
       "owner": "yaml-domain-reference"
     }
+  ],
+  "stay_quiet": [
+    "add a new README badge for Python 3.12",
+    "what is the default branch name in git"
   ]
 }

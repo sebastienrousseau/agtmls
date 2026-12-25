@@ -49,7 +49,7 @@ def em_dash_problems(root: Path) -> list[str]:
 
 def family_problems(root: Path) -> list[str]:
     errors: list[str] = []
-    for rel in ("README.md", "docs/ECOSYSTEM.md"):
+    for rel in ("README.md", "docs/ECOSYSTEM.md", "docs/IMPLEMENTATION-PLAN.md"):
         path = root / rel
         if not path.is_file():
             errors.append(f"{rel}: missing")

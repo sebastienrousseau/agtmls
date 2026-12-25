@@ -16,6 +16,12 @@ python3 scripts/agtmls.py audit --all --write-baseline .agtmls-audit-baseline.js
 python3 scripts/agtmls.py audit --all --strict --baseline .agtmls-audit-baseline.json
 python3 scripts/agtmls.py audit --foreign /path/to/other-repo
 python3 scripts/agtmls.py audit --foreign https://github.com/owner/repo@<40-hex commit> --format json
+python3 scripts/agtmls.py audit --diff main..HEAD --format json
+python3 scripts/agtmls.py fleet /path/to/repos --format json
+python3 scripts/agtmls.py check-claims transcript.json --json
+python3 scripts/agtmls.py usage --record --skill systematic-debugging --outcome pass
+python3 scripts/agtmls.py usage --json
+python3 scripts/agtmls.py install rust claude --target /path/to/repo --upgrade --copy
 python3 scripts/agtmls.py list
 python3 scripts/agtmls.py list commands
 python3 scripts/agtmls.py search yaml

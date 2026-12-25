@@ -15,5 +15,9 @@
       "prompt": "port this Python module to Rust",
       "owner": "cross-language-port"
     }
+  ],
+  "stay_quiet": [
+    "compute the sha256 hash of a file on Linux",
+    "parse a query string in JavaScript"
   ]
 }

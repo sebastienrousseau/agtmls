@@ -96,10 +96,19 @@ list or restore pre\-write workspace snapshots.
 \fBpolicy\fR [\-h] \-\-policy POLICY [\-\-audit\-json AUDIT_JSON] [\-\-target TARGET] [\-\-signed] [\-\-signer SIGNER] [\-\-publisher PUBLISHER] [\-\-json]
 validate and evaluate a local agtmls\-policy.json file.
 .TP
+\fBfleet\fR [\-h] [\-\-format {text,json,sarif}] [\-\-strict] directory
+run read\-only audit, lockfile verify and licence checks across repositories.
+.TP
+\fBcheck-claims\fR [\-h] [\-\-json] transcript
+verify session transcript claims against recorded tool outputs.
+.TP
+\fBusage\fR [\-h] [\-\-target TARGET] [\-\-record] [\-\-skill SKILL] [\-\-outcome {invoked,pass,fail,skipped}] [\-\-json]
+record or summarize opt\-in local skill usage with zero prompt text.
+.TP
 \fBrelease-check\fR [\-h]
 run the release\-focused checks.
 .TP
-\fBaudit\fR [\-h] [\-\-all] [\-\-foreign PATH|GIT\-URL@SHA] [\-\-strict] [\-\-pedantic] [\-\-json] [\-\-format {text,json,sarif}] [\-\-baseline BASELINE] [\-\-write\-baseline WRITE_BASELINE] [\-\-changed\-agent\-config BASE] [path]
+\fBaudit\fR [\-h] [\-\-all] [\-\-foreign PATH|GIT\-URL@SHA] [\-\-diff BASE..HEAD] [\-\-diff\-root DIFF_ROOT] [\-\-strict] [\-\-pedantic] [\-\-json] [\-\-format {text,json,sarif}] [\-\-baseline BASELINE] [\-\-write\-baseline WRITE_BASELINE] [\-\-changed\-agent\-config BASE] [path]
 statically audit skills for prompt injection, steganography, and security risks.
 .TP
 \fBimport-skill\fR [\-h] [\-\-name NAME] [\-\-bundle BUNDLE] source
@@ -114,7 +123,7 @@ report filler and volatile lines in an always\-loaded markdown file.
 \fBpack\fR [\-h] [\-\-max\-tokens MAX_TOKENS] [\-\-allow\-partial] [\-\-output OUTPUT] [skills ...]
 pack skills and context into a token\-bounded Repomix XML block.
 .TP
-\fBinstall\fR [\-h] [\-\-target TARGET] [\-\-allow\-home] [\-\-skills\-only] [\-\-copy] [\-\-bundle BUNDLE] [\-\-profile PROFILE] [\-\-force] [\-\-dry\-run] [\-\-no\-verify] language {aider,antigravity,claude,codex}
+\fBinstall\fR [\-h] [\-\-target TARGET] [\-\-allow\-home] [\-\-skills\-only] [\-\-copy] [\-\-bundle BUNDLE] [\-\-profile PROFILE] [\-\-force] [\-\-dry\-run] [\-\-upgrade] [\-\-no\-verify] language {aider,antigravity,claude,codex}
 install the skills, commands and prompt file for one agent into a repository.
 .TP
 \fBverify\fR [\-h] [\-\-target TARGET] [\-\-signatures] [\-\-live] [\-\-json] {aider,antigravity,claude,codex}

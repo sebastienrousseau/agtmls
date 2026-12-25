@@ -15,5 +15,9 @@
       "prompt": "explain YAML merge keys",
       "owner": "yaml-domain-reference"
     }
+  ],
+  "stay_quiet": [
+    "calculate the mean of a list of floats",
+    "check which Python version is installed"
   ]
 }

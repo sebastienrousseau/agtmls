@@ -15,5 +15,9 @@
       "prompt": "how do I tag a release",
       "owner": "pr-review-and-release"
     }
+  ],
+  "stay_quiet": [
+    "run pytest tests/test_math.py",
+    "print the first 10 lines of data.csv"
   ]
 }

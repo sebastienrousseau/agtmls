@@ -55,6 +55,7 @@ python3 scripts/validate-skill-metadata.py
 python3 scripts/sync-skill-frontmatter.py --check
 python3 scripts/generate-plugin-manifests.py --check
 python3 scripts/generate-skill-index.py --check
+python3 scripts/generate-released-digests.py --check
 python3 scripts/generate-catalog.py --check
 python3 scripts/generate-docs-site.py --check
 python3 scripts/generate-mcp-resources.py --check

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from _lib import (  # noqa: E402  (needs ROOT on the path first)
+    capabilities,
     cli_args,
     context_optimizer,
     installer,
@@ -32,17 +33,12 @@ def run(argv: list[str], cwd: Path = ROOT) -> int:
 
 def agent_paths(agent: str) -> tuple[str, str]:
     """The dot-directory and prompt file an agent reads, from providers.json."""
-    data = json.loads((ROOT / "providers.json").read_text(encoding="utf-8"))
-    item = data["native_agents"].get(agent)
-    if item is None:
-        raise ValueError(agent)
-    return str(Path(item["skills_dir"]).parent), item["prompt_file"]
+    return capabilities.agent_config(agent, ROOT)
 
 
 def skills_dirs(target: Path) -> dict[str, Path]:
     """Each native agent's skills directory in `target`, from providers.json."""
-    data = json.loads((ROOT / "providers.json").read_text(encoding="utf-8"))
-    return {agent: target / item["skills_dir"] for agent, item in data["native_agents"].items()}
+    return capabilities.skills_dirs(target, ROOT)
 
 
 unregister_aider_prompt = uninstall_steps.unregister_aider_prompt
@@ -409,6 +405,9 @@ def audit_command(args) -> int:
         cmd.append(str(args.path))
     cli_args.switch(cmd, "--all", args.all)
     cli_args.option(cmd, "--foreign", args.foreign and cli_args.foreign_target(args.foreign))
+    cli_args.option(cmd, "--diff", args.diff)
+    if args.diff:
+        cli_args.option(cmd, "--diff-root", (args.diff_root or Path.cwd()).resolve())
     cli_args.switch(cmd, "--strict", args.strict)
     cli_args.switch(cmd, "--pedantic", args.pedantic)
     cli_args.option(cmd, "--format", cli_args.audit_format(args))
@@ -477,7 +476,7 @@ def record_install(args, target: Path) -> int:
 def install_command(args) -> int:
     cmd = [str(ROOT / "scripts" / "setup-workspace.sh"), args.language, args.agent]
     for flag, on in (("--skills-only", args.skills_only), ("--copy", args.copy),
-                     ("--force", args.force), ("--dry-run", args.dry_run)):
+                     ("--force", args.force), ("--dry-run", args.dry_run), ("--upgrade", args.upgrade)):
         cli_args.switch(cmd, flag, on)
     if not install_selection(args, cmd):
         return 1
@@ -576,6 +575,9 @@ HANDLERS = {
     "diff": diff_command,
     "restore": lambda args: run(script("restore-snapshot.py", *cli_args.restore_args(args))),
     "policy": lambda args: run(script("policy-check.py", *cli_args.policy_args(args))),
+    "fleet": lambda args: run(script("fleet-audit.py", *cli_args.fleet_args(args))),
+    "check-claims": lambda args: run(script("check-claims.py", *cli_args.claims_args(args))),
+    "usage": lambda args: run(script("session-usage.py", *cli_args.usage_args(args))),
     "release-check": lambda args: run(script("release-check.py")),
     "audit": audit_command,
     "import-skill": import_skill_command,

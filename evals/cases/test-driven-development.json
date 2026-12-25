@@ -15,5 +15,9 @@
       "prompt": "how do I add a Cargo feature",
       "owner": "noyalib-config-and-flags"
     }
+  ],
+  "stay_quiet": [
+    "explain what idempotent means in HTTP",
+    "display disk usage of the current directory"
   ]
 }

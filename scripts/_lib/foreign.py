@@ -325,10 +325,53 @@ def _skill_dirs(reports: list[ForeignReport]) -> list[Path]:
     return [r.path for r in reports] + [c for r in reports for c in r.copies]
 
 
+PLUGIN_SURFACE_DIRS = {"commands", "agents", "bin"}
+README_SCRIPT_RE = re.compile(r"(?:\./|\b)([A-Za-z0-9_./-]+\.(?:sh|bash|py|ps1|zsh))\b")
+
+
+def _plugin_roots(root: Path) -> list[Path]:
+    """Every plugin directory in `root` (top-level plugin or marketplace entries)."""
+    roots: list[Path] = []
+    if any((root / m).is_file() for m in PLUGIN_MANIFESTS):
+        roots.append(root)
+    marketplace = root / ".claude-plugin" / "marketplace.json"
+    if marketplace.is_file():
+        for entry in _marketplace_plugins(marketplace):
+            if isinstance(entry, dict) and isinstance(entry.get("source"), str):
+                pdir = _inside(root, entry["source"])
+                if pdir is not None and pdir not in roots:
+                    roots.append(pdir)
+    return roots
+
+
+def _readme_scripts(root: Path, outside: list[str]) -> set[str]:
+    """Local script paths referenced in a top-level README that exist in `outside`."""
+    readme = root / "README.md"
+    if not readme.is_file():
+        return set()
+    text = read_capped(readme) or ""
+    outside_set = set(outside)
+    return {m.group(1).lstrip("./") for m in README_SCRIPT_RE.finditer(text) if m.group(1).lstrip("./") in outside_set}
+
+
+def _plugin_surfaces(root: Path, outside: list[str]) -> list[str]:
+    """Plugin `commands/`, `agents/`, `bin/` files and README-referenced setup scripts."""
+    picked: set[str] = _readme_scripts(root, outside)
+    for proot in _plugin_roots(root):
+        prefix = "" if proot.resolve() == root.resolve() else proot.relative_to(root).as_posix() + "/"
+        for rel in outside:
+            if not rel.startswith(prefix):
+                continue
+            parts = rel[len(prefix):].split("/")
+            if len(parts) > 1 and parts[0] in PLUGIN_SURFACE_DIRS:
+                picked.add(rel)
+    return sorted(picked)
+
+
 def config_files(root: Path, reports: list[ForeignReport]) -> list[str]:
-    """The agent-configuration files outside every skill the reports cover."""
+    """Agent-configuration and plugin-surface files outside every audited skill."""
     outside, _ = _outside_skills(root, {d.resolve() for d in _skill_dirs(reports)})
-    return surfaces(outside)
+    return sorted(set(surfaces(outside)) | set(_plugin_surfaces(root, outside)))
 
 
 def _binary_files(root: Path, reports: list[ForeignReport]) -> list[str]:
@@ -357,7 +400,7 @@ def foreign_coverage(root: Path, reports: list[ForeignReport]) -> dict:
     audited = {p for r in reports for p in auditable_files(r.path) if not is_binary(p)}
     binaries = _binary_files(root, reports)
     every, skipped = _outside_skills(root, inside)
-    configs = surfaces(every)
+    configs = sorted(set(surfaces(every)) | set(_plugin_surfaces(root, every)))
     outside = [rel for rel in every if rel not in set(configs) and not is_binary(root / rel)]
     return {
         "skills_found": len(skill_dirs),

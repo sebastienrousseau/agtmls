@@ -152,6 +152,8 @@ jobs:
         run: python3 scripts/generate-plugin-manifests.py --check
       - name: Generate Skill Index Check
         run: python3 scripts/generate-skill-index.py --check
+      - name: Generate Released Digests Check
+        run: python3 scripts/generate-released-digests.py --check
       - name: Generate Catalog Check
         run: python3 scripts/generate-catalog.py --check
       - name: Generate Docs Site Check

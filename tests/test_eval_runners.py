@@ -100,7 +100,8 @@ def build_registry(root: Path) -> Path:
     routing.mkdir(parents=True)
     behavioral.mkdir(parents=True)
     for name, case in ROUTING.items():
-        (routing / f"{name}.json").write_text(json.dumps({"skill": name, **case}), encoding="utf-8")
+        extra = {"stay_quiet": ["quiet prompt one", "quiet prompt two"]} if (root / "skills" / name).is_dir() else {}
+        (routing / f"{name}.json").write_text(json.dumps({"skill": name, **extra, **case}), encoding="utf-8")
     (root / "evals" / "routing-floor.json").write_text(json.dumps(ROUTING_FLOOR), encoding="utf-8")
     for name, case in BEHAVIORAL.items():
         (behavioral / f"{name}.json").write_text(json.dumps({"skill": name, **case}), encoding="utf-8")
