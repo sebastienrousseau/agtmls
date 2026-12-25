@@ -15,7 +15,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from _lib import aider_conf, digest, lockfile, selection, skill_roots
+from _lib import aider_conf, digest, lockfile, selection, skill_roots, snapshot
 
 AGENT_CONFIGS: dict[str, tuple[str, str]] = {
     "claude": (".claude", "CLAUDE.md"),
@@ -62,12 +62,13 @@ def say(*parts: object, file=None) -> None:
 
 
 def backup_prompt(prompt_path: Path, dry_run: bool) -> Path:
-    """Create timestamped backup of existing user prompt file."""
+    """Create timestamped backup and workspace snapshot of existing user prompt file."""
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     backup_path = prompt_path.with_name(f"{prompt_path.name}.agtmls-backup.{timestamp}")
     if dry_run:
         say(f"   [dry-run] would back up {prompt_path.name} → {backup_path.name}")
     else:
+        snapshot.create_snapshot(prompt_path.parent, [prompt_path.name], reason="install")
         shutil.copy2(prompt_path, backup_path)
         say(f"💾 Backed up your existing {prompt_path.name} → {backup_path.name}")
     return backup_path

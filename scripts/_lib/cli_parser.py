@@ -59,6 +59,7 @@ def _inspection_commands(sub, agents: list[str]) -> None:
     doctor.add_argument("--skills-only", action="store_true")
     doctor.add_argument("--bundle", action="append", default=[])
     doctor.add_argument("--installed", action="store_true")
+    doctor.add_argument("--json", action="store_true")
 
     status = sub.add_parser("status", help="the same checks as doctor")
     status.add_argument("--target", type=Path)
@@ -66,6 +67,7 @@ def _inspection_commands(sub, agents: list[str]) -> None:
     status.add_argument("--skills-only", action="store_true")
     status.add_argument("--bundle", action="append", default=[])
     status.add_argument("--installed", action="store_true")
+    status.add_argument("--json", action="store_true")
 
     sub.add_parser("check", help="run every check in checks.json, the gate CI runs")
 
@@ -132,9 +134,10 @@ def _generator_commands(sub) -> None:
 
 def _evolution_commands(sub) -> None:
     """Skill evolution and the generated artifacts: evolve, evidence, mcp-resources, plugin-manifests, sbom, provenance, provider-install, bench, diff, release-check."""
-    evolve = sub.add_parser("evolve", help="turn a session transcript into a redacted skill-evolution proposal")
-    evolve.add_argument("transcript", type=Path)
+    evolve = sub.add_parser("evolve", help="turn corroborated session transcripts into a redacted skill-evolution proposal")
+    evolve.add_argument("transcripts", nargs="+", type=Path)
     evolve.add_argument("--skill-name", required=True)
+    evolve.add_argument("--reason", default="")
 
     evidence = sub.add_parser("evidence", help="record a local skill invocation evidence event")
     evidence.add_argument("--skill", required=True)
@@ -171,6 +174,21 @@ def _evolution_commands(sub) -> None:
     diff_cmd.add_argument("--from", dest="old", required=True)
     diff_cmd.add_argument("--to", dest="new", help="defaults to this registry's index.json")
     diff_cmd.add_argument("--json", action="store_true")
+
+    restore_cmd = sub.add_parser("restore", help="list or restore pre-write workspace snapshots")
+    restore_cmd.add_argument("snapshot_id", nargs="?")
+    restore_cmd.add_argument("--list", action="store_true")
+    restore_cmd.add_argument("--target", type=Path, default=Path.cwd())
+    restore_cmd.add_argument("--json", action="store_true")
+
+    policy_cmd = sub.add_parser("policy", help="validate and evaluate a local agtmls-policy.json file")
+    policy_cmd.add_argument("--policy", type=Path, required=True)
+    policy_cmd.add_argument("--audit-json", type=Path)
+    policy_cmd.add_argument("--target")
+    policy_cmd.add_argument("--signed", action="store_true")
+    policy_cmd.add_argument("--signer")
+    policy_cmd.add_argument("--publisher")
+    policy_cmd.add_argument("--json", action="store_true")
 
     sub.add_parser("release-check", help="run the release-focused checks")
 

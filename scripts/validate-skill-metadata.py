@@ -22,6 +22,7 @@ KEBAB = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 # and aider after Antigravity became an install target.
 AGENTS = set(json.loads((ROOT / "providers.json").read_text(encoding="utf-8"))["native_agents"])
 MATURITY = {"draft", "hardened", "project", "deprecated"}
+INVOCATION = {"model", "user"}
 NETWORK_ACCESS = {"none", "optional", "required"}
 RISK_LEVELS = {"low", "medium", "high"}
 SAFETY_BOOLEANS = ["writes_files", "executes_commands", "handles_secrets", "requires_human_review"]
@@ -54,6 +55,17 @@ def identity_problems(data: dict) -> list[str]:
     return errors
 
 
+def invocation_problems(data: dict) -> list[str]:
+    errors = []
+    if "invocation" in data and not one_of(data.get("invocation"), INVOCATION):
+        errors.append(f"invocation must be one of {sorted(INVOCATION)}")
+    if "argument_hint" in data:
+        hint = data.get("argument_hint")
+        if not isinstance(hint, str) or not hint.strip():
+            errors.append("argument_hint must be a non-empty string")
+    return errors
+
+
 def catalog_problems(data: dict) -> list[str]:
     errors = []
     if not one_of(data.get("maturity"), MATURITY):
@@ -64,7 +76,7 @@ def catalog_problems(data: dict) -> list[str]:
     tools = data.get("required_tools", [])
     if not isinstance(tools, list) or not all(isinstance(tool, str) for tool in tools):
         errors.append("required_tools must be a string list")
-    return errors
+    return errors + invocation_problems(data)
 
 
 def policy_problems(policy: object) -> list[str]:

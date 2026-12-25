@@ -24,6 +24,20 @@ from pathlib import Path
 WARN_AT = 0.50
 FAIL_AT = 0.75
 
+# Built-in slash/skill names reserved by Claude Code and OpenAI Codex (Plan P2.5).
+BUILTIN_NAMES: dict[str, str] = {
+    "batch": "Claude Code",
+    "code-review": "Claude Code",
+    "debug": "Claude Code",
+    "loop": "Claude Code",
+    "plugin-creator": "OpenAI Codex",
+    "run": "Claude Code",
+    "security-review": "Claude Code",
+    "skill-creator": "OpenAI Codex",
+    "skill-installer": "OpenAI Codex",
+    "verify": "Claude Code",
+}
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from _lib import frontmatter, skill_roots  # noqa: E402  (scripts path first)
@@ -91,17 +105,31 @@ def print_top(pairs: list[tuple[float, str, str]], count: int) -> None:
         print(f"  {sim:.2f} [{flag}]  {a}  <->  {b}")
 
 
+def builtin_collisions(names: list[str]) -> list[tuple[str, str]]:
+    """(skill_name, agent) pairs that collide with a built-in agent skill."""
+    return [(name, BUILTIN_NAMES[name]) for name in sorted(names) if name in BUILTIN_NAMES]
+
+
+def _print_builtins(builtins: list[tuple[str, str]]) -> None:
+    for name, agent in builtins:
+        print(f"FAIL: skill {name!r} collides with {agent} built-in command/skill")
+
+
 def main() -> int:
     skills = skill_roots.skill_files(ROOT)
     names = [s.parent.name for s in skills]
     descs = [frontmatter_description(s.read_text(encoding="utf-8")) for s in skills]
     pairs = similarity_pairs(names, descs)
+    builtins = builtin_collisions(names)
 
     warns = [p for p in pairs if p[0] >= WARN_AT]
     fails = [p for p in pairs if p[0] >= FAIL_AT]
     print_top(pairs, len(skills))
 
     print()
+    if builtins:
+        _print_builtins(builtins)
+        return 1
     if fails:
         print(f"FAIL: {len(fails)} pair(s) >= {FAIL_AT:.2f} — descriptions too similar to route between")
         return 1

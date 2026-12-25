@@ -61,6 +61,8 @@ EXPECTED = {
     "provider-install",
     "bench",
     "diff",
+    "restore",
+    "policy",
     "release-check",
     "import-skill",
     "index",

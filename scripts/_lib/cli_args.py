@@ -53,3 +53,31 @@ def changed_config(cmd: list[str], args) -> list[str]:
     cmd += [args.changed_agent_config, "--root", str(Path.cwd())]
     option(cmd, "--format", audit_format(args))
     return cmd
+
+
+def evolve_args(args) -> list[str]:
+    """Arguments forwarded to evolve-session.py."""
+    cmd = [str(p) for p in args.transcripts] + ["--skill-name", args.skill_name]
+    option(cmd, "--reason", args.reason)
+    return cmd
+
+
+def restore_args(args) -> list[str]:
+    """Arguments forwarded to restore-snapshot.py."""
+    cmd = [args.snapshot_id] if args.snapshot_id else []
+    switch(cmd, "--list", args.list)
+    option(cmd, "--target", args.target and args.target.resolve())
+    switch(cmd, "--json", args.json)
+    return cmd
+
+
+def policy_args(args) -> list[str]:
+    """Arguments forwarded to policy-check.py."""
+    cmd = ["--policy", str(args.policy.resolve())]
+    option(cmd, "--audit-json", args.audit_json and args.audit_json.resolve())
+    option(cmd, "--target", args.target)
+    switch(cmd, "--signed", args.signed)
+    option(cmd, "--signer", args.signer)
+    option(cmd, "--publisher", args.publisher)
+    switch(cmd, "--json", args.json)
+    return cmd

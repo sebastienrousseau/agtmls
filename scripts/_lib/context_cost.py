@@ -190,3 +190,50 @@ def volatile_problems(label: str, text: str, version: str | None) -> list[str]:
         return []
     return [(f"{label} holds {', '.join(hits)}, which changes between releases; it is read in every "
              "session, so a changing value breaks the provider's prompt cache for everything after it")]
+
+
+def _body_chars(skill_md: Path) -> int:
+    text = skill_md.read_text(encoding="utf-8", errors="replace")
+    parts = frontmatter.split(text)
+    return len(parts[1]) if parts else len(text)
+
+
+def _reference_chars(skill_dir: Path) -> int:
+    return sum(
+        len(p.read_text(encoding="utf-8", errors="replace"))
+        for p in sorted(skill_dir.rglob("*.md"))
+        if p.is_file() and p.name != "SKILL.md"
+    )
+
+
+def skill_token_row(skill_dir: Path) -> dict[str, object]:
+    """Per-skill character and estimated token inventory by delivery class."""
+    skill_md = skill_dir / "SKILL.md"
+    meta_path = skill_dir / "metadata.json"
+    bundle = json.loads(meta_path.read_text(encoding="utf-8")).get("bundle") if meta_path.is_file() else None
+    desc_chars = len(skill_dir.name) + len(description(skill_md))
+    body_chars = _body_chars(skill_md)
+    ref_chars = _reference_chars(skill_dir)
+    return {
+        "name": skill_dir.name,
+        "bundle": bundle,
+        "description_chars": desc_chars,
+        "body_chars": body_chars,
+        "reference_chars": ref_chars,
+        "description_tokens": approx_tokens(desc_chars),
+        "body_tokens": approx_tokens(body_chars),
+        "reference_tokens": approx_tokens(ref_chars),
+        "exact": False,
+        "delivery": {
+            "description": "every_session",
+            "body": "on_use",
+            "reference": "on_demand",
+        },
+    }
+
+
+def skill_token_inventory(root: Path) -> list[dict[str, object]]:
+    """Sorted per-skill token inventory across all skills in `root`."""
+    from . import skill_roots
+
+    return [skill_token_row(skill_dir) for skill_dir in skill_roots.skill_dirs(root)]

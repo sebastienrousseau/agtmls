@@ -322,13 +322,11 @@ def write_or_check(name: str):
 
 def doctor_command(args) -> int:
     cmd = script("agtmls-doctor.py")
-    # The doctor runs with the registry as its working directory, so a
-    # relative target must be resolved here, against the caller's:
-    # `doctor --target .` from a wheel inspected the registry itself.
     cli_args.option(cmd, "--target", args.target and args.target.resolve())
     cli_args.option(cmd, "--agent", args.agent)
     cli_args.switch(cmd, "--skills-only", args.skills_only)
     cli_args.switch(cmd, "--installed", args.installed)
+    cli_args.switch(cmd, "--json", args.json)
     cli_args.repeated(cmd, "--bundle", args.bundle)
     return run(cmd)
 
@@ -567,7 +565,7 @@ HANDLERS = {
     "bump-version": bump_version_command,
     "release-dry-run": release_dry_run_command,
     "verify-release-assets": verify_release_assets_command,
-    "evolve": lambda args: run(script("evolve-session.py", str(args.transcript), "--skill-name", args.skill_name)),
+    "evolve": lambda args: run(script("evolve-session.py", *cli_args.evolve_args(args))),
     "evidence": evidence_command,
     "mcp-resources": write_or_check("generate-mcp-resources.py"),
     "plugin-manifests": write_or_check("generate-plugin-manifests.py"),
@@ -576,6 +574,8 @@ HANDLERS = {
     "provider-install": provider_install_command,
     "bench": lambda args: run(script("bench.py")),
     "diff": diff_command,
+    "restore": lambda args: run(script("restore-snapshot.py", *cli_args.restore_args(args))),
+    "policy": lambda args: run(script("policy-check.py", *cli_args.policy_args(args))),
     "release-check": lambda args: run(script("release-check.py")),
     "audit": audit_command,
     "import-skill": import_skill_command,
