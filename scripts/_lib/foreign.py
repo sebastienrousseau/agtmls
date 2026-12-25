@@ -26,6 +26,7 @@ from .analyzer import (
     audit_file,
     auditable_files,
 )
+from .binary import is_binary
 from .digest import skill_digest
 from .findings import Finding, read_capped
 from .inferred_policy import provisional_policy
@@ -330,26 +331,40 @@ def config_files(root: Path, reports: list[ForeignReport]) -> list[str]:
     return surfaces(outside)
 
 
+def _binary_files(root: Path, reports: list[ForeignReport]) -> list[str]:
+    """Sorted paths of binary files inside audited skills."""
+    found: set[str] = set()
+    for report in reports:
+        for current, _, files in _walk(report.path):
+            for name in files:
+                path = current / name
+                if path.is_file() and not path.is_symlink() and is_binary(path):
+                    found.add(path.relative_to(root).as_posix())
+    return sorted(found)
+
+
 def foreign_coverage(root: Path, reports: list[ForeignReport]) -> dict:
     """What a foreign audit read, what it did not, and why.
 
     An unscanned file is not a clean one: the statement counts the skills
     found and audited, the files audited, the agent-configuration files
-    audited beside them, every other auditable file outside any skill, the
-    dependency and cache directories skipped, and skills whose copies
-    disagree.
+    audited beside them, every other auditable file outside any skill, binary
+    files skipped by text rules, the dependency and cache directories skipped,
+    and skills whose copies disagree.
     """
     skill_dirs = _skill_dirs(reports)
     inside = {d.resolve() for d in skill_dirs}
-    audited = {p for r in reports for p in auditable_files(r.path)}
+    audited = {p for r in reports for p in auditable_files(r.path) if not is_binary(p)}
+    binaries = _binary_files(root, reports)
     every, skipped = _outside_skills(root, inside)
     configs = surfaces(every)
-    outside = [rel for rel in every if rel not in set(configs)]
+    outside = [rel for rel in every if rel not in set(configs) and not is_binary(root / rel)]
     return {
         "skills_found": len(skill_dirs),
         "skills_audited": len(reports),
         "duplicate_copies": sum(len(r.copies) for r in reports),
         "files_audited": len(audited),
+        "binary_files": {"count": len(binaries), "paths": binaries},
         "agent_configs_audited": configs,
         "files_not_audited": len(outside),
         "not_audited_files": sorted(outside),

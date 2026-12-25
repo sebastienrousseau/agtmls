@@ -90,6 +90,9 @@ def print_coverage(coverage: dict) -> None:
     print(f"  source: git commit {commit}" if commit else "  source: not a git checkout, so it cannot be pinned to a commit")
     print(f"  {coverage['skills_audited']} distinct skill(s) audited from {coverage['skills_found']} location(s) "
           f"({coverage['duplicate_copies']} identical copies), {coverage['files_audited']} file(s) read")
+    binaries = coverage.get("binary_files") or {}
+    if binaries.get("count"):
+        print(f"  {binaries['count']} binary file(s) skipped: {_listed(binaries['paths'])}")
     if coverage["agent_configs_audited"]:
         print(f"  {len(coverage['agent_configs_audited'])} agent configuration file(s) audited")
     for name, paths in coverage["divergent_copies"].items():

@@ -21,6 +21,8 @@ from itertools import repeat
 from pathlib import Path
 from typing import NamedTuple
 
+from .binary import is_binary
+from .emoji_data import expand_emoji_context
 from .findings import MAX_AUDIT_BYTES, Finding, read_capped
 from .policy import check_skill_honesty
 from .quoted import quoted_lines, soften
@@ -106,7 +108,7 @@ def emoji_context(table: dict) -> EmojiContext | None:
 
 
 _STEG_RULE = next((rule for rule in RULES if rule.get("id") == "AGT-STEG-001"), {})
-EMOJI_CONTEXT = emoji_context(_STEG_RULE.get("emoji_context", {}))
+EMOJI_CONTEXT = expand_emoji_context(emoji_context(_STEG_RULE.get("emoji_context", {})))
 
 
 def _flag_length(line: str, start: int, context: EmojiContext) -> int:
@@ -559,6 +561,8 @@ def audit_file_content(path: Path, content: str, pedantic: bool = False) -> list
 
 
 def audit_file(path: Path, pedantic: bool = False) -> list[Finding]:
+    if is_binary(path):
+        return []
     content = read_capped(path)
     if content is None:
         return [

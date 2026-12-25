@@ -116,6 +116,18 @@
         "AGT-MCP-004",
         "AGT-PERM-001"
       ]
+    },
+    {
+      "repo": "UnpaidAttention/claude-code-ultimate-sdlc-framework",
+      "commit": "fce9658b5a259fb0949fdd55779b23258958cc0e",
+      "rules": [],
+      "must_not_report": [
+        "AGT-STEG-001"
+      ],
+      "must_not_report_in_extensions": [
+        ".png"
+      ],
+      "note": "P0.5 pin: text-default emoji bases (U+2139 U+FE0F, U+25C0 U+FE0F) must not raise AGT-STEG-001, and binary PNG images must skip text rules."
     }
   ]
 }
