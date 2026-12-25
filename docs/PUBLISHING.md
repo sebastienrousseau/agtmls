@@ -116,3 +116,13 @@ It reports, per package, whether the workflow exists, whether it declares
 `id-token: write`, and whether the environment name matches what the registry
 will be told. It cannot see the registry side; that is the part you confirm in
 the browser.
+
+## Container images (Decision D1 B)
+
+Container images are marked **not applicable** for `agtmls`. The CLI is pure
+stdlib Python with zero runtime dependencies; CI consumers run pinned
+`uvx agtmls==<version>` or `sebastienrousseau/agtmls-action`, while local
+package managers use PyPI, Homebrew (`pkg/homebrew/agtmls.rb`), or Nix
+(`pkg/nix/flake.nix`; see [`docs/packaging.md`](packaging.md)). Shipping a
+container image would add a base-image patching surface without solving a
+deployment problem those channels do not already cover.

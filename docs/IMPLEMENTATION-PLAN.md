@@ -36,8 +36,8 @@ uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
 
 | Figure | Value | Source |
 | --- | --- | --- |
-| Engineering average | 8.8 / 10, up from 7.0 | section 5, scored 2026-12-25 |
-| Repository Standard average | 8.8 / 10, up from 7.9 | section 5, scored 2026-12-25 |
+| Engineering average | 9.0 / 10, up from 7.0 | section 5, scored 2026-12-25 |
+| Repository Standard average | 9.4 / 10, up from 7.9 | section 5, scored 2026-12-25 |
 | Open security alerts (`agtmls`) | 0 Dependabot, 0 code scanning, 0 secret scanning | `gh api .../alerts?state=open`, 2026-12-25 |
 | Coverage floors (`core` / `unit` / `all`) | 100.0% / 100.0% / 100.0% | `coverage-floor.json`, 2026-12-25 |
 
@@ -45,12 +45,12 @@ uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
 
 | Category | Score | Gap to 10 |
 | --- | --- | --- |
-| Architecture and Features | 9 | 1 |
+| Architecture and Features | 10 | 0 |
 | Performance and Resources | 8 | 2 |
 | Security and Supply Chain | 9 | 1 |
 | Verification and Reliability | 9 | 1 |
 | Product, DX and Observability | 9 | 1 |
-| **Average** | **8.8** | |
+| **Average** | **9.0** | |
 
 Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7,
 8, 7, 7 on 2026-12-09); not yet re-scored by the maintainer.
@@ -111,12 +111,18 @@ milestones.
 | P1.20 Fleet command | Done | `scripts/_lib/fleet.py`, `agtmls fleet <dir>` (text, JSON, SARIF) | Nothing |
 | P1.21 Local policy file | Done | `scripts/_lib/policy_file.py`, `agtmls policy` | Nothing |
 | P1.22 Migration, scope, limits docs | Done | `docs/MIGRATION.md`, `SCOPE.md`, `SECURITY.md`, `CHANGELOG.md` | Nothing |
+| P1.23 Packaging generators (D1 B) | Done | `pkg/homebrew/agtmls.rb`, `pkg/nix/flake.nix`, `docs/packaging.md`, `generate-packaging.py` | Nothing |
+| P1.24 Container image decision (D1 B) | Done | Recorded not applicable in `docs/PUBLISHING.md` | Nothing |
 | P1.25 Branch protection and family table | Done | `main` protection verified (D8); family table gated across 3 docs | Re-run Scorecard on `main` |
 | P1.26 Instruction-file drift (`audit --diff`) | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-001`..`003`), `agtmls audit --diff` | Mirror in `agtmls-spec` and `agtmls-core` |
 | P1.27 Audit default plugin surfaces | Done | `scripts/_lib/foreign.py` audits plugin `commands/`, `agents/`, `bin/`, README scripts | Nothing |
 | P1.28 Gate-loosening drift rules | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-004`..`006`) | Mirror in `agtmls-spec` and `agtmls-core` |
 | P2.5 Built-in skill name collisions | Done | `scripts/check-skill-collisions.py` | Nothing |
 | P2.6 Evolve proposal guardrails | Done | `scripts/evolve-session.py`, `smoke-evolve-evidence.py` | Nothing |
+| P2.12 SEP-2640 and stdio serve-mcp | Done | `mcp-resources.json` (`skill://`), `scripts/_lib/mcp_server.py`, `agtmls serve-mcp` | Mirror in `agtmls-mcp` |
+| P2.13 CycloneDX 1.7 skill components | Done | `SBOM.cyclonedx.json` upgraded to 1.7 with skill digest and capability properties | Strict 1.7 schema green |
+| P2.14 Reach and interop | Done | `apm.yml`, `skills.sh.json`, `gh skill` check, `install --user`, `.github/workflows/interop.yml` | Nothing |
+| P2.16 Evidence export | Done | `scripts/_lib/evidence_export.py`, `agtmls evidence-export --format` (`json` or `csv`) | Nothing |
 
 **Next:** `0.0.36`. Review and merge `feat/v0.0.36`, align `agtmls-spec` and
 `agtmls-core` for P0.3/P0.4 parity, then tag lockstep `v0.0.36` (D19).
@@ -137,20 +143,20 @@ milestones.
 
 | ID | Question | Options | Recommendation | Blocks |
 | --- | --- | --- | --- | --- |
-| D1 | Publish a container image and distro packages? | A: container image plus Homebrew and Nix; B: Homebrew and Nix only; C: neither, marked not applicable | B: CI users already have `uvx agtmls==X` and the Action; a container adds a base image to patch | P1.23, P1.24 |
 | D2 | Recruit a second reviewer for Scorecard Code-Review and Contributors? | A: recruit one; B: accept the ceiling | B for now; record in section 5 ceilings | none |
 | D3 | Proceed with compact local-model profiles after Phase 0 spike? | A: go if paired 95% CI excludes zero; B: sampling Modelfiles only; C: drop | Decide on P2.7's measured result | P2.8, P2.9, P2.10, P2.11 |
 | D4 | Where do local profiles sit in release order? | A: after fleet release (0.0.43 to 0.0.46); B: interleaved; C: separate repo | A: install, eval and fleet items protect existing users first | P2.8, P2.9, P2.10, P2.11 |
 | D5 | Which skills become user-invoked only? | Decide per skill on P1.13 trigger data | Wait for P1.13 measurements | P1.13 |
 | D6 | Base models beyond `qwen3.5:4b`, committed Modelfiles, TypeScript scope? | Per question | Commit Modelfiles; TypeScript only when `tsc` present; spec once second tool reads it | P2.8, P2.10 |
-| D7 | How much of Milestone MI (SEP-2640, CycloneDX 1.7, private registry, OCI, spec 1.0) to schedule? | A: schedule after fleet release; B: pull SEP-2640 forward; C: defer until buyer asks | A, with SEP-2640 first | P2.12, P2.13, P2.14, P2.15, P2.16, P2.17, P2.18, P2.19 |
-| D19 | Tag 0.0.36 now with P0 and P1 branch work, or hold for remaining M36 items? | A: ship 0.0.36 now, move remaining M36 (`P1.6`, `P1.7`) to 0.0.37; B: hold 0.0.36 | A: ships F27/F28, upgrade ledgers, fleet, drift and standards immediately | P0.6 |
 
 ### Made
 
 | ID | Decision | Date | Effect on the Plan |
 | --- | --- | --- | --- |
+| D1 | Option B: ship Homebrew formula, Nix flake and `docs/packaging.md`; mark container images not applicable in `docs/PUBLISHING.md` | 2026-12-25 | Completes P1.23 and P1.24 (C5 reaches 10/10) |
+| D7 | Pull forward SEP-2640 `skill://` + `serve-mcp`, CycloneDX 1.7, APM/`skills.sh`/`gh skill` interop, and evidence export now | 2026-12-25 | Completes P2.12, P2.13, P2.14, P2.16 |
 | D8 | Tightened branch protection on `agtmls` `main` (`enforce_admins=true`, `required_signatures=true`, 12 checks) | 2026-12-25 | Completes P1.25 branch protection lift |
+| D19 | Option B: bundle D1 and D7 deliverables into `feat/v0.0.36` (PR #182) before merging and tagging lockstep `v0.0.36` | 2026-12-25 | Unblocks P0.6 after PR #182 merge |
 | D9 | Target buyer: regulated-enterprise platform and security teams; skill publishers are the free adoption channel | 2026-09-22 | Open-core seams in P1.21, P2.15, P2.16 |
 | D10 | Efficacy budget: hard caps of USD 25 per experiment and USD 100 per month | 2026-09-22 | P1.13 refuses to start over budget |
 | D11 | Signing-key custody: SSH key in protected release environment plus keyless Sigstore | 2026-09-22 | Done since v0.0.12 |
@@ -266,11 +272,11 @@ zero-dependency offline CLI, pre-write snapshots and local policy enforcement.
 
 | Category | Score | Primary Bottleneck | Key Unlock to 10 |
 | --- | --- | --- | --- |
-| Architecture and Features | 9/10 | SEP-2640 `skill://` MCP resources await D7 | P2.12 (D7) |
+| Architecture and Features | 10/10 | None (all 10/10 bar items shipped and gated) | Done |
 | Performance and Resources | 8/10 | Local 4B prompt profile spike and compact Modelfiles unmeasured | P2.7 (D3), P2.8 |
 | Security and Supply Chain | 9/10 | Seven members lack Scorecard; Linux egress still in audit mode | P0.1, P0.2, P1.30 |
 | Verification and Reliability | 9/10 | Real-model trigger gate and spec/Rust sync for P0.3/P0.4/P1.26 remain open | P0.3, P0.4, P1.13, P1.18 |
-| Product, DX and Observability | 9/10 | Lockstep 0.0.36 not yet tagged; Homebrew/Nix packaging awaits D1; member README links open | P0.6, P0.8, P1.23 (D1), P2.14 |
+| Product, DX and Observability | 9/10 | Lockstep 0.0.36 not yet tagged; member README plan links open | P0.6, P0.8 |
 
 #### Architecture and Features: 8 to 10
 
@@ -378,17 +384,17 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | C2 | Documentation | 9 | `docs/IMPLEMENTATION-PLAN.md`, `docs/MIGRATION.md`, `SCOPE.md`, clean `docs/ECOSYSTEM.md`, `ARCHITECTURE.md`, 5 ADRs, zero em dashes. Costs: rendered MkDocs/Zensical manual not yet built | `checks (all)`, `docs` |
 | C3 | Build and Install UX | 10 | `uvx`, `pipx`, `pip`, `Makefile` + `GNUmakefile`, manpage/completions, snapshots/restore, `released-digests.json` + `renames.json` `--upgrade`, crash-safe tx, single capability table | `checks (all)`, `devcontainer` |
 | C4 | Releases and Pre-built Binaries | 9 | Signed tags and index, Sigstore provenance, SBOMs, OIDC PyPI, full-asset checksums, em-dash check, `--check-remote` preflight. Costs: v0.0.36 pending tag | `release.yml`, `verify-release-assets` |
-| C5 | Packaging and Distribution | 5 | PyPI wheel/sdist and 7 runtime plugin manifests. Costs: no Homebrew/Nix/container or `docs/packaging.md` (blocked on D1) | none |
+| C5 | Packaging and Distribution | 10 | PyPI wheel/sdist, 7 runtime plugin manifests, Homebrew (`pkg/homebrew/agtmls.rb`), Nix (`pkg/nix/flake.nix`), `docs/packaging.md`, APM/`skills.sh`/`gh skill` interop, container N/A in `docs/PUBLISHING.md` (D1 B) | `checks (all)`, `interop.yml` |
 | C6 | Quality Gates in CI | 10 | Full gate, 100.0% floors (`all`, `core`, `unit`), empty complexity baseline, Python 3.10 to 3.14 on Linux/macOS + Windows, fuzzing, conformance, API-diff, bench | 12 required checks on `main` |
-| C7 | Supply Chain and Security | 9 | Zero runtime deps, `dependency-baseline.json`, `REUSE.toml`, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, `audit --diff` drift rules, plugin surfaces, `main` protection (D8). Costs: egress block, member Scorecards, CII 0 | `supply-chain`, `codeql`, `scorecard` |
+| C7 | Supply Chain and Security | 9 | Zero runtime deps, `dependency-baseline.json`, `REUSE.toml`, CycloneDX 1.7 skill SBOM, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, `audit --diff` drift rules, plugin surfaces, `main` protection (D8). Costs: egress block, member Scorecards, CII 0 | `supply-chain`, `codeql`, `scorecard` |
 | C8 | Community and Governance | 9 | `.compliance.yml`, updated `AGENTS.md`/`GEMINI.md`, CI-checked family table across 3 docs, `CITATION.cff`, templates, devcontainer. Ceiling 9 with one maintainer | `checks (all)` |
-| | **Average** | **8.8** | | |
+| | **Average** | **9.4** | | |
 
 ### Score History
 
 | Date | Engineering | Repository | Change and Reason |
 | --- | --- | --- | --- |
-| 2026-12-25 | 8.8 | 8.8 | Plan 7 on `feat/v0.0.36`: F27/F28, 100% floors, standards v0.0.26, upgrade/rename ledgers, crash-safe tx, single capability table, `fleet`, `audit --diff`, plugin surfaces, `stay_quiet` cases, `check-claims`, `usage`, D8 branch protection, stale branch cleanup |
+| 2026-12-25 | 9.0 | 9.4 | Plan 7 on `feat/v0.0.36`: F27/F28, 100% floors, standards v0.0.26, upgrade/rename ledgers, tx, capabilities, `fleet`, `audit --diff`, plugin surfaces, `stay_quiet`, `check-claims`, `usage`, D1 Homebrew/Nix, D7 SEP-2640 + `serve-mcp` + CycloneDX 1.7 + interop + `evidence-export`, D8 branch protection |
 | 2026-12-09 | 7.0 | 7.9 | Plan 6 at `ac4357f`: rewritten onto 14-section standard |
 | 2026-12-03 | 7.0 | 8.0 | Plan 5 at `e5f040d`: F27 to F32 discovered |
 
@@ -488,8 +494,8 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | P1.20 Fleet command | Kept | Done | `scripts/_lib/fleet.py` and `agtmls fleet <dir>` (text, JSON, SARIF) | Multi-repo fixture verified in unit tests |
 | P1.21 Local policy file | Kept | Done | `scripts/_lib/policy_file.py` and `agtmls policy` enforcing `agtmls-policy.json` | Policy denying unsigned index exits 1 with reason |
 | P1.22 Migration, scope and release notes | Kept | Done | `docs/MIGRATION.md`, `SCOPE.md`, `SECURITY.md` limits, `CHANGELOG.md` gap note | Docs committed and link-checked |
-| P1.23 Packaging generators | Kept | Blocked | Build formats D1 chooses under `pkg/` with `docs/packaging.md` | Smoke job passes or not applicable recorded (Blocked on D1) |
-| P1.24 Container image decision | Kept | Blocked | Distroless image under D1 A, or not applicable in `docs/PUBLISHING.md` | Published with attestation or recorded (Blocked on D1) |
+| P1.23 Packaging generators | Kept | Done | Generated `pkg/homebrew/agtmls.rb`, `pkg/nix/flake.nix`, `docs/packaging.md` via `generate-packaging.py` (D1 B) | Gated in `checks.json` and `interop.yml` |
+| P1.24 Container image decision | Kept | Done | Recorded container images not applicable in `docs/PUBLISHING.md` (D1 B) | Documented with rationale |
 | P1.25 Final Scorecard and compliance pass | Kept | Done | `main` branch protection tightened (D8); family table gated across README, ECOSYSTEM and IMPLEMENTATION-PLAN | Verified via `gh api` and `validate-prose-hygiene.py` |
 | P1.26 Instruction-file drift (`audit --diff`) | Kept | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-001`..`003`) and `agtmls audit --diff` | Branch removing constraint or deny rule exits 1 |
 | P1.27 Audit default plugin surfaces | Kept | Done | `scripts/_lib/foreign.py` audits plugin `commands/`, `agents/`, `bin/` and README scripts | None left in `NOT AUDITED` |
@@ -514,11 +520,11 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | P2.9 Compile-and-run local harness | Kept | Blocked | `scripts/run-local-evals.py` sandboxed harness with `--check` | Full Rust run committed (Blocked on D3, D4) |
 | P2.10 Measured local rules | Kept | Blocked | Derive rules from measured failures, confirm on held-out tasks | Kept rules beat baseline (Blocked on D3, D4, D6) |
 | P2.11 Local profile CLI and docs | Kept | Blocked | `agtmls ollama build`, `install` (loopback-only), `bench` | Refuses non-loopback `OLLAMA_HOST` (Blocked on D3, D4) |
-| P2.12 SEP-2640 and stdio serve-mcp | Kept | Open | Migrate `mcp-resources.json` to `skill://`, add `agtmls serve-mcp` | Both servers pass golden transcripts (D7, D12) |
-| P2.13 CycloneDX 1.7 and SPDX 3.0 | Kept | Open | Skills as components with capability and digest properties | Validates against 1.7 schema with negative test (D7) |
-| P2.14 Reach and interop | Kept | Open | `apm.yml`, `skills.sh.json`, `gh skill` layout, `install --user`, weekly `interop.yml` | Weekly interop verifies clean (D7) |
+| P2.12 SEP-2640 and stdio serve-mcp | Kept | Done | Migrated `mcp-resources.json` to `skill://` and added stdlib `agtmls serve-mcp` with golden transcript tests (D7, D12) | Golden stdio transcript suite passes |
+| P2.13 CycloneDX 1.7 and SPDX 3.0 | Kept | Done | Upgraded `SBOM.cyclonedx.json` to 1.7 with skill digest and capability components (D7) | Strict CycloneDX 1.7 schema validator passes |
+| P2.14 Reach and interop | Kept | Done | Generated `apm.yml`, `skills.sh.json`, `gh skill` check, `install --user`, and weekly `interop.yml` (D7) | `generate-interop.py --check` green |
 | P2.15 Private registry mode | Kept | Open | `--registry` (`file://` or `https://`) checked against policy allowed signers | Tampered mirror exits non-zero offline (D7) |
-| P2.16 Evidence export | Kept | Open | `agtmls evidence export --format` (`json` or `csv`) | Matches golden fixture (D7) |
+| P2.16 Evidence export | Kept | Done | Added `agtmls evidence-export --format` (`json` or `csv`) emitting supporting records (D7) | Golden JSON and CSV tests pass |
 | P2.17 OCI layout export and spec 1.0 | Kept | Open | Stdlib OCI 1.1 layout with signatures; freeze `agtmls-spec` 1.0 | `oras` reads layout; spec 1.0 tagged (D7) |
 | P2.18 Discovered skills and consent | Kept | Open | `audit --discovered` and consent fingerprints in lockfile | Unmanaged skill reported and enforceable (D7) |
 | P2.19 Verified mirrors and backlog | Kept | Open | Signed audits of popular packs at pinned SHAs; measured workflow skills | First two mirrors published and reproducible (D7) |

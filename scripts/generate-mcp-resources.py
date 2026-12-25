@@ -12,10 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "mcp-resources.json"
-# The scheme agtmls-mcp serves (src/tools.rs) and docs/ECOSYSTEM.md defines.
-# This file said `agtmls://skills/`, so a client that followed it asked the
-# server for URIs it did not know.
-URI_PREFIX = "agtmls://skill/"
+# SEP-2640 standard resource URI scheme for agent skills.
+URI_PREFIX = "skill://"
 
 
 def render() -> dict:

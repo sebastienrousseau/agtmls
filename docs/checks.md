@@ -59,6 +59,8 @@ python3 scripts/generate-released-digests.py --check
 python3 scripts/generate-catalog.py --check
 python3 scripts/generate-docs-site.py --check
 python3 scripts/generate-mcp-resources.py --check
+python3 scripts/generate-packaging.py --check
+python3 scripts/generate-interop.py --check
 python3 scripts/generate-benchmarks-doc.py --check
 python3 scripts/generate-checks-doc.py --check
 python3 scripts/generate-manpage.py --check

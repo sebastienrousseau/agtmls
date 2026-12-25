@@ -831,7 +831,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3bb6683d8cbd3ffeed092c48b090e66b2f29c4422154451c900b4e78c9241e40"
+          "content": "a968a411f69e7269cd4984133d883618bf9d1e16d109624134c1afd82ec27197"
         }
       ],
       "name": "checks.json",
@@ -2481,7 +2481,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5680a53f1d6f682a65530ea702dba47bc44cf68a316af1ada56c92aeb2f67a3a"
+          "content": "84b620264e8eaad55811811adcd2849641e6e95d0c7bf49cc1597189476da5ee"
         }
       ],
       "name": "scripts/_lib/capabilities.py",
@@ -2514,7 +2514,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8db241d0bd7b9962e2b32ca3d89b3b91a140cbf0b594fd272698eaf764c740dd"
+          "content": "d9424e47a2c069e0bcaae89295ff7fdbb6ceb20d9e17f0206b118acd2164d0c2"
         }
       ],
       "name": "scripts/_lib/cli_args.py",
@@ -2525,7 +2525,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "67cbe7e3a286da3636ce8739063d5ef0f5b315c8c23a5df4bdba85209f5c2bb4"
+          "content": "4eb29d1970fdf5897cda7f84974ef09c96766cfd9d44e007c445c18035d6fd05"
         }
       ],
       "name": "scripts/_lib/cli_parser.py",
@@ -2617,6 +2617,17 @@
         }
       ],
       "name": "scripts/_lib/emoji_data.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/evidence_export.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1f938a82be8a57769e5c0e8204b53ff4db881a713fe26489f5a36fca814675b6"
+        }
+      ],
+      "name": "scripts/_lib/evidence_export.py",
       "type": "file"
     },
     {
@@ -2716,6 +2727,17 @@
         }
       ],
       "name": "scripts/_lib/lockfile.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/mcp_server.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "edcedc200393cf4200d5d523a344714e818323572ef6d3cb853e861f35e78503"
+        }
+      ],
+      "name": "scripts/_lib/mcp_server.py",
       "type": "file"
     },
     {
@@ -3009,7 +3031,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "73b09d955438a822e96b2ab63156f19072d256e7a2e45e4108b37da79fbcf74b"
+          "content": "ad9ce9ba3f381c05f367164a2f26313bf271cb45d8c8139da8ba6539f3b0e9eb"
         }
       ],
       "name": "scripts/agtmls.py",
@@ -3148,6 +3170,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/export-evidence.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d795a4ab4893e7fda7777793ac48be1fa40bf94d8cb3a46953291cb447825627"
+        }
+      ],
+      "name": "scripts/export-evidence.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/export-registry.py",
       "hashes": [
         {
@@ -3225,6 +3258,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/generate-interop.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "553588301c21469deacd8df3ba6e02095eae5caead45271b7a57a90fa4a8aedb"
+        }
+      ],
+      "name": "scripts/generate-interop.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/generate-manpage.py",
       "hashes": [
         {
@@ -3240,10 +3284,21 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d7eee50378cd90cc987ec97b8f69b34e1e12f1fc9bfb0d1fd87ee2289850d315"
+          "content": "af6b774a5ef7818a518aa0b74e22981e18aafa9da8a3166de2768ec106459afb"
         }
       ],
       "name": "scripts/generate-mcp-resources.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/generate-packaging.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a4625ab6fb72e48732cc97c7badf2d70dfeaf123203e6b7d98a240c3083e599"
+        }
+      ],
+      "name": "scripts/generate-packaging.py",
       "type": "file"
     },
     {
@@ -3284,7 +3339,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1299fcca2ef1cde0e0d252faecffbc03684ef0a09935cc8220ac7f298f02a4cd"
+          "content": "86722d3c5c53dd7468b991be398002a747b6ae47fdcd0b533bd4d4a87a4de2e4"
         }
       ],
       "name": "scripts/generate-sbom.py",
@@ -3321,6 +3376,17 @@
         }
       ],
       "name": "scripts/import-skill.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/install-user-skills.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60f5732f459acb170b148c8833c9b43fc00f3661bd7a3682f6596431574d4839"
+        }
+      ],
+      "name": "scripts/install-user-skills.py",
       "type": "file"
     },
     {
@@ -3574,6 +3640,17 @@
         }
       ],
       "name": "scripts/scaffold-skill.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/serve-mcp.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eae866afd479443ae64bfa52e48bf8e7675ef014e03ac10c9056876244cc60ca"
+        }
+      ],
+      "name": "scripts/serve-mcp.py",
       "type": "file"
     },
     {
@@ -3867,7 +3944,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f645f39203d3d670dd409f614a833b48270368335c55ef2373eb76c9c06369db"
+          "content": "a31e8431c701f0de9e491e18471c7ccdcb49f04699825de0d1a41ea1d9f8c34b"
         }
       ],
       "name": "scripts/validate-cli-surface.py",
@@ -5742,6 +5819,1095 @@
       ],
       "name": "templates/skill/reference.md",
       "type": "file"
+    },
+    {
+      "bom-ref": "skill://agent-loop-design",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "83c0bd778c388a60d187e50e80187a7c87aca617aece4dbfea3bda7d470d3044"
+        }
+      ],
+      "name": "agent-loop-design",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "loops"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "false"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://ai-supply-chain-security",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7726c354869ca71d8c72a04882007a19080da0f29e8759233567a7086e6be2ba"
+        }
+      ],
+      "name": "ai-supply-chain-security",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "security"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Bash"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://anti-slop-pr-and-writing",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "812d94b39c52a9312dc4becdef4f44dbb354217a5ff958bd17f2d7349313b856"
+        }
+      ],
+      "name": "anti-slop-pr-and-writing",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "false"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://authoring-portable-skills",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7debe92d5763c3874f07a2f24ceea7290d73aecdcdc5caa5d836afc78c7c0902"
+        }
+      ],
+      "name": "authoring-portable-skills",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://brainstorming",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "37c97a5ef0ff273134383fbeb6017b5cf8bde0a582c4f72309920d3340001a57"
+        }
+      ],
+      "name": "brainstorming",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "false"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://cross-language-port",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3539d66d5d023efe475cdc3cab4a4bb12b07dec5e636f41f433ec8ad9cc3e9a9"
+        }
+      ],
+      "name": "cross-language-port",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://giving-code-review",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f3149be41b988b3f385f2801bfab638bab2b433a784d3e3534de12a1ae3cd9f"
+        }
+      ],
+      "name": "giving-code-review",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "false"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://handoff",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5fb2f3b5a43169e283e88551bf1a55ed7689458903b1dd7f1c6c3c16d24c9bf5"
+        }
+      ],
+      "name": "handoff",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "false"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://incident-response",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eaaa94dd0de70e1780099a32efa436e0290d796fea28a91626612c404b669953"
+        }
+      ],
+      "name": "incident-response",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-architecture-contract",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b5e000fdba36b7e5c602d2dc7384d5b4cd2da81823f7b3844b28175b4d96ab89"
+        }
+      ],
+      "name": "noyalib-architecture-contract",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-build-and-env",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f15ff7a145f09f58f89b771071f28758ac5985735bc71bf6f33d6f7b778885dd"
+        }
+      ],
+      "name": "noyalib-build-and-env",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-change-control",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cdbbbce268c46762e69a9f8bcc9e876719198cb7e6c213f575ceb3cb31e3177f"
+        }
+      ],
+      "name": "noyalib-change-control",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-ci-and-release",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "745dfe8598515f8c3a7f08da3a0c2e24d430211580f38fcbf7c86e38147b1aca"
+        }
+      ],
+      "name": "noyalib-ci-and-release",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-config-and-flags",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13ec523ad7bf0f4e5630ec324f126dbf2be08b59ae39e7be2e289f4f2b287dc6"
+        }
+      ],
+      "name": "noyalib-config-and-flags",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-coverage-campaign",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ced5f53b063e9e6c60cda7a079e63125505a1c729870f83d476018fe61d6a98c"
+        }
+      ],
+      "name": "noyalib-coverage-campaign",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-debugging-playbook",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8856fdeea41b550ef9ffdc9d42d5ee9891695dbc1fc1a23ba6aae19d776ff598"
+        }
+      ],
+      "name": "noyalib-debugging-playbook",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-diagnostics-and-tooling",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10d2bbcdba6f88582329519878ad512fc41dc21cf3341ed337592bac972ff158"
+        }
+      ],
+      "name": "noyalib-diagnostics-and-tooling",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-docs-and-writing",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "568bffaa7805d9693d2b5d8e36bb841f3110506ed95ad3c576527d566ced9a77"
+        }
+      ],
+      "name": "noyalib-docs-and-writing",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-external-positioning",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "83eb2276f1ec12c4a0883a96373db32fc18b7c0cbd4836d8d4dd49670c4ee7f5"
+        }
+      ],
+      "name": "noyalib-external-positioning",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-failure-archaeology",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d9db61a695895ca0d0bfe339672d93f92e0f63cbfd13c95a109afb98f79df8c"
+        }
+      ],
+      "name": "noyalib-failure-archaeology",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-research-frontier",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5ecdc8317a88236ed0feb3567774dde4aeb5e0f47495d09cceeab9341936ddc"
+        }
+      ],
+      "name": "noyalib-research-frontier",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://noyalib-validation-and-qa",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b5be316c5fe3791fb855271536e0f254f871e5ee4ffef0b7230b4062141aedc3"
+        }
+      ],
+      "name": "noyalib-validation-and-qa",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://pr-review-and-release",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b3047acde20acfd069dee9ca73e7694cb55fc855455bfb8b60f7c02a7e4eb835"
+        }
+      ],
+      "name": "pr-review-and-release",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "engineering"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://receiving-code-review",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b79f5f7ee13c3e1d17ac989c98be56b4b53655589e68e586aa797bef9900ad4b"
+        }
+      ],
+      "name": "receiving-code-review",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://refactoring-safely",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ac3403768de74fcae57b8e6ebcbee41576800a5bdf2a50e31cdcff393b91001"
+        }
+      ],
+      "name": "refactoring-safely",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://systematic-debugging",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d182d05afcb540c6738eadc5f38af22404b52974f93d5487008d2ff040e5c733"
+        }
+      ],
+      "name": "systematic-debugging",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://test-driven-development",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a9606d8c953cbec0d09ebeb73a4390f224a63ae9698b0d7947d47b4490d885b"
+        }
+      ],
+      "name": "test-driven-development",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://using-agtmls",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "310a4db6fb998774e4624448598300cca02d94b23c3aa2efa8450df9aa9305c3"
+        }
+      ],
+      "name": "using-agtmls",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "false"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://verification-before-completion",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f50a11bb40a5a2f9f386ecde0af29e6de201696b94e7426517b5baac072ad496"
+        }
+      ],
+      "name": "verification-before-completion",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Bash"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://vetting-a-skill-before-install",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e52990f5aebc25c48c4087b8344d15034c3f3516dd3b724d5d62f80d8d4ca3ae"
+        }
+      ],
+      "name": "vetting-a-skill-before-install",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://web-research-and-source-triage",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6d86db9205b395bb3f4455989b969521465e5d2044e2e1ebf7413b3eba8f9e18"
+        }
+      ],
+      "name": "web-research-and-source-triage",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "web-reach"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "false"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://writing-plans",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9703d5b05a5f72b52826d27385f862cdc86242e5ca800ea3ed6809ac04ec5706"
+        }
+      ],
+      "name": "writing-plans",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "general"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "low"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "none"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "false"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit"
+        }
+      ],
+      "type": "data"
+    },
+    {
+      "bom-ref": "skill://yaml-domain-reference",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b264516c18196478f3aa5343c7ab70389f2a0e9bea967e390dc59677c3074eeb"
+        }
+      ],
+      "name": "yaml-domain-reference",
+      "properties": [
+        {
+          "name": "agtmls:bundle",
+          "value": "noyalib"
+        },
+        {
+          "name": "agtmls:risk_level",
+          "value": "medium"
+        },
+        {
+          "name": "agtmls:network_access",
+          "value": "optional"
+        },
+        {
+          "name": "agtmls:executes_commands",
+          "value": "true"
+        },
+        {
+          "name": "agtmls:allowed_tools",
+          "value": "Read,Glob,Grep,Write,Edit,Bash,WebFetch,WebSearch"
+        }
+      ],
+      "type": "data"
     }
   ],
   "metadata": {
@@ -5762,7 +6928,7 @@
       "type": "application",
       "version": "0.0.35"
     },
-    "timestamp": "2026-12-25T23:14:22Z",
+    "timestamp": "2026-12-25T23:42:46Z",
     "tools": {
       "components": [
         {
@@ -5774,6 +6940,6 @@
     }
   },
   "serialNumber": "urn:uuid:6f1d1f3a-2a6d-5e55-9b7a-0c3a4f2b1d88",
-  "specVersion": "1.6",
+  "specVersion": "1.7",
   "version": 1
 }

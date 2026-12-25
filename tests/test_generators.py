@@ -182,7 +182,7 @@ class McpResourceTests(GeneratorBase):
         data = json.loads((self.fixture / "mcp-resources.json").read_text(encoding="utf-8"))
         self.assertTrue(data["resources"], "no resources")
         for resource in data["resources"]:
-            self.assertEqual(resource["uri"], f"agtmls://skill/{resource['name']}")
+            self.assertEqual(resource["uri"], f"skill://{resource['name']}")
 
 
 class SupplyChainGeneratorTests(GeneratorBase):
@@ -208,7 +208,7 @@ class SupplyChainGeneratorTests(GeneratorBase):
         bom = json.loads((self.fixture / "SBOM.cyclonedx.json").read_text(encoding="utf-8"))
         self.assertNotIn("files", bom, "CycloneDX has no top-level files key")
         self.assertTrue(bom["components"], "no components")
-        self.assertTrue(all(c["type"] == "file" for c in bom["components"]))
+        self.assertTrue(all(c["type"] in {"file", "data"} for c in bom["components"]))
 
     def test_a_tampered_sbom_is_reported_stale(self) -> None:
         self.drive("generate-sbom.py", "--write")

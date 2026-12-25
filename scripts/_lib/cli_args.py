@@ -105,3 +105,48 @@ def usage_args(args) -> list[str]:
     option(cmd, "--outcome", args.outcome)
     switch(cmd, "--json", args.json)
     return cmd
+
+
+def serve_mcp_args(args) -> list[str]:
+    """Arguments forwarded to serve-mcp.py."""
+    cmd: list[str] = []
+    option(cmd, "--root", args.root and args.root.resolve())
+    return cmd
+
+
+def evidence_export_args(args) -> list[str]:
+    """Arguments forwarded to export-evidence.py."""
+    cmd = ["--format", args.format]
+    option(cmd, "--runs-dir", args.runs_dir and args.runs_dir.resolve())
+    option(cmd, "--output", args.output and args.output.resolve())
+    return cmd
+
+
+def install_flags(args, cmd: list[str]) -> None:
+    """Append boolean workspace-install flags onto `cmd`."""
+    for flag, on in (("--skills-only", args.skills_only), ("--copy", args.copy),
+                     ("--force", args.force), ("--dry-run", args.dry_run), ("--upgrade", args.upgrade)):
+        switch(cmd, flag, on)
+
+
+def user_install_args(args) -> list[str]:
+    """Arguments forwarded to install-user-skills.py."""
+    cmd = [args.agent]
+    option(cmd, "--profile", args.profile)
+    repeated(cmd, "--bundle", args.bundle)
+    for flag, on in (("--copy", args.copy), ("--dry-run", args.dry_run),
+                     ("--upgrade", args.upgrade), ("--force", args.force)):
+        switch(cmd, flag, on)
+    return cmd
+
+
+def doctor_args(args) -> list[str]:
+    """Arguments forwarded to agtmls-doctor.py."""
+    cmd: list[str] = []
+    option(cmd, "--target", args.target and args.target.resolve())
+    option(cmd, "--agent", args.agent)
+    switch(cmd, "--skills-only", args.skills_only)
+    switch(cmd, "--installed", args.installed)
+    switch(cmd, "--json", args.json)
+    repeated(cmd, "--bundle", args.bundle)
+    return cmd

@@ -21,6 +21,11 @@ python3 scripts/agtmls.py fleet /path/to/repos --format json
 python3 scripts/agtmls.py check-claims transcript.json --json
 python3 scripts/agtmls.py usage --record --skill systematic-debugging --outcome pass
 python3 scripts/agtmls.py usage --json
+python3 scripts/agtmls.py serve-mcp
+python3 scripts/agtmls.py evidence-export --format json
+python3 scripts/agtmls.py packaging --check
+python3 scripts/agtmls.py interop --check
+python3 scripts/agtmls.py install rust claude --user --copy --dry-run
 python3 scripts/agtmls.py install rust claude --target /path/to/repo --upgrade --copy
 python3 scripts/agtmls.py list
 python3 scripts/agtmls.py list commands

@@ -1,0 +1,239 @@
+{
+  "license": "Apache-2.0 OR MIT",
+  "name": "agtmls",
+  "repository": "https://github.com/sebastienrousseau/agtmls",
+  "schema_version": 1,
+  "skills": [
+    {
+      "bundle": "loops",
+      "description": "Use when turning repeated agent work into a loop with trigger conditions, evidence, stopping criteria, uninstall state, validation checks, and reviewable artifacts.",
+      "integrity": "sha256:83c0bd778c388a60d187e50e80187a7c87aca617aece4dbfea3bda7d470d3044",
+      "name": "agent-loop-design",
+      "path": "skills/agent-loop-design/SKILL.md"
+    },
+    {
+      "bundle": "security",
+      "description": "Use when auditing AI-agent supply chain risk, prompt or skill provenance, dependency trust, SBOM/SLSA evidence, MCP tool-poisoning, package provenance, or agent runtime guardrails before release.",
+      "integrity": "sha256:7726c354869ca71d8c72a04882007a19080da0f29e8759233567a7086e6be2ba",
+      "name": "ai-supply-chain-security",
+      "path": "skills/ai-supply-chain-security/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Eliminate AI slop, clichés, sycophancy, and robotic filler from PR descriptions, commit messages, code comments, and technical documentation. Load when reviewing or authoring PRs, drafting release notes, or stripping conversational apologies and binary contrasts while preserving human voice and technical facts.",
+      "integrity": "sha256:812d94b39c52a9312dc4becdef4f44dbb354217a5ff958bd17f2d7349313b856",
+      "name": "anti-slop-pr-and-writing",
+      "path": "skills/anti-slop-pr-and-writing/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Use when writing or editing a SKILL.md that more than one agent will read (Claude Code, Codex, Antigravity, Cursor, Copilot, Gemini CLI, OpenCode). Keeps the shared file to what every agent honours, sizes the body, checks it with validate-skills.py and the agents themselves, and requires evidence before calling it hardened. Not for choosing what a skill should teach.",
+      "integrity": "sha256:7debe92d5763c3874f07a2f24ceea7290d73aecdcdc5caa5d836afc78c7c0902",
+      "name": "authoring-portable-skills",
+      "path": "skills/authoring-portable-skills/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Turn a vague request into a specification before any plan or code exists. Load when an ask is underspecified, when a feature request arrives with no acceptance criteria, or when you notice you are guessing at what someone wants. Surfaces the decisions, constraints, and deliberate non-goals by asking rather than assuming. Not for diagnosing a defect.",
+      "integrity": "sha256:37c97a5ef0ff273134383fbeb6017b5cf8bde0a582c4f72309920d3340001a57",
+      "name": "brainstorming",
+      "path": "skills/brainstorming/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Port a module, CLI, or function between Rust, Python, Go, C++, Swift, TypeScript, JavaScript, Ruby, and Bash - preserving logic, adopting target idioms, and proving equivalence with a differential golden-I/O harness. Use for 'port/rewrite this in <lang>'. Not micro-snippets or redesigns.",
+      "integrity": "sha256:3539d66d5d023efe475cdc3cab4a4bb12b07dec5e636f41f433ec8ad9cc3e9a9",
+      "name": "cross-language-port",
+      "path": "skills/cross-language-port/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Review someone else's change so the feedback is actionable and proportionate. Load when reading a pull request, diff, or patch you did not write, and when deciding whether a concern is blocking or merely a preference. Prioritises correctness over style, labels every comment with its severity, and separates what must change from what you would have done differently.",
+      "integrity": "sha256:9f3149be41b988b3f385f2801bfab638bab2b433a784d3e3534de12a1ae3cd9f",
+      "name": "giving-code-review",
+      "path": "skills/giving-code-review/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Write the note that lets someone else — or a later session — resume work in progress without re-deriving it. Load when context is running out, when pausing unfinished work, when switching who or what continues it, and when asked where things stand. Records tree state, evidence, the next concrete action, and the dead ends. Not a summary of what you did.",
+      "integrity": "sha256:5fb2f3b5a43169e283e88551bf1a55ed7689458903b1dd7f1c6c3c16d24c9bf5",
+      "name": "handoff",
+      "path": "skills/handoff/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Restore service first, find the cause afterwards. Load when something is broken in production right now: an outage, a bad deploy, data at risk, alerts firing, users affected. Prioritises mitigation over diagnosis, keeps a running timeline, and defers the root cause to a blameless follow-up. Not for unhurried debugging of a reproducible defect.",
+      "integrity": "sha256:eaaa94dd0de70e1780099a32efa436e0290d796fea28a91626612c404b669953",
+      "name": "incident-response",
+      "path": "skills/incident-response/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "Load-bearing design decisions, invariants, and weak points in noyalib's parser, loader, and CST. Use before editing scanner, loader, streaming, or CST code, or answering 'why are there three loaders' and 'explain value_target_bypass and stream_eligible'. Not incidents (noyalib-failure-archaeology).",
+      "integrity": "sha256:b5e000fdba36b7e5c602d2dc7384d5b4cd2da81823f7b3844b28175b4d96ab89",
+      "name": "noyalib-architecture-contract",
+      "path": "packs/noyalib/skills/noyalib-architecture-contract/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "Recreate a working noyalib dev environment and fix toolchain, MSRV, and Apple-Silicon traps. Use when cargo build, cargo test, make, fuzz, Miri, or coverage fails before the code is in scope.",
+      "integrity": "sha256:f15ff7a145f09f58f89b771071f28758ac5985735bc71bf6f33d6f7b778885dd",
+      "name": "noyalib-build-and-env",
+      "path": "packs/noyalib/skills/noyalib-build-and-env/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "The noyalib rulebook: classify a change, pick the gates it must pass, non-negotiables (unsafe, signed commits, ADR triggers, MSRV, panic policy), PR flow. Use for 'am I allowed to do X' or judging release readiness. Not the runbook (noyalib-ci-and-release).",
+      "integrity": "sha256:cdbbbce268c46762e69a9f8bcc9e876719198cb7e6c213f575ceb3cb31e3177f",
+      "name": "noyalib-change-control",
+      "path": "packs/noyalib/skills/noyalib-change-control/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "Operate noyalib CI and ship releases: workflow graph, cache-poisoning doctrine, supply-chain gates, tag-driven release flow. Use for red CI, release prep, tagging, cargo-vet or cargo-deny failures. Not which-gates-apply (noyalib-change-control).",
+      "integrity": "sha256:745dfe8598515f8c3a7f08da3a0c2e24d430211580f38fcbf7c86e38147b1aca",
+      "name": "noyalib-ci-and-release",
+      "path": "packs/noyalib/skills/noyalib-ci-and-release/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "Every noyalib configuration axis: Cargo features, ParserConfig DoS budgets and toggles, SerializerConfig, preset constructors. Use for 'what does feature X do', 'how do I limit Y', 'what is the default for max_document_length', 'does strict reject duplicate keys', or adding a new axis safely.",
+      "integrity": "sha256:13ec523ad7bf0f4e5630ec324f126dbf2be08b59ae39e7be2e289f4f2b287dc6",
+      "name": "noyalib-config-and-flags",
+      "path": "packs/noyalib/skills/noyalib-config-and-flags/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "Raise noyalib line, branch, and function coverage toward the 98% target. Use for 'raise coverage', llvm-cov gaps, coverage-gap triage, ratcheting fail-under thresholds, or picking the next coverage target. Fences off the known wrong turns (chasing 100%, weakening thresholds).",
+      "integrity": "sha256:ced5f53b063e9e6c60cda7a079e63125505a1c729870f83d476018fe61d6a98c",
+      "name": "noyalib-coverage-campaign",
+      "path": "packs/noyalib/skills/noyalib-coverage-campaign/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "Symptom-driven triage for noyalib: failing tests, a no_std build that broke despite green CI, surprising parse results, wrong spans, unexpected budget errors, Value-vs-struct disagreement, column desync. Use when answering 'why does the parse differ' fast.",
+      "integrity": "sha256:8856fdeea41b550ef9ffdc9d42d5ee9891695dbc1fc1a23ba6aae19d776ff598",
+      "name": "noyalib-debugging-playbook",
+      "path": "packs/noyalib/skills/noyalib-debugging-playbook/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "Measure instead of eyeball. Use when running or reading coverage, Miri, criterion benchmarks, or cargo-fuzz on noyalib, when interpreting what an llvm-cov regions percentage means, or when a claim needs evidence rather than assertion.",
+      "integrity": "sha256:10d2bbcdba6f88582329519878ad512fc41dc21cf3341ed337592bac972ff158",
+      "name": "noyalib-diagnostics-and-tooling",
+      "path": "packs/noyalib/skills/noyalib-diagnostics-and-tooling/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "Maintain noyalib's docs of record and house writing style. Use when authoring or editing README, CHANGELOG, RELEASE-NOTES-vX.Y.Z.md, ADRs under doc/adr/, doc/POLICIES.md, doc/ARCHITECTURE.md, doc/USER-GUIDE.md, GLOSSARY.md, MIGRATION*.md, GETTING_STARTED.md, or crate-level and item-level rustdoc. Covers house rustdoc style (# Examples, # Errors, runnable doctests), commit-message archaeology (Assisted-by trailer, symptom/root-cause bodies), SPDX/REUSE headers per file type, ADR lifecycle (when required, template, post-implementation updates), release-notes template, and the version-refs release audit. Do NOT use for release mechanics (see noyalib-ci-and-release) or competitive positioning (see noyalib-external-positioning).",
+      "integrity": "sha256:568bffaa7805d9693d2b5d8e36bb841f3110506ed95ad3c576527d566ced9a77",
+      "name": "noyalib-docs-and-writing",
+      "path": "packs/noyalib/skills/noyalib-docs-and-writing/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "How noyalib is described publicly: ecosystem map, provable differentiators, claiming rules, migration guides, and the COMPARISON matrix against other Rust YAML crates. Use when writing or reviewing README claims, release notes, launch copy, 'why noyalib vs X', or 'can we claim noyalib is faster than yaml-rust2 or saphyr'. Dated claims must be re-verified before publishing.",
+      "integrity": "sha256:83eb2276f1ec12c4a0883a96373db32fc18b7c0cbd4836d8d4dd49670c4ee7f5",
+      "name": "noyalib-external-positioning",
+      "path": "packs/noyalib/skills/noyalib-external-positioning/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "The chronicle of noyalib's settled battles: symptom, root cause, evidence, and what NOT to retry. Load BEFORE proposing a fix or refactor - 'has this been tried', 'why is X shaped that way', 'is there regression history here', 'look up the cache poisoning incident behind no_std', 'was the BOM column desync ever fixed'.",
+      "integrity": "sha256:8d9db61a695895ca0d0bfe339672d93f92e0f63cbfd13c95a109afb98f79df8c",
+      "name": "noyalib-failure-archaeology",
+      "path": "packs/noyalib/skills/noyalib-failure-archaeology/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "Open research directions for noyalib and the evidence bar an idea must clear. Use for 'is there a research angle', 'what's worth a paper, RFC, or upstream PR', or setting a falsifiable spec-conformance milestone. Ambitions stay OPEN and CANDIDATE, never roadmap commitments.",
+      "integrity": "sha256:e5ecdc8317a88236ed0feb3567774dde4aeb5e0f47495d09cceeab9341936ddc",
+      "name": "noyalib-research-frontier",
+      "path": "packs/noyalib/skills/noyalib-research-frontier/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "What counts as evidence in noyalib. Use before opening a PR, claiming a fix is done, or adding a test: the evidence bar, test taxonomy, doctest rules, cross-loader parity regression tests, acceptance thresholds. Not running tools (noyalib-diagnostics-and-tooling).",
+      "integrity": "sha256:b5be316c5fe3791fb855271536e0f254f871e5ee4ffef0b7230b4062141aedc3",
+      "name": "noyalib-validation-and-qa",
+      "path": "packs/noyalib/skills/noyalib-validation-and-qa/SKILL.md"
+    },
+    {
+      "bundle": "engineering",
+      "description": "Use when preparing a pull request, judging release readiness, reviewing implementation risk with release discipline, writing release notes, checking CI, packaging artifacts, or deciding whether a repository is ready to ship.",
+      "integrity": "sha256:b3047acde20acfd069dee9ca73e7694cb55fc855455bfb8b60f7c02a7e4eb835",
+      "name": "pr-review-and-release",
+      "path": "skills/pr-review-and-release/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Respond to review feedback on your own change without reflexively complying or reflexively defending. Load when handling a change request on your own PR, when a reviewer leaves comments, disagrees with an approach, or asks for something out of scope, and when deciding whether to argue a point or accept it. Every comment gets a decision and a reply; silent edits and silent skips are the failure modes.",
+      "integrity": "sha256:b79f5f7ee13c3e1d17ac989c98be56b4b53655589e68e586aa797bef9900ad4b",
+      "name": "receiving-code-review",
+      "path": "skills/receiving-code-review/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Change the shape of code without changing what it does. Load when you extract, rename, move, deduplicate, or restructure a module safely across its call sites, and whenever a diff mixes restructuring with new behaviour. Requires a characterisation net before the first edit and keeps structural and behavioural changes in separate commits.",
+      "integrity": "sha256:8ac3403768de74fcae57b8e6ebcbee41576800a5bdf2a50e31cdcff393b91001",
+      "name": "refactoring-safely",
+      "path": "skills/refactoring-safely/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Find the root cause of a defect before changing anything. Load when something crashes, hangs, returns the wrong value, fails intermittently, or broke after a change, and the cause is not yet known. Drives reproduce, localize by bisection, explain the mechanism, then fix with a failing-first regression test. Replaces guess-and-check editing.",
+      "integrity": "sha256:d182d05afcb540c6738eadc5f38af22404b52974f93d5487008d2ff040e5c733",
+      "name": "systematic-debugging",
+      "path": "skills/systematic-debugging/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Write the failing test first, then the code that makes it pass. Load when adding behaviour, changing behaviour, or pinning a bug, and whenever a test was authored after the code it covers. Enforces red-green-refactor with an observed red phase, so a test that never failed is never mistaken for proof.",
+      "integrity": "sha256:2a9606d8c953cbec0d09ebeb73a4390f224a63ae9698b0d7947d47b4490d885b",
+      "name": "test-driven-development",
+      "path": "skills/test-driven-development/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Meta-router for the AgtMLS skill catalog. Read first when unsure which AgtMLS skill applies, when several look relevant, when asking 'is there a skill for porting or noyalib work', or when onboarding to how the hub's skills and shared references fit together.",
+      "integrity": "sha256:310a4db6fb998774e4624448598300cca02d94b23c3aa2efa8450df9aa9305c3",
+      "name": "using-agtmls",
+      "path": "skills/using-agtmls/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "The gate between doing work and claiming it is done. Load before saying finished, fixed, working, or ready, before marking a task complete, and before reporting an outcome to a human. Converts each claim into the observation that would justify it, and names the rationalizations that let unverified work ship. Not the project's own evidence bar or test taxonomy.",
+      "integrity": "sha256:f50a11bb40a5a2f9f386ecde0af29e6de201696b94e7426517b5baac072ad496",
+      "name": "verification-before-completion",
+      "path": "skills/verification-before-completion/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Use before installing, importing or enabling a third-party skill, plugin, marketplace or skills repository in Claude Code, Codex, Antigravity, Cursor or any agent. Pins the source to a commit, audits every skill and the agent configuration it ships, reads what the audit could not cover, and ends in install, mirror or refuse. Not for auditing this registry's own skills.",
+      "integrity": "sha256:e52990f5aebc25c48c4087b8344d15034c3f3516dd3b724d5d62f80d8d4ca3ae",
+      "name": "vetting-a-skill-before-install",
+      "path": "skills/vetting-a-skill-before-install/SKILL.md"
+    },
+    {
+      "bundle": "web-reach",
+      "description": "Use when gathering current web evidence, comparing sources, triaging credibility, reading GitHub repositories, checking docs, or deciding whether a claim needs live verification.",
+      "integrity": "sha256:6d86db9205b395bb3f4455989b969521465e5d2044e2e1ebf7413b3eba8f9e18",
+      "name": "web-research-and-source-triage",
+      "path": "skills/web-research-and-source-triage/SKILL.md"
+    },
+    {
+      "bundle": null,
+      "description": "Turn a vague or multi-step request into an ordered list of small steps, each with its own done-condition and verification. Load before starting work that touches several files, has unclear scope, or spans more than one session, and when a request needs decomposing before any code is written. Produces a plan a reviewer can check against, not a to-do list.",
+      "integrity": "sha256:9703d5b05a5f72b52826d27385f862cdc86242e5ca800ea3ed6809ac04ec5706",
+      "name": "writing-plans",
+      "path": "skills/writing-plans/SKILL.md"
+    },
+    {
+      "bundle": "noyalib",
+      "description": "YAML 1.2.2 semantics as noyalib implements them: scalar resolution, block vs flow, chomping, anchors, aliases, merge keys with DoS budgets, tags, 1.1-vs-1.2 flags, the Norway problem, and whether nan or octal 0o7 scalars resolve. Use for spec-conformance and plain-scalar questions.",
+      "integrity": "sha256:b264516c18196478f3aa5343c7ab70389f2a0e9bea967e390dc59677c3074eeb",
+      "name": "yaml-domain-reference",
+      "path": "packs/noyalib/skills/yaml-domain-reference/SKILL.md"
+    }
+  ]
+}

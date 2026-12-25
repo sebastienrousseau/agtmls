@@ -55,6 +55,18 @@ def skills_dirs(target: Path, root: Path = ROOT) -> dict[str, Path]:
     return {name: target / spec["skills_dir"] for name, spec in agents.items()}
 
 
+def user_skills_dir(agent: str, root: Path = ROOT) -> Path:
+    """Return the expanded user-level skills directory for `agent`, or raise ValueError."""
+    key = canonical_agent(agent)
+    spec = load_providers(root).get("native_agents", {}).get(key)
+    if spec is None:
+        raise ValueError(f"Unknown agent CLI: '{agent}'")
+    dirs = spec.get("user_skills_dirs") or []
+    if not dirs:
+        raise ValueError(f"Agent '{key}' declares no user-level skills directory in providers.json")
+    return Path(str(dirs[0])).expanduser()
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     if len(args) != 2 or args[0] != "resolve":

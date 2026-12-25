@@ -154,5 +154,5 @@ class SbomCoverageTests(SubsetCase):
         code, output = self.drive("--format", "cyclonedx", module=module)
         self.assertEqual(code, 0, output)
         bom = json.loads(output)
-        self.assertEqual((bom["bomFormat"], bom["specVersion"]), ("CycloneDX", "1.6"))
+        self.assertEqual((bom["bomFormat"], bom["specVersion"]), ("CycloneDX", "1.7"))
         self.assertFalse(self.path("SBOM.spdx.json").exists(), "printing must not write")

@@ -154,9 +154,17 @@ def _evolution_commands(sub) -> None:
     plugin_manifests.add_argument("--write", action="store_true")
     plugin_manifests.add_argument("--check", action="store_true")
 
-    sbom = sub.add_parser("sbom", help="generate the SPDX 2.3 and CycloneDX 1.6 SBOMs, or check them")
+    sbom = sub.add_parser("sbom", help="generate the SPDX 2.3 and CycloneDX 1.7 SBOMs, or check them")
     sbom.add_argument("--write", action="store_true")
     sbom.add_argument("--check", action="store_true")
+
+    packaging = sub.add_parser("packaging", help="generate Homebrew and Nix packaging assets under pkg/, or check them")
+    packaging.add_argument("--write", action="store_true")
+    packaging.add_argument("--check", action="store_true")
+
+    interop = sub.add_parser("interop", help="generate APM and skills.sh interop manifests, or check them")
+    interop.add_argument("--write", action="store_true")
+    interop.add_argument("--check", action="store_true")
 
     provenance = sub.add_parser("provenance", help="generate the in-toto SLSA provenance statement, or check it")
     provenance.add_argument("--write", action="store_true")
@@ -175,6 +183,11 @@ def _evolution_commands(sub) -> None:
     diff_cmd.add_argument("--to", dest="new", help="defaults to this registry's index.json")
     diff_cmd.add_argument("--json", action="store_true")
 
+    sub.add_parser("release-check", help="run the release-focused checks")
+
+
+def _platform_commands(sub) -> None:
+    """Workspace governance, fleet, MCP server, and evidence export subcommands."""
     restore_cmd = sub.add_parser("restore", help="list or restore pre-write workspace snapshots")
     restore_cmd.add_argument("snapshot_id", nargs="?")
     restore_cmd.add_argument("--list", action="store_true")
@@ -206,7 +219,13 @@ def _evolution_commands(sub) -> None:
     usage_cmd.add_argument("--outcome", choices=["invoked", "pass", "fail", "skipped"], default="invoked")
     usage_cmd.add_argument("--json", action="store_true")
 
-    sub.add_parser("release-check", help="run the release-focused checks")
+    serve_mcp = sub.add_parser("serve-mcp", help="run the stdlib MCP server over stdio serving SEP-2640 skill:// resources")
+    serve_mcp.add_argument("--root", type=Path)
+
+    ev_export = sub.add_parser("evidence-export", help="export supporting audit and invocation evidence as JSON or CSV")
+    ev_export.add_argument("--format", choices=["json", "csv"], default="json")
+    ev_export.add_argument("--runs-dir", type=Path)
+    ev_export.add_argument("--output", type=Path)
 
 
 def _audit_commands(sub) -> None:
@@ -257,36 +276,16 @@ def _install_commands(sub, agents: list[str]) -> None:
     install.add_argument("language")
     install.add_argument("agent", choices=agents)
     install.add_argument("--target", type=Path, default=Path.cwd())
-    install.add_argument("--allow-home", action="store_true",
-                         help="install even though the target is the home directory")
+    install.add_argument("--allow-home", action="store_true", help="install even though the target is the home directory")
     install.add_argument("--skills-only", action="store_true")
-    install.add_argument(
-        "--copy",
-        action="store_true",
-        help="copy skills instead of symlinking (required when the hub is a packaged wheel)",
-    )
+    install.add_argument("--copy", action="store_true", help="copy skills instead of symlinking")
     install.add_argument("--bundle", action="append", default=[])
     install.add_argument("--profile")
-    install.add_argument(
-        "--force",
-        action="store_true",
-        help="back up and overwrite a prompt file AgtMLS did not generate",
-    )
-    install.add_argument(
-        "--dry-run",
-        action="store_true",
-        help="print every planned change and exit without touching disk",
-    )
-    install.add_argument(
-        "--upgrade",
-        action="store_true",
-        help="replace stale published skills while preserving hand edits and converging renames",
-    )
-    install.add_argument(
-        "--no-verify",
-        action="store_true",
-        help="skip the integrity check against index.json (not recommended)",
-    )
+    install.add_argument("--force", action="store_true", help="back up and overwrite a prompt file AgtMLS did not generate")
+    install.add_argument("--dry-run", action="store_true", help="print every planned change and exit without touching disk")
+    install.add_argument("--user", action="store_true", help="install skills into the agent's user-level skills directory")
+    install.add_argument("--upgrade", action="store_true", help="replace stale published skills while preserving hand edits")
+    install.add_argument("--no-verify", action="store_true", help="skip the integrity check against index.json (not recommended)")
 
     verify = sub.add_parser(
         "verify", help="check an installed tree against its .agtmls/manifest.json lockfile"
@@ -329,6 +328,7 @@ def build_parser() -> argparse.ArgumentParser:
     _inspection_commands(sub, agents)
     _generator_commands(sub)
     _evolution_commands(sub)
+    _platform_commands(sub)
     _audit_commands(sub)
     _install_commands(sub, agents)
     return parser
