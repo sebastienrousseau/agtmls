@@ -45,6 +45,9 @@ def title(version: str) -> str:
     return f"AgtMLS {version}"
 
 
+EM_DASH = "\u2014"
+
+
 def highlight_problems(name: str, text: str) -> list[str]:
     """Two to four `* **Feature**: sentence` bullets under `## Highlights ⭐️`."""
     highlights = section(text, HIGHLIGHTS)
@@ -52,6 +55,8 @@ def highlight_problems(name: str, text: str) -> list[str]:
         return [f"{name}: needs a `## {HIGHLIGHTS}` section of user-visible changes"]
     bullets = [line for line in highlights.splitlines() if line.startswith(("* ", "- "))]
     errors = []
+    if EM_DASH in text:
+        errors.append(f"{name}: em dash (U+2014) is forbidden in release notes; use commas, colons or parentheses")
     if not 2 <= len(bullets) <= 4:
         errors.append(f"{name}: `## {HIGHLIGHTS}` needs two to four bullets, not {len(bullets)}")
     errors += [
@@ -86,15 +91,27 @@ def page_problems(name: str, text: str) -> list[str]:
     return errors
 
 
+def _checksums_match(listed: dict[str, str], expected: dict[str, str], sums_digest: str | None) -> bool:
+    if listed == expected:
+        return True
+    rest = dict(listed)
+    self_hash = rest.pop("SHA256SUMS", None)
+    if self_hash is None or rest != expected:
+        return False
+    return sums_digest is None or self_hash == sums_digest
+
+
 def notes_problems(
-    name: str, text: str, sums: str | None, pending: bool = False, published: bool = False
+    name: str, text: str, sums: str | None, pending: bool = False, published: bool = False,
+    sums_digest: str | None = None,
 ) -> list[str]:
     """Everything missing from release notes `text`, called `name` in messages.
 
-    `sums` is the SHA256SUMS text the Checksums section must equal. Without
-    it, `pending` accepts a Checksums section that says so -- for a release
-    whose artifacts are built only after its tag is pushed. `published`
-    also requires the generated sections of a composed release page.
+    `sums` is the SHA256SUMS text the Checksums section must equal (with an
+    optional extra line hashing `SHA256SUMS` itself). Without it, `pending`
+    accepts a Checksums section that says so -- for a release whose artifacts
+    are built only after its tag is pushed. `published` also requires the
+    generated sections of a composed release page.
     """
     errors = highlight_problems(name, text)
     checksums = section(text, CHECKSUMS)
@@ -104,7 +121,7 @@ def notes_problems(
         expected, problems = parse_sums(sums)
         errors.extend(problems)
         listed, _ = parse_sums(checksums.replace("```", ""))
-        if listed != expected:
+        if not _checksums_match(listed, expected, sums_digest):
             errors.append(f"{name}: Checksums section does not equal SHA256SUMS")
     elif not pending:
         errors.append(f"{name}: no SHA256SUMS to check the Checksums section against")

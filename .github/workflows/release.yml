@@ -270,7 +270,7 @@ jobs:
             gh api "repos/$REPO/commits?sha=$TAG&per_page=100" > dist/commits.json
           fi
           python3 tooling/scripts/release-body.py --tag "$TAG" \
-            --notes-dir tooling/docs/release-notes --sums dist/assets/SHA256SUMS \
+            --notes-dir tooling/docs/release-notes --assets dist/assets \
             --generated dist/generated.md --commits dist/commits.json --out dist/body.md
       - name: Attach assets to the GitHub release
         if: ${{ !inputs.dry_run }}

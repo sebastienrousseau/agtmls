@@ -34,12 +34,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from _lib.release_notes import notes_problems  # noqa: E402  (scripts path first)
 
 PROJECT = "AgtMLS"
+REPO = "sebastienrousseau/agtmls"
 KEYS = ROOT / "KEYS.asc"
 TAG = re.compile(r"^v(0\.0\.\d+)$")
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True, check=False)
+
+
+def gh(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["gh", *args], cwd=ROOT, text=True, capture_output=True, check=False)
 
 
 def versions_at(commit: str) -> dict[str, str]:
@@ -105,6 +110,27 @@ def check_notes(notes: Path, sums: Path | None, pending: bool) -> list[str]:
     )
 
 
+def check_remote(repo: str) -> list[str]:
+    """Zero open Dependabot, code-scanning, secret-scanning alerts and zero open issues (AGENTS.md section 0)."""
+    errors: list[str] = []
+    for kind in ("dependabot", "code-scanning", "secret-scanning"):
+        proc = gh("api", f"repos/{repo}/{kind}/alerts?state=open&per_page=100")
+        if proc.returncode != 0:
+            errors.append(f"could not query {kind} alerts for {repo}: {proc.stderr.strip()}")
+            continue
+        alerts = json.loads(proc.stdout or "[]")
+        if alerts:
+            errors.append(f"{repo} has {len(alerts)} open {kind} alert(s); resolve before releasing")
+    proc = gh("issue", "list", "--repo", repo, "--state", "open", "--json", "number")
+    if proc.returncode != 0:
+        errors.append(f"could not query open issues for {repo}: {proc.stderr.strip()}")
+    else:
+        issues = json.loads(proc.stdout or "[]")
+        if issues:
+            errors.append(f"{repo} has {len(issues)} open issue(s); resolve before releasing")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--tag", required=True, help="the release tag, v<version>")
@@ -113,6 +139,9 @@ def main() -> int:
     parser.add_argument("--sums", type=Path, help="SHA256SUMS of the built artifacts")
     parser.add_argument("--pending-checksums", action="store_true",
                         help="accept notes whose checksums are added after CI builds the artifacts")
+    parser.add_argument("--check-remote", action="store_true",
+                        help="also require zero open security alerts and zero open issues via gh")
+    parser.add_argument("--repo", default=REPO, help="GitHub owner/repo for --check-remote")
     args = parser.parse_args()
 
     match = TAG.match(args.tag)
@@ -122,6 +151,8 @@ def main() -> int:
     version = match.group(1)
     errors = check_tag(args.tag, version, args.commit)
     errors += check_notes(args.notes, args.sums, args.pending_checksums)
+    if args.check_remote:
+        errors += check_remote(args.repo)
     if errors:
         for error in errors:
             print(f"FAIL: {error}")

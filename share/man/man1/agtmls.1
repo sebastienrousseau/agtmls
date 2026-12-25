@@ -15,10 +15,10 @@ prompts, commands and subagents. Each skill is content-addressed, the index is
 signed, and an install is recorded in a lockfile that \fBverify\fR checks.
 .SH COMMANDS
 .TP
-\fBdoctor\fR [\-h] [\-\-target TARGET] [\-\-agent {aider,antigravity,claude,codex}] [\-\-skills\-only] [\-\-bundle BUNDLE] [\-\-installed]
+\fBdoctor\fR [\-h] [\-\-target TARGET] [\-\-agent {aider,antigravity,claude,codex}] [\-\-skills\-only] [\-\-bundle BUNDLE] [\-\-installed] [\-\-json]
 health checks for a checkout, or with \-\-installed the installed registry and a target.
 .TP
-\fBstatus\fR [\-h] [\-\-target TARGET] [\-\-agent {aider,antigravity,claude,codex}] [\-\-skills\-only] [\-\-bundle BUNDLE] [\-\-installed]
+\fBstatus\fR [\-h] [\-\-target TARGET] [\-\-agent {aider,antigravity,claude,codex}] [\-\-skills\-only] [\-\-bundle BUNDLE] [\-\-installed] [\-\-json]
 the same checks as doctor.
 .TP
 \fBcheck\fR [\-h]
@@ -63,8 +63,8 @@ rehearse a release without tagging or publishing.
 \fBverify-release-assets\fR [\-h] [\-\-tag TAG] [\-\-repo REPO] [\-\-out\-dir OUT_DIR]
 download a GitHub release and verify its checksums and tarball manifests.
 .TP
-\fBevolve\fR [\-h] \-\-skill\-name SKILL_NAME transcript
-turn a session transcript into a redacted skill\-evolution proposal.
+\fBevolve\fR [\-h] \-\-skill\-name SKILL_NAME [\-\-reason REASON] transcripts [transcripts ...]
+turn corroborated session transcripts into a redacted skill\-evolution proposal.
 .TP
 \fBevidence\fR [\-h] \-\-skill SKILL [\-\-command EVIDENCE_COMMANDS] [\-\-file FILE] [\-\-outcome OUTCOME]
 record a local skill invocation evidence event.
@@ -89,6 +89,12 @@ measure how long AgtMLS takes, and fail when it gets slower.
 .TP
 \fBdiff\fR [\-h] \-\-from OLD [\-\-to NEW] [\-\-json]
 diff two index files.
+.TP
+\fBrestore\fR [\-h] [\-\-list] [\-\-target TARGET] [\-\-json] [snapshot_id]
+list or restore pre\-write workspace snapshots.
+.TP
+\fBpolicy\fR [\-h] \-\-policy POLICY [\-\-audit\-json AUDIT_JSON] [\-\-target TARGET] [\-\-signed] [\-\-signer SIGNER] [\-\-publisher PUBLISHER] [\-\-json]
+validate and evaluate a local agtmls\-policy.json file.
 .TP
 \fBrelease-check\fR [\-h]
 run the release\-focused checks.

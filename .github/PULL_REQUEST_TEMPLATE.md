@@ -3,7 +3,7 @@
 
 <!--
 PR description template. Global rule: see ~/Code/AGENTS.md "PR Descriptions"
-and "Release Page Format" (aligned with https://github.com/sebastienrousseau/passmcp/releases/tag/v0.0.5).
+and "Key Release Invariants" (aligned with https://github.com/sebastienrousseau/passmcp/releases/tag/v0.0.5).
 Rules baked into this shape:
   - A two-line BLUF (bottom line up front) that announces the PR: line 1 begins
     "This PR " and says what it does; line 2 says why it matters or the outcome.
@@ -37,7 +37,7 @@ This PR <!-- announces what it does, in one plain line -->.
 
 ## Validation
 
-* `python3 scripts/run-all-checks.py`: <!-- result, e.g. 75 check(s) passed -->.
+* `python3 scripts/run-all-checks.py`: <!-- result, e.g. every check passed -->.
 * `python3 scripts/run-coverage.py --scope unit`: <!-- unit test coverage percentage -->.
 
 ## Checksums

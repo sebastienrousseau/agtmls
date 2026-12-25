@@ -137,7 +137,12 @@ class ProposeSkillTests(SessionToolBase):
 
 
 class EvolveSessionTests(SessionToolBase):
-    """evolve-session.py -- a machine-readable proposal plus the redacted text."""
+    """evolve-session.py -- a corroborated, redacted proposal plus guardrails."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.transcript2 = self.out / "session2.txt"
+        self.transcript2.write_text("Second independent session showing the same issue.\n", encoding="utf-8")
 
     def evolve(self, *args: str) -> tuple[int, str]:
         return run_main(self.module("evolve-session.py"), *args)
@@ -147,8 +152,10 @@ class EvolveSessionTests(SessionToolBase):
         transcript.write_bytes(
             b"key sk-abcdefghijklmnop used\npassword: hunter2\nplain line \xff\n"
         )
-        code, output = self.evolve(str(transcript), "--skill-name", "My Skill!",
-                                   "--out-dir", str(self.out / "evo"))
+        code, output = self.evolve(
+            str(transcript), str(self.transcript2), "--skill-name", "My Skill!",
+            "--reason", "Prevent repeated issue", "--out-dir", str(self.out / "evo"),
+        )
         self.assertEqual(code, 0, output)
         proposal_path = self.out / "evo" / "my-skill.json"
         self.assertEqual(output.strip(), str(proposal_path))
@@ -168,16 +175,41 @@ class EvolveSessionTests(SessionToolBase):
         self.assertIn("human approval", proposal["regression_requirements"])
 
     def test_a_name_with_no_usable_characters_falls_back_to_a_placeholder(self) -> None:
-        code, _ = self.evolve(str(self.transcript), "--skill-name", "!!!",
-                              "--out-dir", str(self.out))
+        code, _ = self.evolve(
+            str(self.transcript), str(self.transcript2), "--skill-name", "!!!",
+            "--reason", "Fallback test", "--out-dir", str(self.out),
+        )
         self.assertEqual(code, 0)
         proposal = json.loads((self.out / "candidate-skill.json").read_text(encoding="utf-8"))
         self.assertEqual(proposal["skill_name"], "candidate-skill")
 
     def test_the_default_destination_is_under_the_root(self) -> None:
-        code, output = self.evolve(str(self.transcript), "--skill-name", "parser")
+        code, output = self.evolve(
+            str(self.transcript), str(self.transcript2), "--skill-name", "parser",
+            "--reason", "Keep parser strict",
+        )
         self.assertEqual(code, 0)
         self.assertEqual(output.strip(), str(self.root / ".agtmls" / "evolution" / "parser.json"))
+
+    def test_guardrails_refuse_missing_reason_single_session_and_gate_loosening(self) -> None:
+        evo = self.out / "guarded"
+        code1, out1 = self.evolve(str(self.transcript), str(self.transcript2), "--skill-name", "a", "--out-dir", str(evo))
+        self.assertEqual(code1, 1)
+        self.assertIn("missing --reason", out1)
+
+        code2, out2 = self.evolve(str(self.transcript), str(self.transcript), "--skill-name", "b",
+                                  "--reason", "dup", "--out-dir", str(evo))
+        self.assertEqual(code2, 1)
+        self.assertIn("at least 2 independent sessions", out2)
+
+        bad = self.out / "bad.txt"
+        bad.write_text("Add @pytest.mark.skip or continue-on-error: true\n", encoding="utf-8")
+        code3, out3 = self.evolve(str(self.transcript), str(bad), "--skill-name", "c",
+                                  "--reason", "Fix CI", "--out-dir", str(evo))
+        self.assertEqual(code3, 1)
+        self.assertIn("loosen a gate", out3)
+        refusals = (evo / "refusals.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(refusals), 3)
 
 
 class RecordEvidenceTests(SessionToolBase):

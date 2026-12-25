@@ -78,11 +78,11 @@ $ agtmls install rust claude
 
 | Flag | Effect |
 | :--- | :--- |
-| `--dry-run` | Prints every planned change — prompt file, directories, each symlink, `.git/info/exclude` entries — and exits without touching disk. |
+| `--dry-run` | Prints every planned change (prompt file, directories, each symlink, `.git/info/exclude` entries) and exits without touching disk. |
 | `--force` | Copies the existing file to `<name>.agtmls-backup.<UTC timestamp>` before overwriting. |
 | `--skills-only` | Links skills and commands only; never reads or writes the prompt file. |
 
-Re-running over a prompt AgtMLS generated is idempotent and takes no backup —
+Re-running over a prompt AgtMLS generated is idempotent and takes no backup:
 the marker on line one is what distinguishes the two cases.
 
 ## Audit output, suppressions and baselines
@@ -287,7 +287,7 @@ OK: 16 skill(s) match the lockfile in /path/to/repo
 | Status | Meaning | Exit |
 | :--- | :--- | ---: |
 | *(clean)* | Every recorded skill is byte-identical to what was installed | `0` |
-| `MODIFIED` | Content changed since install — a local edit, or tampering | `3` |
+| `MODIFIED` | Content changed since install (a local edit, or tampering) | `3` |
 | `MISSING` | Recorded in the lockfile but no longer present | `3` |
 | `UNREADABLE-LOCKFILE` | The lockfile is not JSON, not the expected shape, or names a skill `name` or `path` that is not a single directory name (`..`, `/`, `\`, `:`), which could reach outside the skills directory. Nothing is read or removed on its account | `3` |
 | `UNMANAGED` | Present but not installed by AgtMLS. Reported, never deleted | `0` |
@@ -323,7 +323,7 @@ list already there; removing `CONVENTIONS.md` takes that entry out again, and
 the file too if nothing else is in it.
 
 `install` also verifies the **source** registry against `index.json` before
-copying anything, and refuses with exit `3` if they disagree — checking after
+copying anything, and refuses with exit `3` if they disagree: checking after
 copying a tampered skill into someone's repository would not be a control.
 When `index.json.sig` is present, `install` also checks it against
 `ALLOWED_SIGNERS` and refuses with exit `5` if it does not verify: the digest
@@ -357,6 +357,30 @@ list, or saying why the agent could not be asked:
 Both run in the target directory, so the target's own agent settings and
 hooks apply to that session: run `--live` only in a repository whose agent
 configuration you trust. Either probe is stopped after 120 seconds.
+
+## Snapshots, local policy and doctor token inventory
+
+`install` records pre-write snapshots under `.agtmls/snapshots/<id>/` (keeping
+the five most recent). List or restore a snapshot byte for byte:
+
+```bash
+python3 scripts/agtmls.py restore --list --target /path/to/repo
+python3 scripts/agtmls.py restore <snapshot-id> --target /path/to/repo
+```
+
+Evaluate a local `agtmls-policy.json` file against an audit report, signer,
+publisher, or target agent:
+
+```bash
+python3 scripts/agtmls.py policy --policy agtmls-policy.json --target claude --signed --signer agtmls-release
+```
+
+Emit machine-readable doctor output with per-skill character and approximate
+token counts by delivery class (`every_session`, `on_use`, `on_demand`):
+
+```bash
+python3 scripts/agtmls.py doctor --json
+```
 
 `doctor` also checks each agent's user-level skill directories
 (`~/.claude/skills`, `~/.codex/skills`), which no lockfile covers: a link

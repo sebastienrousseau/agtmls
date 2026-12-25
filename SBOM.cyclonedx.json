@@ -831,7 +831,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5331a6a07231f63cee9bd909ce9c6e08fbd2e7b7e4f0d0f9072c8c05cc43f359"
+          "content": "76f103e1df0bf4aa02ff7d5f6af8294a35422fff33fa6fa73fd7803071423b26"
         }
       ],
       "name": "checks.json",
@@ -1656,7 +1656,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6caa6524106f500041574e31f1c743ef1607457d6c0f1fc3862637468457b252"
+          "content": "c77fe7b568f01f249a503321710df8445bef7e7608d1f9022f4ba624f26de32d"
         }
       ],
       "name": "evals/security/corpus.json",
@@ -1678,10 +1678,21 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "92e3da6a76ebf5885cf52dfed789945fd263ac6a3f4f4c46a64ffbd02e3d72f1"
+          "content": "21cde44c3648fe239f2bfa40ea1a093ad6fe0d308464193e71018129a2e24ecd"
         }
       ],
       "name": "evals/security/foreign-acceptance.json",
+      "type": "file"
+    },
+    {
+      "bom-ref": "evals/skill-impact.md",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "38431aed5e9147892284ef4e5463d2db4fc39d95369ad359a54d1b710d57f1fb"
+        }
+      ],
+      "name": "evals/skill-impact.md",
       "type": "file"
     },
     {
@@ -2437,7 +2448,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a66df565badcdd9e21bd8011ea786dc2a8872b0bd30a9a19df343c55a5f4ddb9"
+          "content": "9abe66601f1e630315920dd3094ef82ad865324a2d4a784188904d1ff22461b4"
         }
       ],
       "name": "scripts/_lib/analyzer.py",
@@ -2452,6 +2463,17 @@
         }
       ],
       "name": "scripts/_lib/attestations.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/binary.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3e6cb49c7a51d6928dc5b31c1a17b23443c8d0e08369397bedf76d69aaa1b0c4"
+        }
+      ],
+      "name": "scripts/_lib/binary.py",
       "type": "file"
     },
     {
@@ -2470,7 +2492,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "eb3a1db4be7d09b5f9095816d76415e7807a32dc41312fc3c561a41d42d6be1b"
+          "content": "da3a571997a38b8aaff6d1e0e954ef789cfb4b66a0d4ac04717778bd9e6d720e"
         }
       ],
       "name": "scripts/_lib/cli_args.py",
@@ -2481,7 +2503,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "023983d135a951596334d16875d11982fc6dac9f4ba5653d6abd8905b6516eb9"
+          "content": "a6a18e68c1a3679bb6ff766d6c97fb1c453f9327438becb666ea4ffda35e56d6"
         }
       ],
       "name": "scripts/_lib/cli_parser.py",
@@ -2503,7 +2525,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e70736996763769aadc5e9968f67274caa8bb8572ff3306576017178b548df35"
+          "content": "2eb470da6d39b4f59b30c2f7542f4156ec207f44192df5e1246ddabf1a59de16"
         }
       ],
       "name": "scripts/_lib/context_cost.py",
@@ -2554,6 +2576,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/_lib/emoji_data.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ef3eb10b8da6c5cec43a8b106126dd51174499624af6042b30b7789c89c9e73e"
+        }
+      ],
+      "name": "scripts/_lib/emoji_data.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/_lib/findings.py",
       "hashes": [
         {
@@ -2569,7 +2602,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "82e763bc9f76b4185a5e3ca2095798826b733faead22637de5859582c2cb96b9"
+          "content": "e7a5c1cebd900323e177871c63028c8b09e800ef003b616b9d95f583685f370e"
         }
       ],
       "name": "scripts/_lib/foreign.py",
@@ -2602,7 +2635,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "af6b4e882ca4daa134d4102e4585f96cebd0b788e3911527aa1820bcad96f3f9"
+          "content": "264d6456e3ab4d90cc59b8c3fe2a37546633f5226e6773f4bfc4f984d2d6ac04"
         }
       ],
       "name": "scripts/_lib/installer.py",
@@ -2653,6 +2686,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/_lib/policy_file.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6068b8d464a680d4bc4fbb66e0789f7bf8d5580d463b4575b6773e1ecd153627"
+        }
+      ],
+      "name": "scripts/_lib/policy_file.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/_lib/portability.py",
       "hashes": [
         {
@@ -2690,7 +2734,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2aad236ecddca2f9111f5e5e4a51e971601624d4c07b2c06b339537675c1235c"
+          "content": "9b55b0309cb6af4716d3809cf55a14eed3a07c34313ef432eab22997cb8fb98f"
         }
       ],
       "name": "scripts/_lib/release_notes.py",
@@ -2763,6 +2807,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/_lib/snapshot.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4842c181334804597c289a17a51abf69b2ea7d6282ef6cb59345e3ee54861bea"
+        }
+      ],
+      "name": "scripts/_lib/snapshot.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/_lib/stamp.py",
       "hashes": [
         {
@@ -2771,6 +2826,17 @@
         }
       ],
       "name": "scripts/_lib/stamp.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/stats.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ad70004268a4712ab6704b3977024408afc9658ff222c55f00c787cc0e631fb"
+        }
+      ],
+      "name": "scripts/_lib/stats.py",
       "type": "file"
     },
     {
@@ -2844,7 +2910,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "87c03054d23fabbdb296bf0e13bcdf57d23bca271b77e248c13e1001eea16084"
+          "content": "b91f9b929472e44c23b2a2502b39ca7d81848328d703d3af8f40d5c5715de805"
         }
       ],
       "name": "scripts/agtmls-doctor.py",
@@ -2866,7 +2932,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "087042f4ec24964786e2d0a77d10c360d5f063627ddeccb1991c38cff2bf3be4"
+          "content": "4bef2e20db75ce0e5ec5e9dc1f8124174b2e6a559fac10af2f9023fd3b92eb74"
         }
       ],
       "name": "scripts/agtmls.py",
@@ -2888,7 +2954,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a5b4d33264700e71701aa5802ae64fd4f4ee956f6a8ecb0af595da9f92d9bc81"
+          "content": "45e6fd22620f0a549da89de70db96d3a7b1c03495bb3af6291398633f112ca51"
         }
       ],
       "name": "scripts/audit-skill.py",
@@ -2928,6 +2994,28 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/check-dependencies.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "532c40116c11ca8412ec4e092396b2a66c988c3a32cce7cde293b4d27631bb10"
+        }
+      ],
+      "name": "scripts/check-dependencies.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/check-listing-budget.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "424252909d08028359f5d06c7a7c9b05dc8cd9411a8d89f53d638a2c8615ca53"
+        }
+      ],
+      "name": "scripts/check-listing-budget.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/check-publishing-readiness.py",
       "hashes": [
         {
@@ -2943,7 +3031,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "71173653ace1efeb30775f2a498b8947590165b50fbfdfc20942801435a9cc7b"
+          "content": "b5711f15460b59c6e1495f038e7c4516ae253547837d61100b576c74999dd829"
         }
       ],
       "name": "scripts/check-skill-collisions.py",
@@ -2965,7 +3053,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e86b2aac3e05fd2d8140379d2588e0c306fcbb1f861b19679a30329353e4948d"
+          "content": "b9738ab649b73accf5cd5ed3dcd3f3ccaebffab76e625c30431cd521d48bc0eb"
         }
       ],
       "name": "scripts/evolve-session.py",
@@ -2976,7 +3064,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "09cc7b4ebb707eed67505dd4c4a16136d90819686f44b49ffa30108327059cc5"
+          "content": "4f71e7406e3ef51caebe1120237b777812ac3476929f2c94554ee3cec2045fed"
         }
       ],
       "name": "scripts/export-registry.py",
@@ -3064,7 +3152,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "877c8b71a28df7a445863a8325b5d3cc48c7e0a9331a765e669c48f530002561"
+          "content": "ec18cb63344f224bf53639c401e6125bba88aa34eaf969ca990400894dd0b75f"
         }
       ],
       "name": "scripts/generate-plugin-manifests.py",
@@ -3137,6 +3225,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/policy-check.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa5dfbc31dacb96b5f1b9f064fb894d0db97b184d1631ad2ad878ce7a476b26c"
+        }
+      ],
+      "name": "scripts/policy-check.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/propose-skill-from-session.py",
       "hashes": [
         {
@@ -3196,7 +3295,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "366ef4c4e6a6df48b7c8b3b01e189ea37e56d87e1015bfa76b345c9db387086f"
+          "content": "fbb603881cede098f004e14d3a415b67933d58fbc35c39ce04c98e282e0818a2"
         }
       ],
       "name": "scripts/release-audit.py",
@@ -3207,7 +3306,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6abd410f6c104e0d68f235ed945d539a19e41b514860de80e35890236fbcd7b5"
+          "content": "3006cc4613f545224ec827611ef9496600a0da697a809bb7aa43b147832ab279"
         }
       ],
       "name": "scripts/release-body.py",
@@ -3251,10 +3350,21 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "01886a3cb7ade2c49d9b421d02cced2c47b8a9a0fe693e7eaa705aa92204220b"
+          "content": "4a3253adb06317a62624637928dd3e61902fe95c004a514f9bea3f6640199b53"
         }
       ],
       "name": "scripts/release-preflight.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/restore-snapshot.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dda2a0fbae465143b96344d20d7400c30476eea67ed1a53710a19ac9ba881577"
+        }
+      ],
+      "name": "scripts/restore-snapshot.py",
       "type": "file"
     },
     {
@@ -3295,7 +3405,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0cee2891df4f46a51243cbb308e16bf5e7afed50bfc065a487d44be2867b1873"
+          "content": "2f78e263a01b338c261f2555aac0696ea23e2639e628440bbd4a6753b717cf6a"
         }
       ],
       "name": "scripts/run-foreign-acceptance.py",
@@ -3306,7 +3416,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8b48287885331ff6fd1f1b62a3e60e310ad56593a28f4b9ef483ca61e813bdfd"
+          "content": "af58817cf63443425562363e48e0a4677ba2be8c76d39ef19f3d7442302744cd"
         }
       ],
       "name": "scripts/run-security-evals.py",
@@ -3416,7 +3526,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9b0ee3eb4c418059d908ba65c1f0f8683a4c10c2a93f75dae31c4ada16fc10a5"
+          "content": "23deb27f8b707b6e68db4cf8852f6b6f9c69ef5247db7aa9a3f86dc33d7db713"
         }
       ],
       "name": "scripts/smoke-evolve-evidence.py",
@@ -3636,7 +3746,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "315444b189625bca904ea94c4535f5a032a97fddd8fccaaa7ef94fe29e4e7bab"
+          "content": "21aa2af94d65f52425a56b2b6914931a203a5dffc3b315442cf9a2fe87de07b3"
         }
       ],
       "name": "scripts/validate-cli-surface.py",
@@ -3731,6 +3841,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/validate-implementation-plan.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "771159f110aefa6d48f925f69c268a004aa74ef89347f16c791635817847f3ed"
+        }
+      ],
+      "name": "scripts/validate-implementation-plan.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/validate-json-files.py",
       "hashes": [
         {
@@ -3805,6 +3926,17 @@
         }
       ],
       "name": "scripts/validate-profiles.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/validate-prose-hygiene.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bdf3f3c9668848973d2c1a9c1fd2c45084e6c3d3e32ca1e8207edc9f212638ef"
+        }
+      ],
+      "name": "scripts/validate-prose-hygiene.py",
       "type": "file"
     },
     {
@@ -3911,7 +4043,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7b4bd7fc2518df2f39ee414ba4e2be3636acb086e56466d603900c31e7a76b80"
+          "content": "8d65d6593b98328a81fbdc1b9129c977d8ef3eb046d64347fb9a13524be750c4"
         }
       ],
       "name": "scripts/validate-skill-metadata.py",
@@ -5509,7 +5641,7 @@
       "type": "application",
       "version": "0.0.35"
     },
-    "timestamp": "2026-12-08T19:04:03Z",
+    "timestamp": "2026-12-25T22:32:02Z",
     "tools": {
       "components": [
         {

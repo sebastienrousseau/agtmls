@@ -44,7 +44,7 @@ and can be evaded. Knowing which is which is the point of this section.
 | :--- | :--- | :--- |
 | `integrity` digest per skill in `index.json` | Boundary | The installed files are byte-for-byte the files this registry published |
 | `install` verifying the source before copying (exit `3`), and `index.json.sig` when present (exit `5`) | Boundary | A tampered registry, or an index the release key did not sign, is refused before anything reaches your repository |
-| `verify` against `.agtmls/manifest.json` | Boundary | Drift after install — modified, missing or unmanaged files — is reported |
+| `verify` against `.agtmls/manifest.json` | Boundary | Drift after install (modified, missing or unmanaged files) is reported |
 | Signed commits and tags (`KEYS.asc`) | Boundary | Which maintainer key produced a given revision |
 | `verify --signatures` against the shipped `ALLOWED_SIGNERS` (exit `4` unsigned, `5` bad signature) | Boundary | `index.json` was signed by the `agtmls-release` key, held only in a protected release environment (agtmls-spec chapter 9) |
 | Signed advisory feed, consulted on every `verify` (exit `6`) | Boundary | An installed skill whose digest has been revoked is named; a feed that does not verify is never read (chapter 11) |
@@ -61,6 +61,18 @@ the heuristics above are what look at content.
 Not provided, today: execution sandboxing and runtime detonation of
 untrusted skills. Releases before v0.0.10 carry no `index.json` signature;
 use v0.0.10 or later, and check a downloaded release asset with:
+
+### What `verify` and `audit` do not cover
+
+- **Runtime detonation and sandboxing**: `audit` never executes skill scripts
+  or hooks; packed or dynamically fetched payloads can evade static patterns.
+- **Compiled or Go/Rust binary installers**: foreign audits skip binary files
+  (reported under `coverage.binary_files`) and do not decompile installers that
+  mutate user settings outside the repository.
+- **Model obedience**: `verify` proves installed bytes match the signed
+  registry; it cannot prove an LLM followed the skill's guidance at runtime.
+- **Third-party runtime bugs**: approval-bypass settings are reported by
+  `doctor`, not enforced inside external agent binaries.
 
 ```sh
 gh attestation verify <file> --repo sebastienrousseau/agtmls \

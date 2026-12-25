@@ -28,35 +28,36 @@
 
 **Getting started**
 
-- [Install](#install) — Python package, `uvx` / `pipx`, agent plugins, workspace
+- [Install](#install): Python package, `uvx` / `pipx`, agent plugins, workspace
   symlinks, source
-- [Requirements](#requirements) — toolchain floor, platforms
-- [Quick Start](#quick-start) — list, inspect, audit and verify in one session
+- [Requirements](#requirements): toolchain floor, platforms
+- [Quick Start](#quick-start): list, inspect, audit and verify in one session
 
 **The AgtMLS ecosystem**
 
-- [The AgtMLS ecosystem](#the-agtmls-ecosystem) — `agtmls-spec`, `agtmls-core`,
-  `agtmls-wasm`, `agtmls-action`, `agtmls-mcp`, `agtmls-lsp`
+- [The AgtMLS ecosystem](#the-agtmls-ecosystem): `agtmls-spec`, `agtmls-core`,
+  `agtmls-wasm`, `agtmls-action`, `agtmls-mcp`, `agtmls-lsp`,
+  `agtmls-scorecard`
 
 **Library reference**
 
-- [Capabilities at a glance](#capabilities-at-a-glance) — the current surface by
+- [Capabilities at a glance](#capabilities-at-a-glance): the current surface by
   theme
-- [Ecosystem comparison](#ecosystem-comparison) — why no matrix is published yet
-- [Benchmarks](#benchmarks) — headline numbers; full tables in [`BENCHMARKS.md`](BENCHMARKS.md)
-- [Features](#features) — discipline pipeline, editorial doctrine, skill
+- [Ecosystem comparison](#ecosystem-comparison): why no matrix is published yet
+- [Benchmarks](#benchmarks): headline numbers; full tables in [`BENCHMARKS.md`](BENCHMARKS.md)
+- [Features](#features): discipline pipeline, editorial doctrine, skill
   contract, CLI
-- [Configuration](#configuration) — bundles, providers, profiles, environment
-- [Examples](#examples) — runnable example index
+- [Configuration](#configuration): bundles, providers, profiles, environment
+- [Examples](#examples): runnable example index
 
 **Operational**
 
-- [When not to use AgtMLS](#when-not-to-use-agtmls) — limitations
-- [Development](#development) — make targets, the check gate, CI
-- [Security](#security) — boundaries, the analyzer, install verification,
+- [When not to use AgtMLS](#when-not-to-use-agtmls): limitations
+- [Development](#development): make targets, the check gate, CI
+- [Security](#security): boundaries, the analyzer, install verification,
   release evidence
-- [Documentation](#documentation) — all reference docs
-- [Stability guarantees](#stability-guarantees) — SemVer axis, output stability,
+- [Documentation](#documentation): all reference docs
+- [Stability guarantees](#stability-guarantees): SemVer axis, output stability,
   minimum toolchain discipline
 - [License](#license)
 
@@ -160,7 +161,7 @@ make DESTDIR=/tmp/stage install
 ## Quick Start
 
 ```bash
-agtmls list                              # the 31 registered skills
+agtmls list                              # the 33 registered skills
 agtmls list commands                     # slash commands
 agtmls search debugging                  # search by topic or tag
 agtmls show anti-slop-pr-and-writing     # metadata, risk level and instructions
@@ -194,6 +195,7 @@ the same specification for other surfaces.
 | [`agtmls-action`](https://github.com/sebastienrousseau/agtmls-action) | GitHub Action emitting SARIF to code scanning | Audit skills in pull requests |
 | [`agtmls-mcp`](https://github.com/sebastienrousseau/agtmls-mcp) | Model Context Protocol server over stdio | Give an agent registry tools and resources |
 | [`agtmls-lsp`](https://github.com/sebastienrousseau/agtmls-lsp) | Language server: diagnostics, frontmatter completion, code actions | Author skills in an editor |
+| [`agtmls-scorecard`](https://github.com/sebastienrousseau/agtmls-scorecard) | Automated rubric scorer against [`docs/SCORECARD.md`](docs/SCORECARD.md) | Gate repository quality in CI |
 
 ---
 
@@ -418,14 +420,14 @@ agtmls export --provider anthropic --profile noyalib --out-dir dist
 
 There is no `examples/` directory; the runnable examples are:
 
-- [Quick Start](#quick-start) — the everyday commands, in order.
-- [`docs/cli.md`](docs/cli.md) — the command-line reference.
-- [`templates/`](templates/) — what `agtmls scaffold-skill` renders a new skill
+- [Quick Start](#quick-start): the everyday commands, in order.
+- [`docs/cli.md`](docs/cli.md): the command-line reference.
+- [`templates/`](templates/): what `agtmls scaffold-skill` renders a new skill
   from.
 - [`evals/cases/`](evals/cases/) and
-  [`evals/behavioral/cases/`](evals/behavioral/cases/) — trigger and behavioural
+  [`evals/behavioral/cases/`](evals/behavioral/cases/): trigger and behavioural
   cases for every skill.
-- [`evals/security/corpus.json`](evals/security/corpus.json) — malicious and
+- [`evals/security/corpus.json`](evals/security/corpus.json): malicious and
   benign skills the analyzer is gated against.
 
 ---
@@ -501,8 +503,8 @@ and install verification** are structural: a skill that differs from what the
 registry published is refused, whatever it contains. **The static analyzer** is
 first-stage triage: it flags known patterns of prompt injection, hidden Unicode,
 unsafe execution and capability escalation, and a determined author can evade it
-— packed or obfuscated payloads bypass static skill scanners over 90% of the
-time ([arXiv 2607.02357](https://arxiv.org/abs/2607.02357)).
+(packed or obfuscated payloads bypass static skill scanners over 90% of the
+time, [arXiv 2607.02357](https://arxiv.org/abs/2607.02357)).
 [`SECURITY.md`](SECURITY.md#boundaries-and-heuristics) lists which is which.
 
 ### Content addressing and install verification
@@ -518,7 +520,7 @@ recording what each skill hashed to. `verify` recomputes those digests:
 | Status | Meaning | Exit |
 | :--- | :--- | ---: |
 | *(clean)* | Every recorded skill is byte-identical to what was installed | `0` |
-| `MODIFIED` | Content changed since install — a local edit, or tampering | `3` |
+| `MODIFIED` | Content changed since install (a local edit, or tampering) | `3` |
 | `MISSING` | Recorded in the lockfile but no longer present | `3` |
 | `UNMANAGED` | Present but not installed by AgtMLS. Reported, never deleted | `0` |
 
@@ -529,7 +531,7 @@ behaviour.
 ### The static analyzer
 
 [`scripts/audit-skill.py`](scripts/audit-skill.py) inspects every file in a
-skill — markdown, shell, Python, JSON and anything executable — without running
+skill (markdown, shell, Python, JSON and anything executable) without running
 it. Each finding has a stable rule ID, so it can be suppressed, exported or
 tracked:
 
@@ -603,8 +605,11 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Layout, generator pipelines and adapter compilation. |
 | [`docs/cli.md`](docs/cli.md) | The command-line reference, with examples. |
 | [`docs/checks.md`](docs/checks.md) | Every check the gate runs, generated from `checks.json`. |
-| [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) | The AgtMLS repositories and their state. |
-| [`docs/POLICIES.md`](docs/POLICIES.md) | Toolchain floor and support policy. |
+| [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) | The AgtMLS repositories and their lockstep release state. |
+| [`docs/IMPLEMENTATION-PLAN.md`](docs/IMPLEMENTATION-PLAN.md) | Family roadmap, scored audit and findings tracker. |
+| [`docs/MIGRATION.md`](docs/MIGRATION.md) | Upgrade and snapshot-restore guide across `0.0.x` releases. |
+| [`docs/POLICIES.md`](docs/POLICIES.md) | Toolchain floor, CI dependency inventory and support policy. |
+| [`SCOPE.md`](SCOPE.md) | In-scope deliverables and explicit non-goals. |
 | [`DEVELOPMENT.md`](DEVELOPMENT.md) | Developer workflow and local reproduction of CI. |
 | [`RELEASE.md`](RELEASE.md) | How a release is built, published and audited. |
 | [`AGENTS.md`](AGENTS.md) | Invariants for AI-assisted contributors. |

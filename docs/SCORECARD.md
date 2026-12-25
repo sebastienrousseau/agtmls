@@ -15,7 +15,7 @@ one of those passed the gate.
 
 That is the failure mode this document exists to prevent. A score is not a
 claim a maintainer makes; it is a number a program computes. If a criterion
-cannot be checked by a machine, it does not belong here — it belongs in a
+cannot be checked by a machine, it does not belong here: it belongs in a
 review checklist, where its subjectivity is honest.
 
 ## How scoring works
@@ -211,5 +211,5 @@ agtmls-scorecard score . --fail-under 10 --category security
 ```
 
 A badge is generated from `total.percent`. **The badge is generated, never
-written by hand** — a hand-written badge is the exact failure this document
+written by hand**: a hand-written badge is the exact failure this document
 exists to prevent.

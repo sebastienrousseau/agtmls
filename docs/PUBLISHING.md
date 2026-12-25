@@ -36,7 +36,7 @@ registry.
 
 ### 2. Register the trusted publisher
 
-**PyPI** — pypi.org → *Your projects* → `agtmls` → *Publishing* → *Add a new
+**PyPI**: pypi.org → *Your projects* → `agtmls` → *Publishing* → *Add a new
 publisher* → GitHub:
 
 ```text
@@ -46,7 +46,7 @@ Workflow:     release.yml
 Environment:  pypi
 ```
 
-**crates.io** — crates.io → `agtmls-core` → *Settings* → *Trusted Publishing*.
+**crates.io**: crates.io → `agtmls-core` → *Settings* → *Trusted Publishing*.
 Repeat for `agtmls-cli`; each crate is registered separately.
 
 ```text
@@ -55,7 +55,7 @@ Workflow:     release.yml
 Environment:  crates-io
 ```
 
-**npmjs** — npmjs.com → `@sebastienrousseau/agtmls-wasm` → *Settings* → *Trusted
+**npmjs**: npmjs.com → `@sebastienrousseau/agtmls-wasm` → *Settings* → *Trusted
 publisher*. npm offers this only for a package that already exists, so the first
 version is published by hand; tick *Allow npm publish*, or only a staged publish
 is permitted.
@@ -103,7 +103,7 @@ constraint.
 
 `agtmls-wasm` and `agtmls-mcp` depend on `agtmls-core` by **pinned git
 revision** until it is on crates.io. After the first crates.io release, change
-both to a version pin — a git dependency is reproducible but it is not
+both to a version pin: a git dependency is reproducible but it is not
 something a downstream consumer can audit as easily as a registry version.
 
 ## Checking your work
@@ -114,5 +114,5 @@ python3 scripts/check-publishing-readiness.py
 
 It reports, per package, whether the workflow exists, whether it declares
 `id-token: write`, and whether the environment name matches what the registry
-will be told. It cannot see the registry side — that is the part you confirm in
+will be told. It cannot see the registry side; that is the part you confirm in
 the browser.

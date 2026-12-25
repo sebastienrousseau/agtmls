@@ -14,6 +14,10 @@
       "validate-templates.py",
       "validate-doc-links.py",
       "validate-readme.py",
+      "validate-prose-hygiene.py",
+      "validate-implementation-plan.py",
+      "check-dependencies.py",
+      "check-listing-budget.py",
       "validate-json-files.py",
       "validate-python-scripts.py",
       "validate-shell-syntax.py",
@@ -98,7 +102,7 @@
       "resolvedDependencies": [
         {
           "digest": {
-            "sha256": "e002721beaf4630dc5235ea09aed872e3384693206600850a8bc6f8b4fd77df7"
+            "sha256": "357935c0d70ab37d78e04d4c608d68cdefe3ed6c6105d3360602636b991cb6e8"
           },
           "name": "SBOM.spdx.json",
           "uri": "git+https://github.com/sebastienrousseau/agtmls"
@@ -110,9 +114,9 @@
         "id": "https://github.com/sebastienrousseau/agtmls/.github/workflows/validate.yml"
       },
       "metadata": {
-        "finishedOn": "2026-12-08T19:04:28Z",
+        "finishedOn": "2026-12-25T22:32:02Z",
         "invocationId": "local",
-        "startedOn": "2026-12-08T19:04:28Z"
+        "startedOn": "2026-12-25T22:32:02Z"
       }
     }
   },
@@ -120,7 +124,7 @@
   "subject": [
     {
       "digest": {
-        "sha256": "3c23cb10ca70efc7cd6659d48aa3a4af6a6fafb8fd7b74151998f32ba8be1ba8"
+        "sha256": "fcc2cc4ce6e1f0c6518cd0525daaef566ccf1eedc572ff99107a9f44a299c77a"
       },
       "name": "agtmls-0.0.35"
     }

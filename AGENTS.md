@@ -3,25 +3,34 @@
 
 # AGENTS.md
 
-Invariants for AI-assisted contributions to AgtMLS. Read this before changing anything.
+AgtMLS is a content-addressed registry and stdlib-only CLI for verifying,
+auditing, and installing agent skills, system prompts, commands, and subagents
+across Claude Code, OpenAI Codex, Aider, Google Antigravity, and compatible
+runtimes. Read this file in full before changing anything.
 
-## Master Standards & Authoritative Sources of Truth
+## Master Standards and Authoritative Sources of Truth
 
-All contributions to AgtMLS MUST comply with the maintainer's workspace
-standards, published in the [dotfiles
-repository](https://github.com/sebastienrousseau/dotfiles/tree/main/defaults/Code)
+All contributions to AgtMLS MUST comply with the maintainer's portfolio
+standards, published in the
+[standards repository](https://github.com/sebastienrousseau/standards)
 and installed at `~/Code/` on the maintainer's machines:
 
-- [`AGENTS.md`](https://github.com/sebastienrousseau/dotfiles/blob/main/defaults/Code/AGENTS.md)
-  (Code Repositories Standard)
-- [`GEMINI.md`](https://github.com/sebastienrousseau/dotfiles/blob/main/defaults/Code/GEMINI.md)
-  (Global Standard & Conventions)
-- [`PR-TEMPLATE.md`](https://github.com/sebastienrousseau/dotfiles/blob/main/defaults/Code/PR-TEMPLATE.md)
-  (Pull Request Specification)
-- [`README-TEMPLATE.md`](https://github.com/sebastienrousseau/dotfiles/blob/main/defaults/Code/README-TEMPLATE.md)
-  (Canonical README Standard)
-- [`REPO-STANDARD.md`](https://github.com/sebastienrousseau/dotfiles/blob/main/defaults/Code/REPO-STANDARD.md)
-  (Repository Gold Standard)
+- [`AGENTS.md`](https://github.com/sebastienrousseau/standards/blob/main/AGENTS.md):
+  Code Repositories Standard
+- [`GEMINI.md`](https://github.com/sebastienrousseau/standards/blob/main/GEMINI.md):
+  Global Standard and Conventions
+- [`IMPLEMENTATION-PLAN-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/IMPLEMENTATION-PLAN-TEMPLATE.md):
+  Implementation Plan Standard
+- [`MCP-SERVER-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/MCP-SERVER-STANDARD.md):
+  MCP Server Standard
+- [`PR-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/PR-TEMPLATE.md):
+  Pull Request Specification
+- [`README-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/README-TEMPLATE.md):
+  Canonical README Standard
+- [`REPO-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/REPO-STANDARD.md):
+  Repository Gold Standard
+- [`WEBSITE-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/WEBSITE-STANDARD.md):
+  Website Standard
 
 ## The core invariants
 
@@ -29,15 +38,22 @@ and installed at `~/Code/` on the maintainer's machines:
    and increment strictly by `0.0.1`. Never manually edit version numbers; use
    `python3 scripts/bump-version.py`. `v0.1.0` is forbidden until `v0.0.999`
    exists.
-2. **Zero external dependencies**: All scripts in `scripts/` must remain
-   stdlib-only so that `uvx agtmls` and standalone script invocations are
-   instant without resolving packages.
+2. **Zero external dependencies**: All runtime code and scripts in `scripts/`
+   and `src/` must remain stdlib-only so that `uvx agtmls` and standalone
+   script invocations resolve nothing. Never add a third-party dependency of
+   any kind without explicit human approval (`AGENTS.md` §11); CI requirement
+   counts in `dependency-baseline.json` may only shrink.
 3. **Never hand-edit generated artifacts**: Artifacts including `index.json`,
    `CATALOG.md`, `site/index.html`, `mcp-resources.json`, `SBOM.spdx.json`,
-   `provenance.json`, and plugin manifests are derived. Regenerate them with
-   their respective generator scripts (`--write`).
+   `SBOM.cyclonedx.json`, `provenance.json`, `docs/checks.md`,
+   `share/man/man1/agtmls.1`, `completions/*`, `GEMINI.md`, and plugin
+   manifests are derived. Regenerate them with their respective generator
+   scripts (`--write`).
 4. **Preserve dual licensing**: The repository is dual-licensed under Apache-2.0
-   OR MIT. All files must declare an SPDX license header.
+   OR MIT. Every file must declare an SPDX license header or be covered by
+   `REUSE.toml`.
+5. **Hold every change to the four principles**: Data first, simplicity first,
+   surgical changes, show me the code (`AGENTS.md` §12).
 
 ## Before you claim to be done
 
@@ -52,20 +68,31 @@ All unit tests, behavioral evals, routing checks, and doctor inspections must
 pass with 0 failures and 0 warnings. State what you ran and what you observed.
 
 Unit-test coverage of `scripts/` and `src/` (lines and branches, measured from
-the unit suite alone) MUST stay at or above 98%, and the library core at 100%:
+the unit suite alone) MUST stay at or above 98%, and the library core and
+committed floors in `coverage-floor.json` at 100%:
 
 ```console
 python3 scripts/run-coverage.py --scope unit
 python3 scripts/run-coverage.py --scope core
+python3 scripts/run-coverage.py --scope all
 ```
 
 Both need `coverage` installed; CI runs them in `conformance.yml`. New code
 ships with tests that were seen to fail before the change.
 
 Before any task, run the hygiene check of `~/Code/AGENTS.md` section 0 (open
-Dependabot PRs and alerts, code-scanning and secret-scanning alerts, red CI
-on `main`), and fix what it finds first. Every function in `scripts/`, `src/`
-and `fuzz/` is held to cyclomatic 10, cognitive 15, Halstead difficulty 30
-and 60 lines, and every file to 500 lines, by `scripts/check-complexity.py`
-in the gate. Code you write or touch meets them; the offenders recorded in
-`complexity-baseline.json` may only shrink.
+Dependabot PRs and alerts, code-scanning and secret-scanning alerts, open
+issues, red CI on `main`), and fix what it finds first. Every function in
+`scripts/`, `src/` and `fuzz/` is held to cyclomatic 10, cognitive 15,
+Halstead difficulty 30 and 60 lines, and every file to 500 lines, by
+`scripts/check-complexity.py` in the gate. Code you write or touch meets them;
+the offenders recorded in `complexity-baseline.json` may only shrink.
+
+## What to leave alone
+
+- Do not hand-edit `scripts/_lib/rules.json`: it is synced from `agtmls-spec`
+  and verified in CI by `conformance.yml`.
+- Do not modify `LICENSE-APACHE`, `LICENSE-MIT`, `LICENSES/*`, `KEYS.asc`, or
+  `ALLOWED_SIGNERS` unless the task explicitly asks for it.
+- Handover commands left to the human go into `/tmp/agtmls/<script-name>.sh`
+  and are invoked with `zsh /tmp/agtmls/<script-name>.sh`.

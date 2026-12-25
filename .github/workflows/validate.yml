@@ -100,6 +100,14 @@ jobs:
         run: python3 scripts/validate-doc-links.py
       - name: Validate Readme
         run: python3 scripts/validate-readme.py
+      - name: Validate Prose Hygiene
+        run: python3 scripts/validate-prose-hygiene.py
+      - name: Validate Implementation Plan
+        run: python3 scripts/validate-implementation-plan.py
+      - name: Check Dependencies
+        run: python3 scripts/check-dependencies.py
+      - name: Check Listing Budget
+        run: python3 scripts/check-listing-budget.py
       - name: Validate Json Files
         run: python3 scripts/validate-json-files.py
       - name: Validate Python Scripts
