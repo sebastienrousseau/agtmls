@@ -4,7 +4,8 @@
 # Scope and Non-Goals
 
 What AgtMLS builds, what it deliberately excludes, and why. Decisions recorded
-here match [`docs/IMPLEMENTATION-PLAN.md`](docs/IMPLEMENTATION-PLAN.md) section 9.
+here match [`docs/IMPLEMENTATION-PLAN.md`](docs/IMPLEMENTATION-PLAN.md)
+section 9.
 
 ## In scope
 

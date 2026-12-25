@@ -91,4 +91,4 @@ first-stage triage.
 
 The normative spec, the Rust core, the WASM build, the GitHub Action, the MCP
 server and the LSP server live in their own repositories; their status is in
-[`ECOSYSTEM.md`](ECOSYSTEM.md#01-ecosystem-status).
+[`ECOSYSTEM.md`](ECOSYSTEM.md#family-repositories).

@@ -3,9 +3,23 @@
 
 # agtmls - Plan
 
-**The signed registry and the 57-rule analyser have no open rival; cross-repo lockstep releases, upgrades that keep hand edits, measured real-model routing, and fleet-wide policy stand between agtmls and 10.**
+**The signed registry and the 57-rule analyser have no open rival; cross-repo
+lockstep releases, upgrades that keep hand edits, measured real-model routing,
+and fleet-wide policy stand between agtmls and 10.**
 
-This plan audits `sebastienrousseau/agtmls` at `92e5f03` on 2026-12-25 (release v0.0.35 of 2026-11-17, with `feat/v0.0.36` enhancements in progress) and its seven family repositories against plan 6 of 2026-12-09. On `feat/v0.0.36`, the in-repo P0 fixes (F27 Unicode emoji bases, F28 binary skipping, F34/F35/F39 prose and family hygiene, F38 100% `all` coverage floor, P0.5 foreign acceptance pin), standards alignment (`.compliance.yml`, `REUSE.toml`, dependency baseline, release preflight remote check), and self-contained P1/P2 items (snapshots/restore, local policy enforcement, listing budget ratchet, doctor token JSON, invocation/argument-hint exports, paired statistics, built-in collision checks, evolve guardrails, migration/scope docs) are implemented and gated. Remaining gaps to 10 are cross-repo work in the seven sibling repositories, real-model trigger and uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
+This plan audits `sebastienrousseau/agtmls` at `92e5f03` on 2026-12-25
+(release v0.0.35 of 2026-11-17, with `feat/v0.0.36` enhancements in progress)
+and its seven family repositories against plan 6 of 2026-12-09. On
+`feat/v0.0.36`, the in-repo P0 fixes (F27 Unicode emoji bases, F28 binary
+skipping, F34/F35/F39 prose and family hygiene, F38 100% `all` coverage floor,
+P0.5 foreign acceptance pin), standards alignment (`.compliance.yml`,
+`REUSE.toml`, dependency baseline, release preflight remote check), and
+self-contained P1/P2 items (snapshots/restore, local policy enforcement,
+listing budget ratchet, doctor token JSON, invocation/argument-hint exports,
+paired statistics, built-in collision checks, evolve guardrails,
+migration/scope docs) are implemented and gated. Remaining gaps to 10 are
+cross-repo work in the seven sibling repositories, real-model trigger and
+uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
 
 | Field | Value |
 | --- | --- |
@@ -16,7 +30,7 @@ This plan audits `sebastienrousseau/agtmls` at `92e5f03` on 2026-12-25 (release 
 | Owner | Sebastien Rousseau |
 | Next review | 2027-01-24 |
 | Plan version | 7 (history in section 14) |
-| View | https://claude.ai/artifact/EEzgsTMPEjbAc8UUBF19po |
+| View | [Plan 6 artifact](https://claude.ai/artifact/EEzgsTMPEjbAc8UUBF19po) |
 
 **Key Figures:**
 
@@ -38,13 +52,26 @@ This plan audits `sebastienrousseau/agtmls` at `92e5f03` on 2026-12-25 (release 
 | Product, DX and Observability | 8 | 2 |
 | **Average** | **8.2** | |
 
-Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7, 8, 7, 7 on 2026-12-09); not yet re-scored by the maintainer.
+Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7,
+8, 7, 7 on 2026-12-09); not yet re-scored by the maintainer.
 
 ## 1. Status
 
 ### Status on 2026-12-25
 
-`agtmls` `main` sits at `92e5f03` (PRs #174, #177, #181 merged Dependabot updates with green CI and zero open alerts or issues). Branch `feat/v0.0.36` carries the in-repo P0 fixes (F27 Unicode emoji bases, F28 binary skipping, P0.5 framework pin, P0.7 prose hygiene and retired ecosystem plan, P0.9 100% `all` coverage floor), `sebastienrousseau/standards` v0.0.26 enhancements (`.compliance.yml`, `REUSE.toml`, `LICENSES/`, `dependency-baseline.json`, release checksum completeness and em-dash guard, `--check-remote` preflight, this plan and its gate check), plus self-contained P1/P2 deliverables (`P1.3`, `P1.8`, `P1.9`, `P1.10`, `P1.11`, `P1.12`, `P1.15`, `P1.16`, `P1.17`, `P1.21`, `P1.22`, `P2.5`, `P2.6`). Cross-repo work (`P0.1`, `P0.2`, `P0.8`, `agtmls-spec` / `agtmls-core` parity) and open owner decisions (`D1`, `D3`, `D7`, `D8`, `D19`) remain to complete lockstep `v0.0.36` and subsequent milestones.
+`agtmls` `main` sits at `92e5f03` (PRs #174, #177, #181 merged Dependabot
+updates with green CI and zero open alerts or issues). Branch `feat/v0.0.36`
+carries the in-repo P0 fixes (F27 Unicode emoji bases, F28 binary skipping,
+P0.5 framework pin, P0.7 prose hygiene and retired ecosystem plan, P0.9 100%
+`all` coverage floor), `sebastienrousseau/standards` v0.0.26 enhancements
+(`.compliance.yml`, `REUSE.toml`, `LICENSES/`, `dependency-baseline.json`,
+release checksum completeness and em-dash guard, `--check-remote` preflight,
+this plan and its gate check), plus self-contained P1/P2 deliverables (`P1.3`,
+`P1.8`, `P1.9`, `P1.10`, `P1.11`, `P1.12`, `P1.15`, `P1.16`, `P1.17`, `P1.21`,
+`P1.22`, `P2.5`, `P2.6`). Cross-repo work (`P0.1`, `P0.2`, `P0.8`,
+`agtmls-spec` / `agtmls-core` parity) and open owner decisions (`D1`, `D3`,
+`D7`, `D8`, `D19`) remain to complete lockstep `v0.0.36` and subsequent
+milestones.
 
 | Measure | Value | How It Was Measured |
 | --- | --- | --- |
@@ -80,12 +107,16 @@ Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7, 8, 
 | P2.5 Built-in skill name collisions | Done | `scripts/check-skill-collisions.py` | Nothing |
 | P2.6 Evolve proposal guardrails | Done | `scripts/evolve-session.py`, `smoke-evolve-evidence.py` | Nothing |
 
-**Next:** `0.0.36`. Review and merge `feat/v0.0.36`, align `agtmls-spec` and `agtmls-core` for P0.3/P0.4 parity, then tag lockstep `v0.0.36` (D19).
+**Next:** `0.0.36`. Review and merge `feat/v0.0.36`, align `agtmls-spec` and
+`agtmls-core` for P0.3/P0.4 parity, then tag lockstep `v0.0.36` (D19).
 
 ### Earlier Status
 
-- 2026-12-09 (plan 6, at `ac4357f`): rewritten onto the 14-section standard; Engineering 7.0, Repository Standard 7.9.
-- 2026-12-03 (plan 5, at `e5f040d`): review of `claude-code-ultimate-sdlc-framework`; F27 to F32 found; average 6.9 over 17 categories.
+- 2026-12-09 (plan 6, at `ac4357f`): rewritten onto the 14-section standard;
+  Engineering 7.0, Repository Standard 7.9.
+- 2026-12-03 (plan 5, at `e5f040d`): review of
+  `claude-code-ultimate-sdlc-framework`; F27 to F32 found; average 6.9 over 17
+  categories.
 - 2026-11-29 (plan 4): merged three prior plans; 7.1 over 17 categories.
 - 2026-11-17: `v0.0.35` released in lockstep across all eight repositories.
 
@@ -122,13 +153,32 @@ Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7, 8, 
 
 ## 3. Snapshot
 
-**What it does.** Agent skills are operational text that models obey, and the public supply is hostile. `agtmls` is a content-addressed registry and stdlib-only CLI (`agtmls install`, `verify`, `audit`, `restore`, `policy`, `export`, `doctor`) proving whether a skill, hook, MCP or CI-agent configuration matches what was published, by whom, what capabilities it requests, and whether it trips known risk patterns. It ships a signed `index.json` (SSH signature plus Sigstore provenance), per-skill in-toto attestations, a digest lockfile per agent, pre-write workspace snapshots, local policy evaluation, and a 57-rule analyser pinned to `agtmls-spec`. ADRs 0001 to 0005 fix the flat skill tree, generated portable frontmatter, registry bundled in the wheel, `allowed-tools` as full capability, and one dual-licence expression.
+**What it does.** Agent skills are operational text that models obey, and the
+public supply is hostile. `agtmls` is a content-addressed registry and
+stdlib-only CLI (`agtmls install`, `verify`, `audit`, `restore`, `policy`,
+`export`, `doctor`) proving whether a skill, hook, MCP or CI-agent
+configuration matches what was published, by whom, what capabilities it
+requests, and whether it trips known risk patterns. It ships a signed
+`index.json` (SSH signature plus Sigstore provenance), per-skill in-toto
+attestations, a digest lockfile per agent, pre-write workspace snapshots,
+local policy evaluation, and a 57-rule analyser pinned to `agtmls-spec`. ADRs
+0001 to 0005 fix the flat skill tree, generated portable frontmatter, registry
+bundled in the wheel, `allowed-tools` as full capability, and one dual-licence
+expression.
 
-**Stack.** Python 3.10 minimum (`requires-python = ">=3.10"`), zero runtime dependencies (`dependencies = []`), hash-pinned CI requirements gated by `dependency-baseline.json`, 5 ADRs, 13 workflows, 12 required status checks on `main`, coverage floors `all` 100.0%, `core` 100.0%, `unit` 100.0%, and an empty complexity baseline (`complexity-baseline.json`: 0 files, 0 functions). Dual licensed `Apache-2.0 OR MIT` with `REUSE.toml` and `LICENSES/`.
+**Stack.** Python 3.10 minimum (`requires-python = ">=3.10"`), zero runtime
+dependencies (`dependencies = []`), hash-pinned CI requirements gated by
+`dependency-baseline.json`, 5 ADRs, 13 workflows, 12 required status checks on
+`main`, coverage floors `all` 100.0%, `core` 100.0%, `unit` 100.0%, and an
+empty complexity baseline (`complexity-baseline.json`: 0 files, 0 functions).
+Dual licensed `Apache-2.0 OR MIT` with `REUSE.toml` and `LICENSES/`.
 
-**Family.** Eight repositories releasing in lockstep since `v0.0.35` (D18): `agtmls` (lead), `agtmls-action`, `agtmls-core`, `agtmls-lsp`, `agtmls-mcp`, `agtmls-scorecard`, `agtmls-spec`, and `agtmls-wasm`. See section 12.
+**Family.** Eight repositories releasing in lockstep since `v0.0.35` (D18):
+`agtmls` (lead), `agtmls-action`, `agtmls-core`, `agtmls-lsp`, `agtmls-mcp`,
+`agtmls-scorecard`, `agtmls-spec`, and `agtmls-wasm`. See section 12.
 
-**The plan.** Plan 7 commits Plan 6 into `docs/IMPLEMENTATION-PLAN.md` per `AGENTS.md` section 13 and updates all statuses and scores for `feat/v0.0.36`.
+**The plan.** Plan 7 commits Plan 6 into `docs/IMPLEMENTATION-PLAN.md` per
+`AGENTS.md` section 13 and updates all statuses and scores for `feat/v0.0.36`.
 
 ### Drift Between the Plan and the Code
 
@@ -148,14 +198,22 @@ Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7, 8, 
 | Why this investment | P0 removes false CRITICAL findings and closes standards gaps in days; P1 hardens upgrades, budgets, evals and policy using stdlib Python; costly hosted or local-LLM runs stay gated on D3/D10 |
 | Expected returns | Adoption tracked via PyPI/Action installs and design partners; Team (~USD 49/month) and Enterprise custom per D9; `agtmls-policy.json` and evidence export reduce buyer compliance risk |
 
-**Not in scope commercially:** telemetry on by default, promo feeds, auto-update, sponsored content, public directories/leaderboards, or claims of "AIBOM", "compliance" or unbounded malware detection.
+**Not in scope commercially:** telemetry on by default, promo feeds,
+auto-update, sponsored content, public directories/leaderboards, or claims of
+"AIBOM", "compliance" or unbounded malware detection.
 
 ### The 2027 Horizon
 
-- **Skills converge on MCP.** SEP-2640 defines `skill://` resources; `mcp-resources.json` currently uses `agtmls://skill` (P2.12).
-- **Every runtime runs its own marketplace.** Neutral cross-runtime verification remains the durable wedge as installers multiply.
-- **Regulated buyers demand reproducible evidence.** Policy enforcement (P1.21) and evidence export (P2.16) turn verification output into auditable records.
-- **Measured efficacy separates signal from hype.** SkillsBench (arXiv 2602.12670) and SWE-Skills-Bench (arXiv 2603.15401) show uneven gains; paired statistics (P1.15) and honest null reporting differentiate AgtMLS.
+- **Skills converge on MCP.** SEP-2640 defines `skill://` resources;
+  `mcp-resources.json` currently uses `agtmls://skill` (P2.12).
+- **Every runtime runs its own marketplace.** Neutral cross-runtime
+  verification remains the durable wedge as installers multiply.
+- **Regulated buyers demand reproducible evidence.** Policy enforcement
+  (P1.21) and evidence export (P2.16) turn verification output into auditable
+  records.
+- **Measured efficacy separates signal from hype.** SkillsBench (arXiv
+  2602.12670) and SWE-Skills-Bench (arXiv 2603.15401) show uneven gains;
+  paired statistics (P1.15) and honest null reporting differentiate AgtMLS.
 
 ### Competitors
 
@@ -168,9 +226,13 @@ Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7, 8, 
 | Snyk `agent-scan` | 3,331 stars (Verified 2026-12-09) | Agent and MCP config scanning | Same as above |
 | `obra/superpowers` | 335,302 stars (Verified 2026-12-09) | Curated methodology pack | Proves demand for curated discipline skills; lacks integrity and scanning |
 
-**Table stakes agtmls lacks:** Homebrew/Nix packaging (F16, D1), `skill://` MCP resources (F19), verified APM/`gh skill`/`skills.sh` interop (F21), published real-model routing metrics (F10).
+**Table stakes agtmls lacks:** Homebrew/Nix packaging (F16, D1), `skill://`
+MCP resources (F19), verified APM/`gh skill`/`skills.sh` interop (F21),
+published real-model routing metrics (F10).
 
-**Advantages agtmls can own:** neutral multi-publisher signing with revocations, capability honesty, paired-statistics efficacy reporting, zero-dependency offline CLI, pre-write snapshots and local policy enforcement.
+**Advantages agtmls can own:** neutral multi-publisher signing with
+revocations, capability honesty, paired-statistics efficacy reporting,
+zero-dependency offline CLI, pre-write snapshots and local policy enforcement.
 
 ### Research Baseline
 
@@ -201,53 +263,101 @@ Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7, 8, 
 
 #### Architecture and Features: 8 to 10
 
-**Strong.** Normative spec (`agtmls-spec`) with rules as data, pre-write workspace snapshots and byte-exact `agtmls restore` (`scripts/_lib/snapshot.py`), local `agtmls-policy.json` enforcement (`scripts/_lib/policy_file.py`), invocation/argument-hint exports, 13 export targets, 7 plugin runtimes, ADRs 0001 to 0005.
+**Strong.** Normative spec (`agtmls-spec`) with rules as data, pre-write
+workspace snapshots and byte-exact `agtmls restore`
+(`scripts/_lib/snapshot.py`), local `agtmls-policy.json` enforcement
+(`scripts/_lib/policy_file.py`), invocation/argument-hint exports, 13 export
+targets, 7 plugin runtimes, ADRs 0001 to 0005.
 
-**Blockers.** Released-digest upgrade ledger and rename aliases (F6: P1.1, P1.2, P1.4), single capability table across shell/Python (F7: P1.5), `agtmls fleet` (F11: P1.20), SEP-2640 `skill://` resources (F19: P2.12).
+**Blockers.** Released-digest upgrade ledger and rename aliases (F6: P1.1,
+P1.2, P1.4), single capability table across shell/Python (F7: P1.5), `agtmls
+fleet` (F11: P1.20), SEP-2640 `skill://` resources (F19: P2.12).
 
 **Plan blind spots.** None new since Plan 6.
 
-**The 10/10 bar.** (1) Released-digest upgrades keep hand edits with crash-safe transactions (P1.1, P1.2, P1.4). (2) Single capability table (P1.5). (3) `agtmls fleet` across directories (P1.20). (4) SEP-2640 resources (P2.12). **Gate:** `checks (all)` (required).
+**The 10/10 bar.** (1) Released-digest upgrades keep hand edits with
+crash-safe transactions (P1.1, P1.2, P1.4). (2) Single capability table
+(P1.5). (3) `agtmls fleet` across directories (P1.20). (4) SEP-2640 resources
+(P2.12). **Gate:** `checks (all)` (required).
 
 #### Performance and Resources: 8 to 10
 
-**Strong.** Zero runtime dependencies, 100 ms cold-start benchmark gate, wheel-size ceiling, parallel worker audits, committed `listing-budget-baseline.json` ratchet (`scripts/check-listing-budget.py`), and `agtmls doctor --json` per-skill token inventory (`scripts/_lib/context_cost.py`).
+**Strong.** Zero runtime dependencies, 100 ms cold-start benchmark gate,
+wheel-size ceiling, parallel worker audits, committed
+`listing-budget-baseline.json` ratchet (`scripts/check-listing-budget.py`),
+and `agtmls doctor --json` per-skill token inventory
+(`scripts/_lib/context_cost.py`).
 
-**Blockers.** Full prompt size for small local models remains unmeasured past the initial 2026-11-17 spike (F22, F23, F24: P2.7 to P2.11).
+**Blockers.** Full prompt size for small local models remains unmeasured past
+the initial 2026-11-17 spike (F22, F23, F24: P2.7 to P2.11).
 
 **Plan blind spots.** None new.
 
-**The 10/10 bar.** (1) Listing budget ratchet enforced (Done: P1.8, P1.9). (2) Phase 0 local-model spike completes and decides D3 (P2.7). **Gate:** `bench`, wheel ceiling, `checks (all)`.
+**The 10/10 bar.** (1) Listing budget ratchet enforced (Done: P1.8, P1.9). (2)
+Phase 0 local-model spike completes and decides D3 (P2.7). **Gate:** `bench`,
+wheel ceiling, `checks (all)`.
 
 #### Security and Supply Chain: 8 to 10
 
-**Strong.** Zero runtime deps, committed `dependency-baseline.json` with SHA-256 hash verification (`scripts/check-dependencies.py`), `pip-audit` (PyPI + OSV), `zizmor`, `actionlint`, CodeQL, `REUSE.toml` + `LICENSES/`, signed tags and `index.json`, Sigstore provenance, SPDX + CycloneDX schema validation, remote alert/issue preflight (`--check-remote`), and 0 open alerts on `agtmls`.
+**Strong.** Zero runtime deps, committed `dependency-baseline.json` with
+SHA-256 hash verification (`scripts/check-dependencies.py`), `pip-audit` (PyPI
++ OSV), `zizmor`, `actionlint`, CodeQL, `REUSE.toml` + `LICENSES/`, signed
+tags and `index.json`, Sigstore provenance, SPDX + CycloneDX schema
+validation, remote alert/issue preflight (`--check-remote`), and 0 open alerts
+on `agtmls`.
 
-**Blockers.** Seven sibling repos lack Scorecard workflows (F4: P0.2), sibling Dependabot PRs (F1: P0.1), `harden-runner` egress block (F2: P1.30), Branch-Protection 3 (F5: P1.25/D8).
+**Blockers.** Seven sibling repos lack Scorecard workflows (F4: P0.2), sibling
+Dependabot PRs (F1: P0.1), `harden-runner` egress block (F2: P1.30),
+Branch-Protection 3 (F5: P1.25/D8).
 
-**Plan blind spots.** Plan 6 assumed `harden-runner` runs on `windows.yml`; StepSecurity `harden-runner` is Linux-only.
+**Plan blind spots.** Plan 6 assumed `harden-runner` runs on `windows.yml`;
+StepSecurity `harden-runner` is Linux-only.
 
-**The 10/10 bar.** (1) Zero open Dependabot PRs across all eight repos (P0.1). (2) Scorecard active in all eight repos (P0.2). (3) Linux workflow jobs on `egress-policy: block` (P1.30). (4) Branch protection tightened (P1.25/D8). **Gate:** `supply-chain`, `codeql`, `scorecard`.
+**The 10/10 bar.** (1) Zero open Dependabot PRs across all eight repos (P0.1).
+(2) Scorecard active in all eight repos (P0.2). (3) Linux workflow jobs on
+`egress-policy: block` (P1.30). (4) Branch protection tightened (P1.25/D8).
+**Gate:** `supply-chain`, `codeql`, `scorecard`.
 
 #### Verification and Reliability: 9 to 10
 
-**Strong.** Full gate with 0 warnings, 100.0% coverage floors across `core`, `unit` and `all` (`coverage-floor.json`), empty complexity baseline, F27 Unicode emoji bases fixed (`scripts/_lib/emoji_data.py`), F28 binary files skipped and reported (`scripts/_lib/binary.py`), 153-case security corpus at 1.000 precision and recall, `evals/security/foreign-acceptance.json` pinned at `fce9658b5a25`, exact McNemar + paired CI statistics (`scripts/_lib/stats.py`), built-in skill collision check, and evolve guardrails.
+**Strong.** Full gate with 0 warnings, 100.0% coverage floors across `core`,
+`unit` and `all` (`coverage-floor.json`), empty complexity baseline, F27
+Unicode emoji bases fixed (`scripts/_lib/emoji_data.py`), F28 binary files
+skipped and reported (`scripts/_lib/binary.py`), 153-case security corpus at
+1.000 precision and recall, `evals/security/foreign-acceptance.json` pinned at
+`fce9658b5a25`, exact McNemar + paired CI statistics
+(`scripts/_lib/stats.py`), built-in skill collision check, and evolve
+guardrails.
 
-**Blockers.** Real-model trigger gate on held-out prompts (F10: P1.13, P1.14, P1.18), `agtmls-spec` / `agtmls-core` sync for P0.3/P0.4, and `audit --diff` drift rules (F25, F31: P1.26, P1.28).
+**Blockers.** Real-model trigger gate on held-out prompts (F10: P1.13, P1.14,
+P1.18), `agtmls-spec` / `agtmls-core` sync for P0.3/P0.4, and `audit --diff`
+drift rules (F25, F31: P1.26, P1.28).
 
 **Plan blind spots.** None new.
 
-**The 10/10 bar.** (1) Spec and Rust parity on P0.3/P0.4. (2) Real-model trigger gate + staying-quiet cases (P1.13, P1.14). (3) `audit --diff` drift and gate-loosening rules (P1.26, P1.28). **Gate:** `checks (all)`, `coverage`, `conformance`.
+**The 10/10 bar.** (1) Spec and Rust parity on P0.3/P0.4. (2) Real-model
+trigger gate + staying-quiet cases (P1.13, P1.14). (3) `audit --diff` drift
+and gate-loosening rules (P1.26, P1.28). **Gate:** `checks (all)`, `coverage`,
+`conformance`.
 
 #### Product, DX and Observability: 8 to 10
 
-**Strong.** Canonical README template with all eight family members and zero em dashes (`scripts/validate-prose-hygiene.py`), `docs/IMPLEMENTATION-PLAN.md` committed and gated, `docs/ECOSYSTEM.md` retired to clean family table, `docs/MIGRATION.md`, `SCOPE.md`, `SECURITY.md` explicit limits, `.compliance.yml`, generated manpage/completions, `Makefile`/`GNUmakefile`, and `agtmls doctor --json`.
+**Strong.** Canonical README template with all eight family members and zero
+em dashes (`scripts/validate-prose-hygiene.py`), `docs/IMPLEMENTATION-PLAN.md`
+committed and gated, `docs/ECOSYSTEM.md` retired to clean family table,
+`docs/MIGRATION.md`, `SCOPE.md`, `SECURITY.md` explicit limits,
+`.compliance.yml`, generated manpage/completions, `Makefile`/`GNUmakefile`,
+and `agtmls doctor --json`.
 
-**Blockers.** Lockstep `v0.0.36` release pending (F33: P0.6), member READMEs linking this plan (F36: P0.8), packaging decision D1 (F16: P1.23, P1.24), visual demo GIF on `cloudcdn.pro`, and interop reach (F21: P2.14).
+**Blockers.** Lockstep `v0.0.36` release pending (F33: P0.6), member READMEs
+linking this plan (F36: P0.8), packaging decision D1 (F16: P1.23, P1.24),
+visual demo GIF on `cloudcdn.pro`, and interop reach (F21: P2.14).
 
 **Plan blind spots.** None new.
 
-**The 10/10 bar.** (1) Lockstep `v0.0.36` shipped (P0.6). (2) Every member links this plan (P0.8). (3) Packaging per D1 smoke-tested in CI (P1.23). (4) Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
+**The 10/10 bar.** (1) Lockstep `v0.0.36` shipped (P0.6). (2) Every member
+links this plan (P0.8). (3) Packaging per D1 smoke-tested in CI (P1.23). (4)
+Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 
 ### Repository Standard
 
@@ -354,7 +464,7 @@ Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7, 8, 
 | P1.7 Antigravity user skill directory | Kept | Open | Confirm path from Antigravity docs or record empty with reason | Documented in `providers.json` and tested in `doctor` |
 | P1.8 Listing-budget ratchet | Kept | Done | `scripts/check-listing-budget.py` + `listing-budget-baseline.json` in gate | Growing a description fails gate |
 | P1.9 Doctor JSON with per-skill tokens | Kept | Done | `agtmls doctor --json` emits per-skill chars/tokens by delivery class | Schema test and `docs/cli.md` updated |
-| P1.10 Invocation axis in metadata | Kept | Done | `invocation: model | user` validated and exported for Claude and Codex | Export fixtures emit agent flags |
+| P1.10 Invocation axis in metadata | Kept | Done | `invocation` (`model` or `user`) validated and exported for Claude and Codex | Export fixtures emit agent flags |
 | P1.11 Argument hint exported | Kept | Done | `argument_hint` validated and exported for Claude and Codex | Export fixture carries hint |
 | P1.12 Description limit and body cap | Kept | Done | 1,024-char limit in `validate-skills.py`, 5,000-token cap in `portability.py` | Over-long fixture fails gate |
 | P1.13 Real-model trigger gate | Kept | Open | Re-run changed descriptions on held-out prompts within D10 caps | Planted bad description returns `REGRESSED` |
@@ -396,8 +506,8 @@ Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7, 8, 
 | P2.12 SEP-2640 and stdio serve-mcp | Kept | Open | Migrate `mcp-resources.json` to `skill://`, add `agtmls serve-mcp` | Both servers pass golden transcripts (D7, D12) |
 | P2.13 CycloneDX 1.7 and SPDX 3.0 | Kept | Open | Skills as components with capability and digest properties | Validates against 1.7 schema with negative test (D7) |
 | P2.14 Reach and interop | Kept | Open | `apm.yml`, `skills.sh.json`, `gh skill` layout, `install --user`, weekly `interop.yml` | Weekly interop verifies clean (D7) |
-| P2.15 Private registry mode | Kept | Open | `--registry file://|https://` checked against policy allowed signers | Tampered mirror exits non-zero offline (D7) |
-| P2.16 Evidence export | Kept | Open | `agtmls evidence export --format json|csv` | Matches golden fixture (D7) |
+| P2.15 Private registry mode | Kept | Open | `--registry` (`file://` or `https://`) checked against policy allowed signers | Tampered mirror exits non-zero offline (D7) |
+| P2.16 Evidence export | Kept | Open | `agtmls evidence export --format` (`json` or `csv`) | Matches golden fixture (D7) |
 | P2.17 OCI layout export and spec 1.0 | Kept | Open | Stdlib OCI 1.1 layout with signatures; freeze `agtmls-spec` 1.0 | `oras` reads layout; spec 1.0 tagged (D7) |
 | P2.18 Discovered skills and consent | Kept | Open | `audit --discovered` and consent fingerprints in lockfile | Unmanaged skill reported and enforceable (D7) |
 | P2.19 Verified mirrors and backlog | Kept | Open | Signed audits of popular packs at pinned SHAs; measured workflow skills | First two mirrors published and reproducible (D7) |
@@ -406,119 +516,161 @@ Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7, 8, 
 
 #### P0.1. Fold Open Dependabot PRs
 
-Fold remaining sibling Dependabot PRs (`agtmls-core`, `agtmls-action`, `agtmls-wasm`) into their `feat/v0.0.36` branches and prune the three stale `dependabot/*` remote branches via `/tmp/agtmls/cleanup-stale-dependabot-branches.sh`.
+Fold remaining sibling Dependabot PRs (`agtmls-core`, `agtmls-action`,
+`agtmls-wasm`) into their `feat/v0.0.36` branches and prune the three stale
+`dependabot/*` remote branches via
+`/tmp/agtmls/cleanup-stale-dependabot-branches.sh`.
 
 #### P0.2. Scorecard Workflow in Seven Members
 
-Add SHA-pinned `.github/workflows/scorecard.yml` with `publish_results: true` and README badges across all seven sibling repositories.
+Add SHA-pinned `.github/workflows/scorecard.yml` with `publish_results: true`
+and README badges across all seven sibling repositories.
 
 #### P0.3. Emoji Bases From Unicode Data
 
-Python now widens `AGT-STEG-001`'s emoji context using Unicode 16.0 `Emoji=Yes` data in `scripts/_lib/emoji_data.py` with corpus cases in `evals/security/corpus.json`. Mirror the same table in `agtmls-spec` and `agtmls-core` and re-sync `scripts/_lib/rules.json`.
+Python now widens `AGT-STEG-001`'s emoji context using Unicode 16.0
+`Emoji=Yes` data in `scripts/_lib/emoji_data.py` with corpus cases in
+`evals/security/corpus.json`. Mirror the same table in `agtmls-spec` and
+`agtmls-core` and re-sync `scripts/_lib/rules.json`.
 
 #### P0.4. Binary Files Skip Text Rules
 
-Python now detects binary files (NUL in first 8 KiB or known binary magic prefixes) in `scripts/_lib/binary.py`, skips text/steganography rules in `analyzer.py`, and reports `coverage.binary_files` in foreign audits. Mirror the binary definition in `agtmls-spec` and `agtmls-core`.
+Python now detects binary files (NUL in first 8 KiB or known binary magic
+prefixes) in `scripts/_lib/binary.py`, skips text/steganography rules in
+`analyzer.py`, and reports `coverage.binary_files` in foreign audits. Mirror
+the binary definition in `agtmls-spec` and `agtmls-core`.
 
 #### P0.6. Release 0.0.36
 
-Resolve D19, merge `feat/v0.0.36`, run `bump-version.py --version 0.0.36`, verify `release-preflight.py --check-remote`, and release all eight family repositories in lockstep (D18).
+Resolve D19, merge `feat/v0.0.36`, run `bump-version.py --version 0.0.36`,
+verify `release-preflight.py --check-remote`, and release all eight family
+repositories in lockstep (D18).
 
 #### P0.8. Members Link the Plan
 
-Add a Plan link pointing to `https://github.com/sebastienrousseau/agtmls/blob/main/docs/IMPLEMENTATION-PLAN.md` in each of the seven sibling READMEs.
+Add a Plan link pointing to
+`https://github.com/sebastienrousseau/agtmls/blob/main/docs/IMPLEMENTATION-PLAN.md`
+in each of the seven sibling READMEs.
 
 #### P1.1. Released-Digest Ledger
 
-Generate an add-only `released-digests.json` signed alongside `index.json` so `agtmls install --upgrade` distinguishes stale published skills from local user edits.
+Generate an add-only `released-digests.json` signed alongside `index.json` so
+`agtmls install --upgrade` distinguishes stale published skills from local
+user edits.
 
 #### P1.2. Rename Ledger With Aliases
 
-Add an add-only `renames.json` so upgraded lockfiles converge renamed skills cleanly without leaving orphan symlinks.
+Add an add-only `renames.json` so upgraded lockfiles converge renamed skills
+cleanly without leaving orphan symlinks.
 
 #### P1.4. Crash-Safe Install Transactions
 
-Stage installs beside the live tree, swap with `os.replace`, journal phases, and lock against concurrent installs across Linux, macOS and Windows.
+Stage installs beside the live tree, swap with `os.replace`, journal phases,
+and lock against concurrent installs across Linux, macOS and Windows.
 
 #### P1.5. One Capability Table
 
-Make `providers.json` the single capability table read by both `setup-workspace.sh` and `scripts/_lib/installer.py` through one helper and validator.
+Make `providers.json` the single capability table read by both
+`setup-workspace.sh` and `scripts/_lib/installer.py` through one helper and
+validator.
 
 #### P1.6. Offline Discovery Test in CI
 
-Run `codex debug prompt-input` in a throwaway `HOME` in CI as a required discovery check.
+Run `codex debug prompt-input` in a throwaway `HOME` in CI as a required
+discovery check.
 
 #### P1.7. Antigravity User Skill Directory
 
-Confirm Antigravity's user-level skill directory from official documentation or record it empty with rationale in `providers.json`.
+Confirm Antigravity's user-level skill directory from official documentation
+or record it empty with rationale in `providers.json`.
 
 #### P1.13. Real-Model Trigger Gate
 
-Run changed skill descriptions against held-out prompts in isolation within D10 budget caps, gated by environment approval (and informing D5).
+Run changed skill descriptions against held-out prompts in isolation within
+D10 budget caps, gated by environment approval (and informing D5).
 
 #### P1.14. Firing and Staying-Quiet Cases
 
-Author two firing and two staying-quiet cases for each of the 19 general skills under `evals/cases/`.
+Author two firing and two staying-quiet cases for each of the 19 general
+skills under `evals/cases/`.
 
 #### P1.18. Verified Field in Index
 
-Generate a `verified` status field in `index.json` from fresh pinned evidence with `--check` staleness detection.
+Generate a `verified` status field in `index.json` from fresh pinned evidence
+with `--check` staleness detection.
 
 #### P1.19. Check-Claims and Session Usage
 
-Add stdlib `agtmls check-claims` against transcripts and opt-in local `agtmls usage` storing no prompt text.
+Add stdlib `agtmls check-claims` against transcripts and opt-in local `agtmls
+usage` storing no prompt text.
 
 #### P1.20. Fleet Command
 
-Add `agtmls fleet <dir>` to run read-only doctor, foreign audit, `AGT-CI`, verify and licence checks across repository trees with JSON and SARIF output.
+Add `agtmls fleet <dir>` to run read-only doctor, foreign audit, `AGT-CI`,
+verify and licence checks across repository trees with JSON and SARIF output.
 
 #### P1.23. Packaging Generators
 
-Generate Homebrew/Nix/container assets under `pkg/` and `docs/packaging.md` once D1 is decided.
+Generate Homebrew/Nix/container assets under `pkg/` and `docs/packaging.md`
+once D1 is decided.
 
 #### P1.24. Container Image Decision
 
-Publish a distroless image under D1 A or record not applicable in `docs/PUBLISHING.md`.
+Publish a distroless image under D1 A or record not applicable in
+`docs/PUBLISHING.md`.
 
 #### P1.25. Final Scorecard and Compliance Pass
 
-Apply `/tmp/agtmls/branch-protection.sh` (D8) and add a CI-checked family layout table across all eight repositories.
+Apply `/tmp/agtmls/branch-protection.sh` (D8) and add a CI-checked family
+layout table across all eight repositories.
 
 #### P1.26. Instruction-File Drift (`audit --diff`)
 
-Add deterministic `AGT-DRIFT` rules flagging weakened `MUST` constraints, dropped guards, removed deny rules or added hooks between refs in spec, Python and Rust.
+Add deterministic `AGT-DRIFT` rules flagging weakened `MUST` constraints,
+dropped guards, removed deny rules or added hooks between refs in spec, Python
+and Rust.
 
 #### P1.27. Audit Default Plugin Surfaces
 
-Extend foreign audits to include plugin `commands/`, `agents/`, `hooks/hooks.json`, `bin/` and README-referenced setup scripts.
+Extend foreign audits to include plugin `commands/`, `agents/`,
+`hooks/hooks.json`, `bin/` and README-referenced setup scripts.
 
 #### P1.28. Gate-Loosening Drift Rules
 
-Extend `audit --diff` with `AGT-DRIFT` rules for test skip markers, lowered coverage floors, `continue-on-error: true`, and grown baselines.
+Extend `audit --diff` with `AGT-DRIFT` rules for test skip markers, lowered
+coverage floors, `continue-on-error: true`, and grown baselines.
 
 #### P1.29. Portfolio Checker Hashed Requirements
 
-Update `code-portfolio-compliance` to recognise hash-pinned `.github/requirements/*.txt` files as lockfiles for C7.L2.
+Update `code-portfolio-compliance` to recognise hash-pinned
+`.github/requirements/*.txt` files as lockfiles for C7.L2.
 
 #### P1.30. Harden-Runner Egress Block
 
-Collect egress logs from five audit runs per Linux workflow job and switch those jobs to `egress-policy: block` with allow-lists (`windows.yml` excluded because `harden-runner` is Linux-only).
+Collect egress logs from five audit runs per Linux workflow job and switch
+those jobs to `egress-policy: block` with allow-lists (`windows.yml` excluded
+because `harden-runner` is Linux-only).
 
 #### P1.31. Deferred Rules HOOK-009 and LIC-001
 
-Add foreign-only rule support to `agtmls-spec`, then implement `AGT-LIC-001` and evaluate `AGT-HOOK-009` against a zero-false-positive bar.
+Add foreign-only rule support to `agtmls-spec`, then implement `AGT-LIC-001`
+and evaluate `AGT-HOOK-009` against a zero-false-positive bar.
 
 #### P2.1. Ten Skills Improved and Measured
 
-Re-author and measure ten general skills with paired uplift and trigger gates (D15), recording rejections in `evals/skill-impact.md`.
+Re-author and measure ten general skills with paired uplift and trigger gates
+(D15), recording rejections in `evals/skill-impact.md`.
 
 #### P2.2. Auditing-Code-Security Skill
 
-Author `skills/auditing-code-security/` with confirmed/needs-validation/rejected verdicts, coverage ledger and fresh-context verifier.
+Author `skills/auditing-code-security/` with
+confirmed/needs-validation/rejected verdicts, coverage ledger and
+fresh-context verifier.
 
 #### P2.3. Triaging-Issues-by-Root-Cause Skill
 
-Author `skills/triaging-issues-by-root-cause/` grouping issues by root cause and verifying each fix with a named test.
+Author `skills/triaging-issues-by-root-cause/` grouping issues by root cause
+and verifying each fix with a named test.
 
 #### P2.4. Writing-ADRs Skill
 
@@ -526,55 +678,69 @@ Author `skills/writing-adrs/` covering ADR thresholds, template and lifecycle.
 
 #### P2.7. Phase 0 Local-Model Spike
 
-Run 30 Rust tasks across 5 seeds outside the repository to measure whether compact rules improve a 4B local model and decide D3.
+Run 30 Rust tasks across 5 seeds outside the repository to measure whether
+compact rules improve a 4B local model and decide D3.
 
 #### P2.8. Compact Profiles and Modelfiles
 
-Implement `system-prompts/compact/<lang>.json`, Java profiles, ADR 0006 and deterministic Modelfile generation once D3, D4 and D6 are decided.
+Implement `system-prompts/compact/<lang>.json`, Java profiles, ADR 0006 and
+deterministic Modelfile generation once D3, D4 and D6 are decided.
 
 #### P2.9. Compile-and-Run Local Harness
 
-Add sandboxed `scripts/run-local-evals.py` with bootstrap intervals and `--check` validation once D3 and D4 are decided.
+Add sandboxed `scripts/run-local-evals.py` with bootstrap intervals and
+`--check` validation once D3 and D4 are decided.
 
 #### P2.10. Measured Local Rules
 
-Derive compact rules strictly from measured failure codes and confirm on held-out tasks once D3, D4 and D6 are decided.
+Derive compact rules strictly from measured failure codes and confirm on
+held-out tasks once D3, D4 and D6 are decided.
 
 #### P2.11. Local Profile CLI and Docs
 
-Add `agtmls ollama build`, loopback-only `install` and `bench` once D3 and D4 are decided.
+Add `agtmls ollama build`, loopback-only `install` and `bench` once D3 and D4
+are decided.
 
 #### P2.12. SEP-2640 and Stdio Serve-MCP
 
-Migrate `mcp-resources.json` to `skill://` URIs and add stdlib `agtmls serve-mcp` tested with one golden transcript suite alongside `agtmls-mcp` (D7, D12).
+Migrate `mcp-resources.json` to `skill://` URIs and add stdlib `agtmls
+serve-mcp` tested with one golden transcript suite alongside `agtmls-mcp` (D7,
+D12).
 
 #### P2.13. CycloneDX 1.7 and SPDX 3.0
 
-Add CycloneDX 1.7 and SPDX 3.0 AI-profile exports with schema and negative tests (D7).
+Add CycloneDX 1.7 and SPDX 3.0 AI-profile exports with schema and negative
+tests (D7).
 
 #### P2.14. Reach and Interop
 
-Generate `apm.yml`, `skills.sh.json` and `gh skill` layouts, add `install --user`, and verify weekly in `interop.yml` (D7).
+Generate `apm.yml`, `skills.sh.json` and `gh skill` layouts, add `install
+--user`, and verify weekly in `interop.yml` (D7).
 
 #### P2.15. Private Registry Mode
 
-Add offline-verifiable `--registry file://|https://` checked against policy allowed signers (D7).
+Add offline-verifiable `--registry file://|https://` checked against policy
+allowed signers (D7).
 
 #### P2.16. Evidence Export
 
-Add `agtmls evidence export --format json|csv` emitting supporting audit records (D7).
+Add `agtmls evidence export --format json|csv` emitting supporting audit
+records (D7).
 
 #### P2.17. OCI Layout Export and Spec 1.0
 
-Add stdlib OCI 1.1 layout export with referrer signatures and freeze `agtmls-spec` 1.0 (D7).
+Add stdlib OCI 1.1 layout export with referrer signatures and freeze
+`agtmls-spec` 1.0 (D7).
 
 #### P2.18. Discovered Skills and Consent
 
-Add `agtmls audit --discovered` for unmanaged harness skills and consent fingerprints in the lockfile (D7).
+Add `agtmls audit --discovered` for unmanaged harness skills and consent
+fingerprints in the lockfile (D7).
 
 #### P2.19. Verified Mirrors and Backlog
 
-Publish reproducible signed audits of popular skill packs at pinned SHAs and add workflow skills only with measured uplift (D7).
+Publish reproducible signed audits of popular skill packs at pinned SHAs and
+add workflow skills only with measured uplift (D7).
 
 ### Release Map
 
@@ -605,26 +771,37 @@ Publish reproducible signed audits of popular skill packs at pinned SHAs and add
 See [`SCOPE.md`](../SCOPE.md) for the complete non-goals ledger. The items
 below are explicitly excluded from AgtMLS:
 
-- Competing general multi-target installers (interoperate with APM and `gh skill` instead, P2.14).
+- Competing general multi-target installers (interoperate with APM and `gh
+  skill` instead, P2.14).
 - A public skill directory or leaderboard (`skills.sh` owns discovery).
-- An LLM-based malware scanner in the core CLI (ingest vendor SARIF as attestations instead).
-- Orchestrators, swarms, TUIs, vector databases, embedding routers, or auto-applied skill rewrites.
-- Telemetry on by default, promo feeds, auto-updates, sponsored content, or approval-bypass presets.
-- Unverified claims of "AIBOM", "compliance" or "detects malicious skills", and a custom workflow YAML parser (D17).
+- An LLM-based malware scanner in the core CLI (ingest vendor SARIF as
+  attestations instead).
+- Orchestrators, swarms, TUIs, vector databases, embedding routers, or
+  auto-applied skill rewrites.
+- Telemetry on by default, promo feeds, auto-updates, sponsored content, or
+  approval-bypass presets.
+- Unverified claims of "AIBOM", "compliance" or "detects malicious skills",
+  and a custom workflow YAML parser (D17).
 
 ## 10. Definition of Done
 
 The plan is complete when:
 
-- every Engineering Scorecard category and every Repository Standard category meets its 10/10 bar on `main`;
+- every Engineering Scorecard category and every Repository Standard category
+  meets its 10/10 bar on `main`;
 - every bar's gate is a required status check;
 - two consecutive releases hold every category without waivers;
-- every claim in `README.md` and `docs/` points to the check, test or benchmark that proves it;
+- every claim in `README.md` and `docs/` points to the check, test or
+  benchmark that proves it;
 - ceilings in section 5 are lifted or explicitly recorded with their rationale.
 
 ## 11. Method and Evidence
 
-Read: `/home/seb/Downloads/agtmls - Plan.pdf` (Plan 6, 62 pages), `sebastienrousseau/standards` v0.0.26 (`AGENTS.md`, `REPO-STANDARD.md`, `README-TEMPLATE.md`, `PR-TEMPLATE.md`, `IMPLEMENTATION-PLAN-TEMPLATE.md`, `MCP-SERVER-STANDARD.md`, `WEBSITE-STANDARD.md`, `scripts/check_plan.py`, `scripts/release.py`), plus all workflows, scripts, baselines and tests in `agtmls` at `92e5f03`.
+Read: Plan 6 (`agtmls - Plan.pdf`, 62 pages), `sebastienrousseau/standards`
+v0.0.26 (`AGENTS.md`, `REPO-STANDARD.md`, `README-TEMPLATE.md`,
+`PR-TEMPLATE.md`, `IMPLEMENTATION-PLAN-TEMPLATE.md`, `MCP-SERVER-STANDARD.md`,
+`WEBSITE-STANDARD.md`, `scripts/check_plan.py`, `scripts/release.py`), plus
+all workflows, scripts, baselines and tests in `agtmls` at `92e5f03`.
 
 | Command | Result | Date |
 | --- | --- | --- |
@@ -650,10 +827,17 @@ Read: `/home/seb/Downloads/agtmls - Plan.pdf` (Plan 6, 62 pages), `sebastienrous
 
 ## 13. Sources
 
-- Verified: local git state at `92e5f03`, GitHub API alert/PR/issue/CI queries (2026-12-25), `sebastienrousseau/standards` v0.0.26, and local execution of `agtmls` validators and unit tests.
-- Read: Plan 6 (`agtmls - Plan.pdf`, 2026-12-09) and its verified arXiv citations (`2602.12670`, `2603.15401`, `2608.11888`, `2605.23950`, `2607.02357`, `2605.11418`, `2507.11538`, `2402.14848`, `2602.11988`, `2507.19457`).
-- Claimed: external competitor metrics and SEP-2640 final date carried from Plan 6.
-- Unverified: EU CRA and AI Act Annex III dates carried from secondary sources in Plan 6.
+- Verified: local git state at `92e5f03`, GitHub API alert/PR/issue/CI queries
+  (2026-12-25), `sebastienrousseau/standards` v0.0.26, and local execution of
+  `agtmls` validators and unit tests.
+- Read: Plan 6 (`agtmls - Plan.pdf`, 2026-12-09) and its verified arXiv
+  citations (`2602.12670`, `2603.15401`, `2608.11888`, `2605.23950`,
+  `2607.02357`, `2605.11418`, `2507.11538`, `2402.14848`, `2602.11988`,
+  `2507.19457`).
+- Claimed: external competitor metrics and SEP-2640 final date carried from
+  Plan 6.
+- Unverified: EU CRA and AI Act Annex III dates carried from secondary sources
+  in Plan 6.
 
 ## 14. Plan History
 

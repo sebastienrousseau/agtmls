@@ -3152,7 +3152,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ec18cb63344f224bf53639c401e6125bba88aa34eaf969ca990400894dd0b75f"
+          "content": "8559ed3684bda7bd634c08ff8bd3990558f039837b1b3f85c1b491dddd7220a6"
         }
       ],
       "name": "scripts/generate-plugin-manifests.py",
@@ -5641,7 +5641,7 @@
       "type": "application",
       "version": "0.0.35"
     },
-    "timestamp": "2026-12-25T22:32:02Z",
+    "timestamp": "2026-12-25T22:46:19Z",
     "tools": {
       "components": [
         {

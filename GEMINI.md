@@ -11,13 +11,20 @@ and all portfolio workspaces under `~/Code` (`Public/`, `Private/`, `Work/`,
 The authoritative sources of truth are published in the maintainer's
 standards repository:
 
-- [`AGENTS.md`](https://github.com/sebastienrousseau/standards/blob/main/AGENTS.md): Code Repositories Standard
-- [`IMPLEMENTATION-PLAN-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/IMPLEMENTATION-PLAN-TEMPLATE.md): Implementation Plan Standard
-- [`MCP-SERVER-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/MCP-SERVER-STANDARD.md): MCP Server Standard
-- [`PR-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/PR-TEMPLATE.md): Pull Request Specification
-- [`README-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/README-TEMPLATE.md): Canonical README Standard
-- [`REPO-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/REPO-STANDARD.md): Repository Gold Standard
-- [`WEBSITE-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/WEBSITE-STANDARD.md): Website Standard
+- [`AGENTS.md`](https://github.com/sebastienrousseau/standards/blob/main/AGENTS.md):
+  Code Repositories Standard
+- [`IMPLEMENTATION-PLAN-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/IMPLEMENTATION-PLAN-TEMPLATE.md):
+  Implementation Plan Standard
+- [`MCP-SERVER-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/MCP-SERVER-STANDARD.md):
+  MCP Server Standard
+- [`PR-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/PR-TEMPLATE.md):
+  Pull Request Specification
+- [`README-TEMPLATE.md`](https://github.com/sebastienrousseau/standards/blob/main/README-TEMPLATE.md):
+  Canonical README Standard
+- [`REPO-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/REPO-STANDARD.md):
+  Repository Gold Standard
+- [`WEBSITE-STANDARD.md`](https://github.com/sebastienrousseau/standards/blob/main/WEBSITE-STANDARD.md):
+  Website Standard
 
 Agents MUST read the nearest repository `AGENTS.md` and consult these master
 files before modifying any code. Add no third-party dependency without explicit
