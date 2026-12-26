@@ -303,7 +303,7 @@ jobs:
           manifest = json.loads(open(sys.argv[1], encoding="utf-8").read())
           prompt_json = sys.argv[2]
           assert "AGENTS.md" in prompt_json, "AGENTS.md missing from codex prompt-input"
-          skills = sorted(manifest.get("skills", {}).keys())
+          skills = sorted(s["name"] for s in manifest.get("skills", []))
           assert len(skills) >= 15, f"expected >= 15 installed skills, got {len(skills)}"
           missing = [s for s in skills if s not in prompt_json]
           assert not missing, f"codex did not discover installed skills: {missing}"
