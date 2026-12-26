@@ -1,7 +1,7 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-26T07:28:40Z",
+    "created": "2026-12-26T09:47:06Z",
     "creators": [
       "Tool: agtmls-generate-sbom",
       "Person: Sebastien Rousseau",
@@ -10,7 +10,7 @@
     "licenseListVersion": "3.24"
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/sebastienrousseau/agtmls/spdx/0.0.35/6f1d1f3a-2a6d-5e55-9b7a-0c3a4f2b1d88",
+  "documentNamespace": "https://github.com/sebastienrousseau/agtmls/spdx/0.0.36/6f1d1f3a-2a6d-5e55-9b7a-0c3a4f2b1d88",
   "files": [
     {
       "SPDXID": "SPDXRef-File-ALLOWED-SIGNERS",
@@ -33,11 +33,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "38fc6645069bec1d353b3e642f25a4bdc82d75de"
+          "checksumValue": "100f343b7fefee4f6bf6971650eddefb339a64d9"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "505f9fa6695edeb47cffa2b2f8590962aa00d8d9c97fd4b442bacfc011f74b17"
+          "checksumValue": "3caa92e2185d8b3d4957513bdfa35d5d2645439637b5226257285cea7d00c73e"
         }
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
@@ -2465,11 +2465,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "33b083f1ba8356d59f35b6613123d4ff954d5786"
+          "checksumValue": "07dd691cd1385ad86c792b5d7fe46d28bf9538c6"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "38431aed5e9147892284ef4e5463d2db4fc39d95369ad359a54d1b710d57f1fb"
+          "checksumValue": "43917f62c3c5f3b945e109f01127666f3cad979ddf13bed464c2980d9421bc11"
         }
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
@@ -2705,11 +2705,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "cc66007bbb03e141714b1c9a4d2d108a50022813"
+          "checksumValue": "33be9986202665572c75dc58a8366a6099fba7f5"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "caa93e8acd9495916069ecb2b4e2bd590d0d5a02074d6e2ec267ca54a05ee2e5"
+          "checksumValue": "1765576d3f4bbb81e69dc9aa5ec9584134386946cbfc6ec5e2164ed55eff55d1"
         }
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
@@ -4161,11 +4161,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "9617f2d1917949c335b7f678726719d7d4a4892a"
+          "checksumValue": "a7b9c7919cdbc219292aabbe7b8430a8e607f1a4"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "f97d3605f7f11cbe2318711ca5606bcdfdf1e66d84a9bd54a7b078ddf047f3b2"
+          "checksumValue": "152e8f45a63c9459131ad8433f68fe2fa0060d9d2c840bd9c743ebc776fe2091"
         }
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
@@ -4561,11 +4561,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c84cc92c1ee1ebce54c27aea235ff1a54272d3eb"
+          "checksumValue": "de21b46421b1ae35f0d4ced4b3b66d1a3318a5af"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "97d1c2cceb70112db85b4451ccf2d7145eeb1bbcb4994b3b7a958eb0cc97ddaa"
+          "checksumValue": "650895522ade18463e3a421000710b43527137401b0c105e578764f7cfbfc6a2"
         }
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
@@ -8305,11 +8305,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "228fd4d3d98eaabee7c005bbced537330f3ba4f8"
+          "checksumValue": "c6d08b570fcbd718601413a621bec4edfc5eb9aa"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "a55ba4779c155cbd703fe996614a85d9b01f001e80b2a173cc4fc4efcdabddf0"
+          "checksumValue": "c352806b77078f0e22e5a08b0701b88866206533ce41d471d761a571a168fb1f"
         }
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
@@ -8605,7 +8605,7 @@
       "licenseConcluded": "Apache-2.0 OR MIT"
     }
   ],
-  "name": "agtmls-0.0.35",
+  "name": "agtmls-0.0.36",
   "packages": [
     {
       "SPDXID": "SPDXRef-Package-agtmls",
@@ -8614,7 +8614,7 @@
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:pypi/agtmls@0.0.35",
+          "referenceLocator": "pkg:pypi/agtmls@0.0.36",
           "referenceType": "purl"
         }
       ],
@@ -9162,7 +9162,7 @@
       "licenseDeclared": "Apache-2.0 OR MIT",
       "name": "agtmls",
       "supplier": "Person: Sebastien Rousseau",
-      "versionInfo": "0.0.35"
+      "versionInfo": "0.0.36"
     }
   ],
   "relationships": [

@@ -50,9 +50,12 @@ GENERATORS = [
     ["sync-skill-frontmatter.py", "--write"],
     ["generate-plugin-manifests.py", "--write"],
     ["generate-skill-index.py", "--write"],
+    ["generate-released-digests.py", "--write"],
     ["generate-catalog.py", "--write"],
     ["generate-docs-site.py", "--write"],
     ["generate-mcp-resources.py", "--write"],
+    ["generate-packaging.py", "--write"],
+    ["generate-interop.py", "--write"],
     # Before the SBOM, which describes the manpage among the shipped files.
     ["generate-manpage.py", "--write"],
     ["generate-sbom.py", "--write"],

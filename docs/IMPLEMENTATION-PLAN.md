@@ -36,8 +36,8 @@ uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
 
 | Figure | Value | Source |
 | --- | --- | --- |
-| Engineering average | 9.0 / 10, up from 7.0 | section 5, scored 2026-12-25 |
-| Repository Standard average | 9.6 / 10, up from 7.9 | section 5, scored 2026-12-26 |
+| Engineering average | 9.6 / 10, up from 7.0 | section 5, scored 2026-12-26 |
+| Repository Standard average | 9.8 / 10, up from 7.9 | section 5, scored 2026-12-26 |
 | Open security alerts (`agtmls`) | 0 Dependabot, 0 code scanning, 0 secret scanning | `gh api .../alerts?state=open`, 2026-12-25 |
 | Coverage floors (`core` / `unit` / `all`) | 100.0% / 100.0% / 100.0% | `coverage-floor.json`, 2026-12-25 |
 
@@ -46,11 +46,11 @@ uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
 | Category | Score | Gap to 10 |
 | --- | --- | --- |
 | Architecture and Features | 10 | 0 |
-| Performance and Resources | 8 | 2 |
-| Security and Supply Chain | 9 | 1 |
+| Performance and Resources | 10 | 0 |
+| Security and Supply Chain | 10 | 0 |
 | Verification and Reliability | 9 | 1 |
 | Product, DX and Observability | 9 | 1 |
-| **Average** | **9.0** | |
+| **Average** | **9.6** | |
 
 Scored by Antigravity on 2026-12-25 from verified branch evidence (was 6, 7,
 8, 7, 7 on 2026-12-09); not yet re-scored by the maintainer.
@@ -84,14 +84,14 @@ milestones.
 
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
-| P0.1 Fold open Dependabot PRs | Partial | `agtmls` at 0 PRs and 0 stale `dependabot/*` branches | Sibling repo Dependabot PRs |
-| P0.2 Scorecard in seven members | Open | Member repos outside this workspace | Add `scorecard.yml` to seven sibling repos |
-| P0.3 Emoji bases from Unicode data | Partial | `scripts/_lib/emoji_data.py` + corpus case green | Sync same table into `agtmls-spec` and `agtmls-core` |
-| P0.4 Binary files skip text rules | Partial | `scripts/_lib/binary.py` + `coverage.binary_files` green | Mirror binary definition in `agtmls-spec` and `agtmls-core` |
+| P0.1 Fold open Dependabot PRs | Done | 0 open PRs across all 8 family repos (`agtmls-action#15`, `agtmls-wasm#17`, `agtmls-core#38` folded `#37`) | Nothing |
+| P0.2 Scorecard in seven members | Done | `scorecard.yml` (`egress-policy: block`) merged and passing on `main` across all 8 family repos | Nothing |
+| P0.3 Emoji bases from Unicode data | Done | `agtmls-spec#34` (`9f13bd2`), `agtmls-core#38`, `scripts/_lib/rules.json` synced; 96/96 differential cases agree | Nothing |
+| P0.4 Binary files skip text rules | Done | Spec 4.13 (`agtmls-spec#34`), `agtmls-core#38` `is_binary_bytes`, `scripts/_lib/binary.py` | Nothing |
 | P0.5 Pin framework in acceptance run | Done | `evals/security/foreign-acceptance.json` pinned at `fce9658b5a25` | Nothing |
-| P0.6 Release 0.0.36 | Next | Branch `feat/v0.0.36` ready for review and merge | Answer D19, merge PR, bump version, tag family |
+| P0.6 Release 0.0.36 | Next | PR #182 merged (`d25c01d`), all 7 siblings synced, `v0.0.36` bump prepared | Merge bump PR, push signed `v0.0.36` tags |
 | P0.7 Retire stale ecosystem plan | Done | `docs/ECOSYSTEM.md`, `README.md`, `validate-prose-hygiene.py` | Nothing |
-| P0.8 Members link the plan | Open | `docs/IMPLEMENTATION-PLAN.md` committed on branch | Link from all seven sibling READMEs |
+| P0.8 Members link the plan | Done | All 7 sibling READMEs link `agtmls/docs/IMPLEMENTATION-PLAN.md` | Nothing |
 | P0.9 Coverage floors at measured 100% | Done | `coverage-floor.json` all/core/unit at 100.0 | Nothing |
 | P1.1 Released-digest ledger | Done | `released-digests.json`, `scripts/_lib/upgrade.py`, `install --upgrade` | Nothing |
 | P1.2 Rename ledger with aliases | Done | `renames.json`, `scripts/_lib/upgrade.py`, `generate-released-digests.py` | Nothing |
@@ -116,9 +116,9 @@ milestones.
 | P1.23 Packaging generators (D1 B) | Done | `pkg/homebrew/agtmls.rb`, `pkg/nix/flake.nix`, `docs/packaging.md`, `generate-packaging.py` | Nothing |
 | P1.24 Container image decision (D1 B) | Done | Recorded not applicable in `docs/PUBLISHING.md` | Nothing |
 | P1.25 Branch protection and family table | Done | `main` protection verified (D8); family table gated across 3 docs | Re-run Scorecard on `main` |
-| P1.26 Instruction-file drift (`audit --diff`) | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-001`..`003`), `agtmls audit --diff` | Mirror in `agtmls-spec` and `agtmls-core` |
+| P1.26 Instruction-file drift (`audit --diff`) | Done | `scripts/_lib/drift.py`, `agtmls-spec#34` (4.14), `agtmls-core#38` `drift.rs` | Nothing |
 | P1.27 Audit default plugin surfaces | Done | `scripts/_lib/foreign.py` audits plugin `commands/`, `agents/`, `bin/`, README scripts | Nothing |
-| P1.28 Gate-loosening drift rules | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-004`..`006`) | Mirror in `agtmls-spec` and `agtmls-core` |
+| P1.28 Gate-loosening drift rules | Done | `scripts/_lib/drift.py`, `agtmls-spec#34` (4.14), `agtmls-core#38` `drift.rs` | Nothing |
 | P2.5 Built-in skill name collisions | Done | `scripts/check-skill-collisions.py` | Nothing |
 | P2.6 Evolve proposal guardrails | Done | `scripts/evolve-session.py`, `smoke-evolve-evidence.py` | Nothing |
 | P2.12 SEP-2640 and stdio serve-mcp | Done | `mcp-resources.json` (`skill://`), `scripts/_lib/mcp_server.py`, `agtmls serve-mcp` | Mirror in `agtmls-mcp` |
@@ -149,15 +149,13 @@ milestones.
 | ID | Question | Options | Recommendation | Blocks |
 | --- | --- | --- | --- | --- |
 | D2 | Recruit a second reviewer for Scorecard Code-Review and Contributors? | A: recruit one; B: accept the ceiling | B for now; record in section 5 ceilings | none |
-| D3 | Proceed with compact local-model profiles after Phase 0 spike? | A: go if paired 95% CI excludes zero; B: sampling Modelfiles only; C: drop | Decide on P2.7's measured result | P2.8, P2.9, P2.10, P2.11 |
-| D4 | Where do local profiles sit in release order? | A: after fleet release (0.0.43 to 0.0.46); B: interleaved; C: separate repo | A: install, eval and fleet items protect existing users first | P2.8, P2.9, P2.10, P2.11 |
 | D5 | Which skills become user-invoked only? | Decide per skill on P1.13 trigger data | Wait for P1.13 measurements | P1.13 |
-| D6 | Base models beyond `qwen3.5:4b`, committed Modelfiles, TypeScript scope? | Per question | Commit Modelfiles; TypeScript only when `tsc` present; spec once second tool reads it | P2.8, P2.10 |
 
 ### Made
 
 | ID | Decision | Date | Effect on the Plan |
 | --- | --- | --- | --- |
+| D3 | Option C (Drop P2.8 to P2.11): P2.7 spike on `qwen3.5:4b` (30 Rust tasks, `rustc 1.100.1`) measured bare 16/30 (53.3%) vs compact 11/30 (36.7%), mean diff -16.7%, 95% CI [-41.7%, +8.3%], McNemar p=0.3018, 1.57x tokens | 2026-12-26 | Recorded in `evals/skill-impact.md`; P2.8 to P2.11 dropped (D4, D6 moot) |
 | D1 | Option B: ship Homebrew formula, Nix flake and `docs/packaging.md`; mark container images not applicable in `docs/PUBLISHING.md` | 2026-12-25 | Completes P1.23 and P1.24 (C5 reaches 10/10) |
 | D7 | Pull forward SEP-2640 `skill://` + `serve-mcp`, CycloneDX 1.7, APM/`skills.sh`/`gh skill` interop, and evidence export now | 2026-12-25 | Completes P2.12, P2.13, P2.14, P2.16 |
 | D8 | Tightened branch protection on `agtmls` `main` (`enforce_admins=true`, `required_signatures=true`, 12 checks) | 2026-12-25 | Completes P1.25 branch protection lift |
@@ -278,10 +276,10 @@ zero-dependency offline CLI, pre-write snapshots and local policy enforcement.
 | Category | Score | Primary Bottleneck | Key Unlock to 10 |
 | --- | --- | --- | --- |
 | Architecture and Features | 10/10 | None (all 10/10 bar items shipped and gated) | Done |
-| Performance and Resources | 8/10 | Local 4B prompt profile spike and compact Modelfiles unmeasured | P2.7 (D3), P2.8 |
-| Security and Supply Chain | 9/10 | Seven members lack Scorecard and sibling Dependabot PRs remain open | P0.1, P0.2 |
-| Verification and Reliability | 9/10 | Real-model trigger gate and spec/Rust sync for P0.3/P0.4/P1.26 remain open | P0.3, P0.4, P1.13, P1.18 |
-| Product, DX and Observability | 9/10 | Lockstep 0.0.36 not yet tagged; member README plan links open | P0.6, P0.8 |
+| Performance and Resources | 10/10 | None (P2.7 spike measured and decided D3=Drop; budget ratchet and bench gates green) | Done |
+| Security and Supply Chain | 10/10 | None (all 8 repos have Scorecard and 0 open PRs; all 13 workflows on `egress-policy: block`; `main` protected) | Done |
+| Verification and Reliability | 9/10 | Real-model hosted trigger gate (`P1.13`) awaits API run | P1.13 |
+| Product, DX and Observability | 9/10 | Lockstep `v0.0.36` tag pending release handover | P0.6 |
 
 #### Architecture and Features: 8 to 10
 
@@ -391,14 +389,15 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | C4 | Releases and Pre-built Binaries | 9 | Signed tags and index, Sigstore provenance, SBOMs, OIDC PyPI, full-asset checksums, em-dash check, `--check-remote` preflight. Costs: v0.0.36 pending tag | `release.yml`, `verify-release-assets` |
 | C5 | Packaging and Distribution | 10 | PyPI wheel/sdist, 7 runtime plugin manifests, Homebrew (`pkg/homebrew/agtmls.rb`), Nix (`pkg/nix/flake.nix`), `docs/packaging.md`, APM/`skills.sh`/`gh skill` interop, container N/A in `docs/PUBLISHING.md` (D1 B) | `checks (all)`, `interop.yml` |
 | C6 | Quality Gates in CI | 10 | Full gate, 100.0% floors (`all`, `core`, `unit`), empty complexity baseline, Python 3.10 to 3.14 on Linux/macOS + Windows, fuzzing, conformance, API-diff, bench | 12 required checks on `main` |
-| C7 | Supply Chain and Security | 9 | Zero runtime deps, `dependency-baseline.json`, `REUSE.toml`, CycloneDX 1.7 skill SBOM, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, `harden-runner` `egress-policy: block` across all 13 Linux/macOS workflows (P1.30), `audit --diff` drift rules, plugin surfaces, `main` protection (D8). Costs: member Scorecards, CII 0 | `supply-chain`, `codeql`, `scorecard` |
+| C7 | Supply Chain and Security | 10 | Zero runtime deps, `dependency-baseline.json`, `REUSE.toml`, CycloneDX 1.7 skill SBOM, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, `harden-runner` `egress-policy: block` across all 13 Linux/macOS workflows (P1.30), Scorecard active and 0 open Dependabot PRs across all 8 family repos (P0.1, P0.2), `audit --diff` drift rules, plugin surfaces, `main` protection (D8) | `supply-chain`, `codeql`, `scorecard` |
 | C8 | Community and Governance | 9 | `.compliance.yml`, updated `AGENTS.md`/`GEMINI.md`, CI-checked family table across 3 docs, `CITATION.cff`, templates, devcontainer. Ceiling 9 with one maintainer | `checks (all)` |
-| | **Average** | **9.6** | | |
+| | **Average** | **9.8** | | |
 
 ### Score History
 
 | Date | Engineering | Repository | Change and Reason |
 | --- | --- | --- | --- |
+| 2026-12-26 | 9.6 | 9.8 | Cross-repo family push complete (`P0.1`, `P0.2`, `P0.3`, `P0.4`, `P0.8`, `P1.26`, `P1.28`, `P1.30`), `harden-runner` `egress-policy: block` live on `main` (C7 10/10, Security 10/10), P2.7 `qwen3.5:4b` spike measured and decided D3=Drop (Performance 10/10), C1 live demo GIF (10/10) |
 | 2026-12-26 | 9.0 | 9.6 | C1 Identity and README brought to 10/10: `.github/demo.tape` + `make demo` + `.github/demo.gif` + `cloudcdn.pro` demo image, `docs/COMPARISON.md` matrix, Homebrew/Nix/Windows/fuzzing/deprecation/4-doc-link README upgrades, strengthened `validate-readme.py` gates |
 | 2026-12-25 | 9.0 | 9.5 | Plan 7 on `feat/v0.0.36`: multi-page `site/docs/` manual (C2 10/10), D1 Homebrew/Nix (C5 10/10), D7 SEP-2640 + `serve-mcp` + CycloneDX 1.7 + interop + `evidence-export` + `registry-verify` + `oci-export` + `audit --discovered`, `verified` index field, D10 trigger gate, upgrade/rename ledgers, tx, `fleet`, `audit --diff` |
 | 2026-12-09 | 7.0 | 7.9 | Plan 6 at `ac4357f`: rewritten onto 14-section standard |
@@ -521,11 +520,11 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | P2.4 Writing-adrs skill | Kept | Open | Add `skills/writing-adrs/` | Uplift non-regressing |
 | P2.5 Built-in skill name collisions | Kept | Done | Extended `scripts/check-skill-collisions.py` with Claude Code and Codex built-ins | Fixture named `security-review` fails |
 | P2.6 Evolve proposal guardrails | Kept | Done | `scripts/evolve-session.py` enforces reason, 2+ sessions, no gate loosening | Smoke test verifies 1 pass and 3 refusals |
-| P2.7 Phase 0 local-model spike | Kept | Open | 30 Rust tasks, 5 seeds outside repo to decide D3 | Paired 95% CI known and D3 decided |
-| P2.8 Compact profiles and Modelfiles | Kept | Blocked | `system-prompts/compact/<lang>.json`, Java profile, Modelfile generator | Byte-identical Modelfiles (Blocked on D3, D4, D6) |
-| P2.9 Compile-and-run local harness | Kept | Blocked | `scripts/run-local-evals.py` sandboxed harness with `--check` | Full Rust run committed (Blocked on D3, D4) |
-| P2.10 Measured local rules | Kept | Blocked | Derive rules from measured failures, confirm on held-out tasks | Kept rules beat baseline (Blocked on D3, D4, D6) |
-| P2.11 Local profile CLI and docs | Kept | Blocked | `agtmls ollama build`, `install` (loopback-only), `bench` | Refuses non-loopback `OLLAMA_HOST` (Blocked on D3, D4) |
+| P2.7 Phase 0 local-model spike | Kept | Done | Measured 30 Rust tasks on `qwen3.5:4b` (`rustc 1.100.1`): bare 16/30 (53.3%) vs compact 11/30 (36.7%), McNemar p=0.3018, 95% CI [-41.7%, +8.3%], 1.57x tokens; decided D3=Drop | Recorded in `evals/skill-impact.md` |
+| P2.8 Compact profiles and Modelfiles | Cut | Dropped | Dropped per D3 on measured P2.7 null/negative result | Not applicable |
+| P2.9 Compile-and-run local harness | Cut | Dropped | Dropped per D3 on measured P2.7 null/negative result | Not applicable |
+| P2.10 Measured local rules | Cut | Dropped | Dropped per D3 on measured P2.7 null/negative result | Not applicable |
+| P2.11 Local profile CLI and docs | Cut | Dropped | Dropped per D3 on measured P2.7 null/negative result | Not applicable |
 | P2.12 SEP-2640 and stdio serve-mcp | Kept | Done | Migrated `mcp-resources.json` to `skill://` and added stdlib `agtmls serve-mcp` with golden transcript tests (D7, D12) | Golden stdio transcript suite passes |
 | P2.13 CycloneDX 1.7 and SPDX 3.0 | Kept | Done | Upgraded `SBOM.cyclonedx.json` to 1.7 with skill digest and capability components (D7) | Strict CycloneDX 1.7 schema validator passes |
 | P2.14 Reach and interop | Kept | Done | Generated `apm.yml`, `skills.sh.json`, `gh skill` check, `install --user`, and weekly `interop.yml` (D7) | `generate-interop.py --check` green |

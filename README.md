@@ -88,16 +88,16 @@ only.
 
 ```bash
 # One-shot execution (ephemeral cache)
-uvx agtmls==0.0.35 install rust claude --skills-only --bundle noyalib
+uvx agtmls==0.0.36 install rust claude --skills-only --bundle noyalib
 
 # Persistent installation
-pipx install agtmls==0.0.35
+pipx install agtmls==0.0.36
 agtmls install rust claude
 agtmls install rust claude --user       # install into user-level runtime directory
 agtmls install rust claude --upgrade    # upgrade using released-digests ledger, keeping hand edits
 
 # Or into the current environment
-pip install agtmls==0.0.35
+pip install agtmls==0.0.36
 ```
 
 Each command names a release, so what runs is what was audited and signed;
@@ -124,7 +124,7 @@ APM (`apm.yml`), `skills.sh` (`skills.sh.json`), and `gh skill` interop.
 
 | Runtime | Installation command / action | Manifest location |
 | :--- | :--- | :--- |
-| **Claude Code** | `/plugin marketplace add sebastienrousseau/agtmls#v0.0.35`<br/>`/plugin install agtmls@agtmls`<br/>noyalib pack: `/plugin install agtmls-noyalib@agtmls` | `.claude-plugin/plugin.json`<br/>`.claude-plugin/marketplace.json` |
+| **Claude Code** | `/plugin marketplace add sebastienrousseau/agtmls#v0.0.36`<br/>`/plugin install agtmls@agtmls`<br/>noyalib pack: `/plugin install agtmls-noyalib@agtmls` | `.claude-plugin/plugin.json`<br/>`.claude-plugin/marketplace.json` |
 | **Google Antigravity** | `agy plugin install https://github.com/sebastienrousseau/agtmls` | `plugin.json` |
 | **OpenAI Codex** | `/plugins` → Search `agtmls` → **Install Plugin** | `.agents/plugins/marketplace.json`<br/>`.codex-plugin/plugin.json` |
 | **Gemini CLI** | `gemini extensions install https://github.com/sebastienrousseau/agtmls` | `gemini-extension.json`<br/>`GEMINI.md` |

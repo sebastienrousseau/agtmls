@@ -7,6 +7,8 @@ All notable changes to AgtMLS are recorded here.
 
 ## Unreleased
 
+## 0.0.36 - 2026-12-26
+
 ### Added
 
 - `.compliance.yml` (`tier: L3`, `criticality: standard`), `REUSE.toml`, and

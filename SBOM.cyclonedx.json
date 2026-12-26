@@ -17,7 +17,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "505f9fa6695edeb47cffa2b2f8590962aa00d8d9c97fd4b442bacfc011f74b17"
+          "content": "3caa92e2185d8b3d4957513bdfa35d5d2645439637b5226257285cea7d00c73e"
         }
       ],
       "name": "CATALOG.md",
@@ -1689,7 +1689,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "38431aed5e9147892284ef4e5463d2db4fc39d95369ad359a54d1b710d57f1fb"
+          "content": "43917f62c3c5f3b945e109f01127666f3cad979ddf13bed464c2980d9421bc11"
         }
       ],
       "name": "evals/skill-impact.md",
@@ -1854,7 +1854,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "caa93e8acd9495916069ecb2b4e2bd590d0d5a02074d6e2ec267ca54a05ee2e5"
+          "content": "1765576d3f4bbb81e69dc9aa5ec9584134386946cbfc6ec5e2164ed55eff55d1"
         }
       ],
       "name": "index.json",
@@ -2855,7 +2855,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f97d3605f7f11cbe2318711ca5606bcdfdf1e66d84a9bd54a7b078ddf047f3b2"
+          "content": "152e8f45a63c9459131ad8433f68fe2fa0060d9d2c840bd9c743ebc776fe2091"
         }
       ],
       "name": "scripts/_lib/rules.json",
@@ -3130,7 +3130,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "97d1c2cceb70112db85b4451ccf2d7145eeb1bbcb4994b3b7a958eb0cc97ddaa"
+          "content": "650895522ade18463e3a421000710b43527137401b0c105e578764f7cfbfc6a2"
         }
       ],
       "name": "scripts/bump-version.py",
@@ -5704,7 +5704,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a55ba4779c155cbd703fe996614a85d9b01f001e80b2a173cc4fc4efcdabddf0"
+          "content": "c352806b77078f0e22e5a08b0701b88866206533ce41d471d761a571a168fb1f"
         }
       ],
       "name": "src/agtmls/__init__.py",
@@ -7005,24 +7005,24 @@
       }
     ],
     "component": {
-      "bom-ref": "pkg:pypi/agtmls@0.0.35",
+      "bom-ref": "pkg:pypi/agtmls@0.0.36",
       "licenses": [
         {
           "expression": "Apache-2.0 OR MIT"
         }
       ],
       "name": "agtmls",
-      "purl": "pkg:pypi/agtmls@0.0.35",
+      "purl": "pkg:pypi/agtmls@0.0.36",
       "type": "application",
-      "version": "0.0.35"
+      "version": "0.0.36"
     },
-    "timestamp": "2026-12-26T07:28:40Z",
+    "timestamp": "2026-12-26T09:47:06Z",
     "tools": {
       "components": [
         {
           "name": "agtmls-generate-sbom",
           "type": "application",
-          "version": "0.0.35"
+          "version": "0.0.36"
         }
       ]
     }

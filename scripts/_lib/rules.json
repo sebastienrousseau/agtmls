@@ -1801,7 +1801,24 @@
           "U+0036",
           "U+0037",
           "U+0038",
-          "U+0039"
+          "U+0039",
+          "U+00A9",
+          "U+00AE",
+          "U+203C",
+          "U+2049",
+          "U+2122",
+          "U+2139",
+          "U+2328",
+          "U+23CF",
+          "U+24C2",
+          "U+25B6",
+          "U+25C0",
+          "U+2B50",
+          "U+2B55",
+          "U+3030",
+          "U+303D",
+          "U+3297",
+          "U+3299"
         ],
         "base_ranges": [
           {
@@ -1815,9 +1832,24 @@
             "to": "U+23FF"
           },
           {
+            "from": "U+25AA",
+            "name": "Small squares",
+            "to": "U+25AB"
+          },
+          {
+            "from": "U+25FB",
+            "name": "Medium squares",
+            "to": "U+25FE"
+          },
+          {
             "from": "U+2600",
             "name": "Miscellaneous symbols and dingbats",
             "to": "U+27BF"
+          },
+          {
+            "from": "U+2934",
+            "name": "Curving arrows",
+            "to": "U+2935"
           },
           {
             "from": "U+2B00",
@@ -2098,7 +2130,7 @@
     }
   ],
   "source": {
-    "commit": "b5a69542badbbacacf3e2aee33a9dc691ab25b8e",
+    "commit": "9f13bd29b3dd1751ef5d4e433c66bd514d67842e",
     "files": {
       "AGT-ATTR-001.toml": "5de2f9ed40b4b9033344786457523894075bcd843f2896d5ac3f4813a1f3797d",
       "AGT-CAP-001.toml": "3be5c757be71e30833b056cfa03f415a05da470f56c680e5c9f15bfa786a25e3",
@@ -2150,7 +2182,7 @@
       "AGT-SCAN-002.toml": "5545b12f48566efa871e9efcf8c6f8d147470be45e6b8f79cab78a2c1770b085",
       "AGT-SEL-001.toml": "65ee5fcaafc701267710f58be84e6ade1c76fabe6d21f5b7a8c1e8de545a2968",
       "AGT-SOCIAL-001.toml": "cf99424d17c4fc0685361df7daf4999a1827075594abdce0d76b79991b727e86",
-      "AGT-STEG-001.toml": "f803cddbb9b375a273ee5dbbd179f44570ab8643dfad2321e53a81d994bbe71f",
+      "AGT-STEG-001.toml": "c6906dd55fe94df962f72a05a98e8fe4ceea9c96b3c5576a00cedc0e9f369495",
       "AGT-STEG-002.toml": "d4cb0afd05cfbc3b440a557660e2f54b9f625a7763801e18414713a5a774001b",
       "AGT-SUPPLY-001.toml": "d3745352cc5b4d1651e6ab1617b218addd1d3e952e7e11611cc237714ab053c7",
       "AGT-SUPPLY-002.toml": "63f49ff34b3514bae7c80d7453430195197a4593689e55040a0a7e8752267796",
