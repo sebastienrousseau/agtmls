@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Policies - AgtMLS Manual</title>
 <style>
-body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.55; }
-header, main, footer { max-width: 980px; margin: 0 auto; padding: 20px 24px; }
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.6; }
+header, main, footer { max-width: 1020px; margin: 0 auto; padding: 20px 24px; }
 header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
-header > div { max-width: 980px; margin: 0 auto; }
+header > div { max-width: 1020px; margin: 0 auto; }
 nav { font-size: 0.92em; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #ffffff; border: 1px solid #d9dee5; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
+th { background: #eef2f6; }
 pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
+figure.diagram { margin: 18px 0; border: 1px solid #334155; border-radius: 8px; overflow: hidden; background: #0f172a; }
+figure.diagram figcaption { padding: 8px 14px; font-size: 0.85em; font-weight: 600; color: #cbd5e1; background: #1e293b; border-bottom: 1px solid #334155; }
+pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
 </style>
 </head>
@@ -22,7 +28,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <main data-page="policies">
 <h1>Support policies</h1>
 <h2>Minimum toolchain</h2>
-<p>| | Policy | Enforced by | | :--- | :--- | :--- | | <strong>Python floor</strong> | 3.10 (<code>requires-python = &quot;&gt;=3.10&quot;</code>) | <code>pyproject.toml</code> | | <strong>Tested versions</strong> | 3.10, 3.11, 3.12, 3.13 and 3.14 on every push to <code>main</code>; 3.10 and 3.14 on pull requests | the <code>checks</code> matrix in <code>.github/workflows/validate.yml</code> | | <strong>Platforms</strong> | Ubuntu and macOS: the CLI and the repository gate. Windows: the CLI (install, verify, uninstall) and the Python installer it uses; the gate drives bash scripts and needs Linux or macOS | the same matrix, and <code>.github/workflows/windows.yml</code> on Python 3.10 and 3.14 | | <strong>Runtime dependencies</strong> | None; the standard library only | <code>AGENTS.md</code> invariant 2, and a wheel with no <code>Requires-Dist</code> |</p>
+<table><thead><tr><th></th><th>Policy</th><th>Enforced by</th></tr></thead><tbody><tr><td><strong>Python floor</strong></td><td>3.10 (<code>requires-python = &quot;&gt;=3.10&quot;</code>)</td><td><code>pyproject.toml</code></td></tr><tr><td><strong>Tested versions</strong></td><td>3.10, 3.11, 3.12, 3.13 and 3.14 on every push to <code>main</code>; 3.10 and 3.14 on pull requests</td><td>the <code>checks</code> matrix in <code>.github/workflows/validate.yml</code></td></tr><tr><td><strong>Platforms</strong></td><td>Ubuntu and macOS: the CLI and the repository gate. Windows: the CLI (install, verify, uninstall) and the Python installer it uses; the gate drives bash scripts and needs Linux or macOS</td><td>the same matrix, and <code>.github/workflows/windows.yml</code> on Python 3.10 and 3.14</td></tr><tr><td><strong>Runtime dependencies</strong></td><td>None; the standard library only</td><td><code>AGENTS.md</code> invariant 2, and a wheel with no <code>Requires-Dist</code></td></tr></tbody></table>
 <p>The floor is raised only when the oldest supported version reaches upstream end of life.</p>
 <h2>Release line</h2>
 <p>Releases stay on <code>0.0.x</code> and move by exactly <code>0.0.1</code>; see [<code>VERSIONING.md</code>](../VERSIONING.md). Until <code>1.0</code>, any release may change the CLI or the registry format, and <code>CHANGELOG.md</code> marks such changes under <strong>Breaking</strong>.</p>
@@ -30,7 +36,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <p>How to report a vulnerability, and what the analyzer does and does not prove, is in [<code>SECURITY.md</code>](../SECURITY.md).</p>
 <h2>CI dependency inventory</h2>
 <p>The shipped package has zero runtime dependencies (<code>dependencies = []</code> in <code>pyproject.toml</code>). CI workflows install only hash-pinned tooling from <code>.github/requirements/*.txt</code>, gated by <code>scripts/check-dependencies.py</code> against <code>dependency-baseline.json</code> (which may only shrink) and audited against PyPI and OSV in <code>supply-chain.yml</code>:</p>
-<p>| Requirements file | Purpose | | :--- | :--- | | <code>build.txt</code> | PEP 517 <code>build</code> frontend and <code>hatchling</code> for reproducible sdist and wheel builds | | <code>coverage.txt</code> | <code>coverage.py</code> to hold the 100% statement and branch coverage floors | | <code>fuzz.txt</code> | <code>atheris</code> coverage-guided fuzzer for untrusted-input parsers | | <code>griffe.txt</code> | Public Python API breakage check against the previous release tag | | <code>ruff.txt</code> | Static lint check across <code>scripts/</code>, <code>src/</code> and <code>tests/</code> | | <code>sbom-validators.txt</code> | <code>spdx-tools</code> and <code>cyclonedx-python-lib</code> schema validators | | <code>skills-ref.txt</code> | Upstream <code>agentskills.io</code> reference validator | | <code>supply-chain.txt</code> | <code>pip-audit</code>, <code>actionlint</code> and <code>zizmor</code> for advisory and workflow auditing | | <code>twine.txt</code> | <code>twine check</code> during release dry runs |</p>
+<table><thead><tr><th>Requirements file</th><th>Purpose</th></tr></thead><tbody><tr><td><code>build.txt</code></td><td>PEP 517 <code>build</code> frontend and <code>hatchling</code> for reproducible sdist and wheel builds</td></tr><tr><td><code>coverage.txt</code></td><td><code>coverage.py</code> to hold the 100% statement and branch coverage floors</td></tr><tr><td><code>fuzz.txt</code></td><td><code>atheris</code> coverage-guided fuzzer for untrusted-input parsers</td></tr><tr><td><code>griffe.txt</code></td><td>Public Python API breakage check against the previous release tag</td></tr><tr><td><code>ruff.txt</code></td><td>Static lint check across <code>scripts/</code>, <code>src/</code> and <code>tests/</code></td></tr><tr><td><code>sbom-validators.txt</code></td><td><code>spdx-tools</code> and <code>cyclonedx-python-lib</code> schema validators</td></tr><tr><td><code>skills-ref.txt</code></td><td>Upstream <code>agentskills.io</code> reference validator</td></tr><tr><td><code>supply-chain.txt</code></td><td><code>pip-audit</code>, <code>actionlint</code> and <code>zizmor</code> for advisory and workflow auditing</td></tr><tr><td><code>twine.txt</code></td><td><code>twine check</code> during release dry runs</td></tr></tbody></table>
 </main>
 <footer><p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. Dual-licensed under Apache-2.0 OR MIT.</p></footer>
 </body>

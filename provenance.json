@@ -105,7 +105,7 @@
       "resolvedDependencies": [
         {
           "digest": {
-            "sha256": "7b4f986c62f0bc9559b3572b3504171a1fa935b57096bc9f464679ebfa6d4555"
+            "sha256": "5bfdeaba07e11ee83dde6565a074404cfb6ed3189be7f7bee619f8773d2c1c80"
           },
           "name": "SBOM.spdx.json",
           "uri": "git+https://github.com/sebastienrousseau/agtmls"
@@ -117,9 +117,9 @@
         "id": "https://github.com/sebastienrousseau/agtmls/.github/workflows/validate.yml"
       },
       "metadata": {
-        "finishedOn": "2026-12-26T09:47:06Z",
+        "finishedOn": "2026-12-26T11:59:34Z",
         "invocationId": "local",
-        "startedOn": "2026-12-26T09:47:06Z"
+        "startedOn": "2026-12-26T11:59:34Z"
       }
     }
   },
@@ -127,7 +127,7 @@
   "subject": [
     {
       "digest": {
-        "sha256": "50c9e11e48b643f638b4a688040e2202d6b68f44a0ab514297f0d9ef39dc8fb1"
+        "sha256": "b829c50b11ee604e6c51ac7068e3b1e85d89a5ca035122d8a5d25fb5a54f1b6b"
       },
       "name": "agtmls-0.0.36"
     }

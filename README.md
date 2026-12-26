@@ -32,8 +32,8 @@
 
 **Getting started**
 
-- [Install](#install): Python package, `uvx` / `pipx`, Homebrew / Nix, agent
-  plugins, workspace symlinks, source
+- [Install](#install): Python package, `uvx` / `pipx`, `mise`, Homebrew / Nix,
+  agent plugins, workspace symlinks, source
 - [Requirements](#requirements): minimum-toolchain policy, platforms
 - [Quick Start](#quick-start): list, inspect, audit, install, verify and fleet
   in one session
@@ -51,8 +51,8 @@
 - [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at
   [`docs/COMPARISON.md`](docs/COMPARISON.md)
 - [Benchmarks](#benchmarks): headline numbers; full tables in [`BENCHMARKS.md`](BENCHMARKS.md)
-- [Features](#features): discipline pipeline, editorial doctrine, skill
-  contract, CLI
+- [Features](#features): layered architecture, discipline pipeline, editorial
+  doctrine, skill contract, CLI
 - [Configuration](#configuration): bundles, providers, profiles, environment
 - [Examples](#examples): runnable example index
 
@@ -63,7 +63,7 @@
 - [Security](#security): reporting, boundaries, fuzzing, the analyzer, install
   verification, release evidence
 - [Documentation](#documentation): user manual, CLI reference, developer docs,
-  family map and all reference docs
+  troubleshooting, FAQ and all reference docs
 - [Stability guarantees](#stability-guarantees): SemVer axis, output stability,
   deprecation window, minimum-toolchain policy
 - [License](#license)
@@ -105,11 +105,15 @@ Each command names a release, so what runs is what was audited and signed;
 repositories' instructions, and this one follows the same rule. Every
 release moves these pins.
 
-### Homebrew and Nix
+### mise, Homebrew and Nix
 
-Generated package definitions live in-repo and are smoke-checked in CI:
+Install globally with [`mise`](https://mise.jdx.dev/) or use the generated
+in-repo Homebrew formula and Nix flake (smoke-checked in CI):
 
 ```bash
+# mise (macOS and Linux)
+mise use -g pipx:agtmls@0.0.36
+
 # Homebrew formula (macOS and Linuxbrew)
 brew install --formula pkg/homebrew/agtmls.rb
 
@@ -293,19 +297,138 @@ regression thresholds and the scaling measurement.
 
 ## Features
 
+### Layered architecture
+
+AgtMLS separates normative specifications, authored registry content,
+verification/security core logic, delivery surfaces, and runtime consumers into
+five explicit layers. Lower layers never import higher ones, and every derived
+artifact flows strictly downward from authored sources and `agtmls-spec`.
+
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    fontSize: "15px"
+    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    lineColor: "#64748B"
+    primaryTextColor: "#F8FAFC"
+    edgeLabelBackground: "#1E293B"
+---
+flowchart TB
+    subgraph L1["Layer 1: Specification & Conformance"]
+        direction LR
+        S1["<b>agtmls-spec</b><br/>57 TOML rules + schemas"]:::spec
+        S2["<b>Conformance Corpus</b><br/>L1 to L5 test vectors"]:::spec
+    end
+
+    subgraph L2["Layer 2: Authored Registry Content"]
+        direction LR
+        C1["<b>Skills & Packs</b><br/>33 skills + packs/noyalib"]:::content
+        C2["<b>Prompts & Agents</b><br/>10 prompts, 4 cmds, 4 agents"]:::content
+    end
+
+    subgraph L3["Layer 3: Verification & Security Core (stdlib)"]
+        direction LR
+        K1["<b>Integrity & State</b><br/>digest, lockfile, tx, restore"]:::core
+        K2["<b>Security & Governance</b><br/>analyzer, drift, policy"]:::security
+    end
+
+    subgraph L4["Layer 4: CLI, MCP & Supply-Chain Surfaces"]
+        direction LR
+        D1["<b>CLI & Fleet</b><br/>agtmls, fleet, doctor, export"]:::surface
+        D2["<b>MCP & Supply Chain</b><br/>skill://, CycloneDX, Sigstore"]:::surface
+    end
+
+    subgraph L5["Layer 5: Agent Runtimes & Family Engines"]
+        direction LR
+        R1["<b>Agent Runtimes</b><br/>Claude, Codex, Antigravity, Aider"]:::runtime
+        R2["<b>Polyglot Family</b><br/>Rust core, WASM, Action, LSP"]:::runtime
+    end
+
+    L1 ==> L2
+    L2 ==> L3
+    L3 ==> L4
+    L4 ==> L5
+
+    style L1 fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    style L2 fill:#0F172A,stroke:#818CF8,stroke-width:2px,color:#F8FAFC
+    style L3 fill:#0F172A,stroke:#2DD4BF,stroke-width:2px,color:#F8FAFC
+    style L4 fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
+    style L5 fill:#0F172A,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC
+
+    classDef spec fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
+    classDef content fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#FFFFFF
+    classDef core fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
+    classDef security fill:#9A3412,stroke:#FB923C,stroke-width:2px,color:#FFFFFF
+    classDef surface fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF
+    classDef runtime fill:#1E293B,stroke:#94A3B8,stroke-width:2px,color:#FFFFFF
+```
+
+| Layer | Responsibility | Key paths |
+| :--- | :--- | :--- |
+| **1. Specification** | Single normative source for digests, rules, lockfiles, signatures and drift | `agtmls-spec`, `scripts/_lib/rules.json` |
+| **2. Registry content** | Flat authored skills, opt-in packs, system prompts, slash commands and subagents | `skills/`, `packs/`, `system-prompts/`, `commands/`, `agents/` |
+| **3. Verification & security core** | Content addressing, atomic installs, snapshots/restore, 57-rule static triage, drift detection and local policy | `scripts/_lib/digest.py`, `lockfile.py`, `tx.py`, `snapshot.py`, `analyzer.py`, `drift.py`, `policy_file.py` |
+| **4. Delivery & supply chain** | Stdlib CLI, fleet audits, SEP-2640 MCP server, SPDX/CycloneDX 1.7 SBOMs, Sigstore provenance, OCI 1.1, Homebrew/Nix | `src/agtmls/`, `scripts/agtmls.py`, `pkg/`, `SBOM.*.json`, `provenance.json` |
+| **5. Runtimes & family** | Native agent workspaces, 7 plugin manifests, 13 export bundles, plus Rust/WASM/Action/LSP/MCP surfaces | `providers.json`, `profiles.json`, `agtmls-core`, `agtmls-wasm`, `agtmls-action`, `agtmls-lsp`, `agtmls-mcp` |
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the module map,
+verification flow and trust boundaries.
+
 ### The discipline skills pipeline
 
-Six general skills (`bundle: null`) govern day-to-day engineering in any
+Seven general skills (`bundle: null`) govern day-to-day engineering in any
 language, in order:
 
 ```mermaid
-flowchart LR
-    A["writing-plans"] --> B["test-driven-development"]
-    B --> C["systematic-debugging"]
-    C --> D["verification-before-completion"]
-    D --> E["anti-slop-pr-and-writing"]
-    E --> F["receiving-code-review"]
-    F --> G["handoff"]
+---
+config:
+  theme: base
+  themeVariables:
+    fontSize: "15px"
+    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    lineColor: "#64748B"
+    primaryTextColor: "#F8FAFC"
+    edgeLabelBackground: "#1E293B"
+---
+flowchart TB
+    subgraph P1["Stage 1: Plan & Build"]
+        direction LR
+        A["<b>1. Decompose</b><br/>writing-plans"]:::plan --> B["<b>2. Build</b><br/>test-driven-development"]:::build
+    end
+
+    subgraph P2["Stage 2: Diagnose & Verify"]
+        direction LR
+        C["<b>3. Diagnose</b><br/>systematic-debugging"]:::diag --> D["<b>4. Verify</b><br/>verification-before-completion"]:::verify
+    end
+
+    subgraph P3["Stage 3: Polish & Review"]
+        direction LR
+        E["<b>5. Polish</b><br/>anti-slop-pr-and-writing"]:::polish --> F["<b>6. Review</b><br/>receiving-code-review"]:::review
+    end
+
+    subgraph P4["Stage 4: Handoff"]
+        direction LR
+        G["<b>7. Handoff</b><br/>handoff"]:::handoff
+    end
+
+    P1 ==> P2
+    P2 ==> P3
+    P3 ==> P4
+
+    style P1 fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    style P2 fill:#0F172A,stroke:#4ADE80,stroke-width:2px,color:#F8FAFC
+    style P3 fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
+    style P4 fill:#0F172A,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC
+
+    classDef plan fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
+    classDef build fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
+    classDef diag fill:#9A3412,stroke:#FB923C,stroke-width:2px,color:#FFFFFF
+    classDef verify fill:#166534,stroke:#4ADE80,stroke-width:2px,color:#FFFFFF
+    classDef polish fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF
+    classDef review fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#FFFFFF
+    classDef handoff fill:#1E293B,stroke:#94A3B8,stroke-width:2px,color:#FFFFFF
 ```
 
 | Phase | Skill | Invariant enforced |
@@ -707,6 +830,33 @@ Primary entry points:
 | [`BENCHMARKS.md`](BENCHMARKS.md) | Measured timings, the regression method and its limits. |
 | [`CHANGELOG.md`](CHANGELOG.md) | Per-release record of additions, fixes and changes. |
 | [`CREDITS.md`](CREDITS.md) | Where adopted ideas came from, and the projects studied. |
+
+### Troubleshooting
+
+| Symptom | Cause | Resolution |
+| :--- | :--- | :--- |
+| `agtmls install` exits `3` | A source skill does not match its SHA-256 digest in `index.json` | Inspect local edits with `git status` or regenerate derived metadata via `agtmls index --write` |
+| `agtmls verify` reports `MODIFIED` | An installed skill changed after lockfile creation | Run `agtmls restore --list` to roll back, or `agtmls install --upgrade` if the change is intentional |
+| `agtmls audit` flags `AGT-POLICY-*` or `AGT-CAP-*` | Skill frontmatter or body contradicts `metadata.json` capabilities | Align `allowed-tools` and `metadata.json` flags (`executes_commands`, `network_access`, `writes_files`) |
+| Installed CLI reads wheel bundle instead of local clone | `AGTMLS_HOME` is unset | Export `AGTMLS_HOME=/path/to/agtmls` before running `agtmls` |
+
+### Frequently Asked Questions
+
+- **Why does AgtMLS have zero runtime dependencies?**
+  Every script, validator, generator and CLI command uses only the Python
+  standard library so `uvx agtmls`, `pipx` and `mise` resolve zero transitive
+  packages and never break offline.
+- **Why are skills stored in a flat `skills/<name>/` directory?**
+  Agent runtimes scan skill folders non-recursively. Nesting skills would hide
+  them; project-specific suites live in opt-in `packs/<bundle>/skills/`.
+- **Does `agtmls audit` replace a runtime sandbox?**
+  No. Static analysis is deterministic first-stage triage over 57 rules. Pair
+  it with `agtmls verify` lockfiles, a sandboxed runtime and human review for
+  third-party skills.
+- **How does AgtMLS relate to `sebastienrousseau/standards`?**
+  The portfolio standards define the repository invariants, README contract,
+  licensing and dependency discipline; AgtMLS implements and enforces those
+  rules for agent skills across its eight-repository family.
 
 ---
 

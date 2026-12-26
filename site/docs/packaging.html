@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Packaging and Distribution - AgtMLS Manual</title>
 <style>
-body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.55; }
-header, main, footer { max-width: 980px; margin: 0 auto; padding: 20px 24px; }
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.6; }
+header, main, footer { max-width: 1020px; margin: 0 auto; padding: 20px 24px; }
 header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
-header > div { max-width: 980px; margin: 0 auto; }
+header > div { max-width: 1020px; margin: 0 auto; }
 nav { font-size: 0.92em; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #ffffff; border: 1px solid #d9dee5; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
+th { background: #eef2f6; }
 pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
+figure.diagram { margin: 18px 0; border: 1px solid #334155; border-radius: 8px; overflow: hidden; background: #0f172a; }
+figure.diagram figcaption { padding: 8px 14px; font-size: 0.85em; font-weight: 600; color: #cbd5e1; background: #1e293b; border-bottom: 1px solid #334155; }
+pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
 </style>
 </head>
@@ -23,7 +29,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <h1>Packaging and Distribution</h1>
 <p>AgtMLS ships as a zero-dependency Python package and generated distribution manifests derived from <code>.claude-plugin/plugin.json</code> (Decision D1 B).</p>
 <h2>Supported distribution channels</h2>
-<p>| Channel | Source | Command | | :--- | :--- | :--- | | PyPI (<code>uvx</code>) | <code>pyproject.toml</code> | <code>uvx agtmls==&lt;version&gt; --version</code> | | PyPI (<code>pipx</code> / <code>pip</code>) | <code>pyproject.toml</code> | <code>pipx install agtmls==&lt;version&gt;</code> | | Homebrew | [<code>pkg/homebrew/agtmls.rb</code>](../pkg/homebrew/agtmls.rb) | <code>brew install --formula pkg/homebrew/agtmls.rb</code> | | Nix flake | [<code>pkg/nix/flake.nix</code>](../pkg/nix/flake.nix) | <code>nix run ./pkg/nix -- --version</code> | | Agent plugins | <code>providers.json</code> (7 runtimes) | See [<code>README.md</code>](../README.md) |</p>
+<table><thead><tr><th>Channel</th><th>Source</th><th>Command</th></tr></thead><tbody><tr><td>PyPI (<code>uvx</code>)</td><td><code>pyproject.toml</code></td><td><code>uvx agtmls==&lt;version&gt; --version</code></td></tr><tr><td>PyPI (<code>pipx</code> / <code>pip</code>)</td><td><code>pyproject.toml</code></td><td><code>pipx install agtmls==&lt;version&gt;</code></td></tr><tr><td>Homebrew</td><td>[<code>pkg/homebrew/agtmls.rb</code>](../pkg/homebrew/agtmls.rb)</td><td><code>brew install --formula pkg/homebrew/agtmls.rb</code></td></tr><tr><td>Nix flake</td><td>[<code>pkg/nix/flake.nix</code>](../pkg/nix/flake.nix)</td><td><code>nix run ./pkg/nix -- --version</code></td></tr><tr><td>Agent plugins</td><td><code>providers.json</code> (7 runtimes)</td><td>See [<code>README.md</code>](../README.md)</td></tr></tbody></table>
 <h2>Regenerating packaging assets</h2>
 <p>Homebrew and Nix manifests are derived from <code>.claude-plugin/plugin.json</code> and gated in CI by <code>scripts/generate-packaging.py --check</code>:</p>
 <pre><code>python3 scripts/generate-packaging.py --write

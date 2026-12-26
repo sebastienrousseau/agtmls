@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture - AgtMLS Manual</title>
 <style>
-body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.55; }
-header, main, footer { max-width: 980px; margin: 0 auto; padding: 20px 24px; }
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.6; }
+header, main, footer { max-width: 1020px; margin: 0 auto; padding: 20px 24px; }
 header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
-header > div { max-width: 980px; margin: 0 auto; }
+header > div { max-width: 1020px; margin: 0 auto; }
 nav { font-size: 0.92em; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #ffffff; border: 1px solid #d9dee5; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
+th { background: #eef2f6; }
 pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
+figure.diagram { margin: 18px 0; border: 1px solid #334155; border-radius: 8px; overflow: hidden; background: #0f172a; }
+figure.diagram figcaption { padding: 8px 14px; font-size: 0.85em; font-weight: 600; color: #cbd5e1; background: #1e293b; border-bottom: 1px solid #334155; }
+pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
 </style>
 </head>
@@ -24,23 +30,113 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <p>AgtMLS is a registry, not a runtime. It holds skills, commands, subagents and system prompts, and ships the stdlib-only tooling that validates, indexes, content-addresses, audits, exports and installs them. Nothing here runs inside an agent session; the runtimes (Claude Code, Codex, Antigravity, Aider and the export targets) read the files it installs.</p>
 <h2>Principles</h2>
 <p>1. <strong>Flat skill tree.</strong> Every skill is a leaf directory, <code>skills/&lt;name&gt;/</code>, holding <code>SKILL.md</code> and <code>metadata.json</code> (ADR 0001). Runtimes scan skill directories non-recursively, so nesting would hide skills. A bundle that is one project&#x27;s knowledge rather than a general skill lives in a pack, <code>packs/&lt;bundle&gt;/skills/&lt;name&gt;/</code>: a flat skills directory of its own, left out of the default plugin and installed as a plugin of its own. Every script finds skills through <code>scripts/_lib/skill_roots.py</code>. 2. <strong>Zero runtime dependencies.</strong> <code>scripts/</code> and <code>src/</code> use the standard library only, so <code>uvx agtmls</code> has nothing to resolve. Tools that need a package (coverage, SBOM validators, <code>skills-ref</code>) run in CI, outside the offline gate. 3. <strong>Derived, never hand-edited.</strong> Frontmatter, <code>index.json</code>, <code>CATALOG.md</code>, the docs site, plugin manifests, <code>mcp-resources.json</code>, the SBOMs, <code>provenance.json</code>, the completions, the analyzer&#x27;s rule snapshot and the measured passages of <code>BENCHMARKS.md</code> are generated. Each generator has a <code>--check</code> that the gate runs. 4. <strong>One source per fact.</strong> <code>providers.json</code> names the native agents, and the CLI, completions and installer paths are derived from it. <code>checks.json</code> names the gate. The analyzer&#x27;s rules come from <code>agtmls-spec</code>. 5. <strong>Guarded patch-line releases.</strong> Versions move by exactly <code>0.0.1</code> (<code>VERSIONING.md</code>); <code>bump-version.py</code> is the only thing that edits them.</p>
+<h2>Layered architecture</h2>
+<p>AgtMLS is structured into five strict layers. Data and trust invariants flow downward from <code>agtmls-spec</code> and authored content into the stdlib-only core, delivery surfaces, and external runtimes; lower layers never depend on upper layers.</p>
+<figure class="diagram"><figcaption>Mermaid diagram</figcaption><pre class="mermaid-source"><code>---
+config:
+  theme: base
+  themeVariables:
+    fontSize: &quot;15px&quot;
+    fontFamily: &quot;ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif&quot;
+    lineColor: &quot;#64748B&quot;
+    primaryTextColor: &quot;#F8FAFC&quot;
+    edgeLabelBackground: &quot;#1E293B&quot;
+---
+flowchart TB
+    subgraph L1[&quot;Layer 1: Specification &amp; Conformance&quot;]
+        direction LR
+        S1[&quot;&lt;b&gt;agtmls-spec&lt;/b&gt;&lt;br/&gt;57 TOML rules + schemas&quot;]:::spec
+        S2[&quot;&lt;b&gt;Conformance Corpus&lt;/b&gt;&lt;br/&gt;L1 to L5 test vectors&quot;]:::spec
+    end
+
+    subgraph L2[&quot;Layer 2: Authored Registry Content&quot;]
+        direction LR
+        C1[&quot;&lt;b&gt;Skills &amp; Packs&lt;/b&gt;&lt;br/&gt;33 skills + packs/noyalib&quot;]:::content
+        C2[&quot;&lt;b&gt;Prompts &amp; Agents&lt;/b&gt;&lt;br/&gt;10 prompts, 4 cmds, 4 agents&quot;]:::content
+    end
+
+    subgraph L3[&quot;Layer 3: Verification &amp; Security Core (stdlib)&quot;]
+        direction LR
+        K1[&quot;&lt;b&gt;Integrity &amp; State&lt;/b&gt;&lt;br/&gt;digest, lockfile, tx, restore&quot;]:::core
+        K2[&quot;&lt;b&gt;Security &amp; Governance&lt;/b&gt;&lt;br/&gt;analyzer, drift, policy&quot;]:::security
+    end
+
+    subgraph L4[&quot;Layer 4: CLI, MCP &amp; Supply-Chain Surfaces&quot;]
+        direction LR
+        D1[&quot;&lt;b&gt;CLI &amp; Fleet&lt;/b&gt;&lt;br/&gt;agtmls, fleet, doctor, export&quot;]:::surface
+        D2[&quot;&lt;b&gt;MCP &amp; Supply Chain&lt;/b&gt;&lt;br/&gt;skill://, CycloneDX, Sigstore&quot;]:::surface
+    end
+
+    subgraph L5[&quot;Layer 5: Agent Runtimes &amp; Family Engines&quot;]
+        direction LR
+        R1[&quot;&lt;b&gt;Agent Runtimes&lt;/b&gt;&lt;br/&gt;Claude, Codex, Antigravity, Aider&quot;]:::runtime
+        R2[&quot;&lt;b&gt;Polyglot Family&lt;/b&gt;&lt;br/&gt;Rust core, WASM, Action, LSP&quot;]:::runtime
+    end
+
+    L1 ==&gt; L2
+    L2 ==&gt; L3
+    L3 ==&gt; L4
+    L4 ==&gt; L5
+
+    style L1 fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    style L2 fill:#0F172A,stroke:#818CF8,stroke-width:2px,color:#F8FAFC
+    style L3 fill:#0F172A,stroke:#2DD4BF,stroke-width:2px,color:#F8FAFC
+    style L4 fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
+    style L5 fill:#0F172A,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC
+
+    classDef spec fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
+    classDef content fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#FFFFFF
+    classDef core fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
+    classDef security fill:#9A3412,stroke:#FB923C,stroke-width:2px,color:#FFFFFF
+    classDef surface fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF
+    classDef runtime fill:#1E293B,stroke:#94A3B8,stroke-width:2px,color:#FFFFFF</code></pre></figure>
 <h2>Modules</h2>
-<p>| Layer | Files | Role | |---|---|---| | Package shim | <code>src/agtmls/cli.py</code> | <code>uvx</code>/<code>pipx</code> entry point. Finds the registry (<code>AGTMLS_HOME</code>, a checkout, or the copy bundled in the wheel) and runs the dispatcher | | Command surface | <code>scripts/_lib/cli_parser.py</code> | Every subcommand and flag, declared once. Read by <code>validate-cli-surface.py</code>, the completions generator and the unit tests | | Dispatcher | <code>scripts/agtmls.py</code> | Handles <code>list</code>, <code>search</code>, <code>show</code>, <code>stats</code>, <code>verify</code> and <code>uninstall</code> in-process; every other subcommand runs its script | | Integrity | <code>scripts/_lib/digest.py</code>, <code>scripts/_lib/lockfile.py</code> | The per-skill content digest (<code>agtmls-spec</code> §3) and the install lockfile with its exit-code taxonomy (§6) | | Analyzer | <code>scripts/_lib/analyzer.py</code>, <code>scripts/_lib/rules.py</code>, <code>scripts/_lib/rules.json</code>, <code>scripts/audit-skill.py</code> | Static checks for hidden Unicode, injection phrasing, unsafe execution, exfiltration, capability escalation and policy honesty. <code>rules.json</code> is a snapshot of a pinned <code>agtmls-spec</code> commit taken by <code>sync-spec-rules.py</code>; <code>audit-skill.py</code> is the command line | | Installer | <code>scripts/setup-workspace.sh</code> | Links or copies skills, commands and agents into a runtime&#x27;s dot-directory and writes its prompt file, refusing to overwrite a prompt it did not generate | | Generators | <code>scripts/generate-*.py</code>, <code>scripts/sync-*.py</code> | The derived artifacts in principle 3 | | Gate | <code>scripts/run-all-checks.py</code>, <code>checks.json</code> | Every validator, generator check, eval and smoke test, run as independent processes in a pool |</p>
+<table><thead><tr><th>Layer</th><th>Files</th><th>Role</th></tr></thead><tbody><tr><td>Package shim</td><td><code>src/agtmls/cli.py</code></td><td><code>uvx</code>/<code>pipx</code> entry point. Finds the registry (<code>AGTMLS_HOME</code>, a checkout, or the copy bundled in the wheel) and runs the dispatcher</td></tr><tr><td>Command surface</td><td><code>scripts/_lib/cli_parser.py</code></td><td>Every subcommand and flag, declared once. Read by <code>validate-cli-surface.py</code>, the completions generator and the unit tests</td></tr><tr><td>Dispatcher</td><td><code>scripts/agtmls.py</code></td><td>Handles <code>list</code>, <code>search</code>, <code>show</code>, <code>stats</code>, <code>verify</code> and <code>uninstall</code> in-process; every other subcommand runs its script</td></tr><tr><td>Integrity</td><td><code>scripts/_lib/digest.py</code>, <code>scripts/_lib/lockfile.py</code></td><td>The per-skill content digest (<code>agtmls-spec</code> §3) and the install lockfile with its exit-code taxonomy (§6)</td></tr><tr><td>Analyzer</td><td><code>scripts/_lib/analyzer.py</code>, <code>scripts/_lib/rules.py</code>, <code>scripts/_lib/rules.json</code>, <code>scripts/audit-skill.py</code></td><td>Static checks for hidden Unicode, injection phrasing, unsafe execution, exfiltration, capability escalation and policy honesty. <code>rules.json</code> is a snapshot of a pinned <code>agtmls-spec</code> commit taken by <code>sync-spec-rules.py</code>; <code>audit-skill.py</code> is the command line</td></tr><tr><td>Installer</td><td><code>scripts/setup-workspace.sh</code></td><td>Links or copies skills, commands and agents into a runtime&#x27;s dot-directory and writes its prompt file, refusing to overwrite a prompt it did not generate</td></tr><tr><td>Generators</td><td><code>scripts/generate-*.py</code>, <code>scripts/sync-*.py</code></td><td>The derived artifacts in principle 3</td></tr><tr><td>Gate</td><td><code>scripts/run-all-checks.py</code>, <code>checks.json</code></td><td>Every validator, generator check, eval and smoke test, run as independent processes in a pool</td></tr></tbody></table>
 <h2>Data flow</h2>
-<pre><code>skills/&lt;name&gt;/ and packs/&lt;bundle&gt;/skills/&lt;name&gt;/{SKILL.md, metadata.json, reference.md}   authored
-   │
-   ├─ sync-skill-frontmatter.py   metadata.json → portable frontmatter (ADR 0002)
-   ├─ generate-skill-index.py     index.json: per-skill integrity = sha256 digest,
-   │                              last_changed_version, safety_policy, allowed_tools
-   ├─ other generators            CATALOG.md, site/, plugin manifests,
-   │                              mcp-resources.json, SBOMs, provenance.json
-   │
-   ├─ install   recompute every digest against index.json; any mismatch → exit 3
-   │            before copying → setup-workspace.sh → &lt;target&gt;/.agtmls/manifest.json
-   ├─ verify    compare the installed tree to the lockfile: modified, missing,
-   │            drifted or unmanaged files
-   ├─ export    provider-adapted bundles for the 13 export targets
-   └─ audit     analyzer over every file of a skill, plus its metadata</code></pre>
+<figure class="diagram"><figcaption>Mermaid diagram</figcaption><pre class="mermaid-source"><code>---
+config:
+  theme: base
+  themeVariables:
+    fontSize: &quot;15px&quot;
+    fontFamily: &quot;ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif&quot;
+    lineColor: &quot;#64748B&quot;
+    primaryTextColor: &quot;#F8FAFC&quot;
+    edgeLabelBackground: &quot;#1E293B&quot;
+---
+flowchart TB
+    A[&quot;&lt;b&gt;Authored Sources&lt;/b&gt;&lt;br/&gt;skills/, packs/, prompts/, commands/, agents/&quot;]:::content
+
+    subgraph GEN[&quot;1. Deterministic Generation &amp; Signing&quot;]
+        direction LR
+        G1[&quot;&lt;b&gt;Frontmatter &amp; Index&lt;/b&gt;&lt;br/&gt;index.json, released-digests&quot;]:::spec
+        G2[&quot;&lt;b&gt;Artifacts &amp; Evidence&lt;/b&gt;&lt;br/&gt;site/, manifests, SBOMs, MCP&quot;]:::spec
+    end
+
+    subgraph OPS[&quot;2. Verification, Install &amp; Governance&quot;]
+        direction LR
+        O1[&quot;&lt;b&gt;Install &amp; Upgrade&lt;/b&gt;&lt;br/&gt;digest check -&gt; tx -&gt; lockfile&quot;]:::core
+        O2[&quot;&lt;b&gt;Verify &amp; Restore&lt;/b&gt;&lt;br/&gt;drift check, pre-write snapshots&quot;]:::core
+    end
+
+    subgraph SEC[&quot;3. Static Security &amp; Distribution&quot;]
+        direction LR
+        E1[&quot;&lt;b&gt;Audit &amp; Fleet&lt;/b&gt;&lt;br/&gt;57 rules, drift, policy, SARIF&quot;]:::security
+        E2[&quot;&lt;b&gt;Export &amp; Packaging&lt;/b&gt;&lt;br/&gt;13 exports, 7 plugins, OCI, Nix&quot;]:::surface
+    end
+
+    A ==&gt; GEN
+    GEN ==&gt; OPS
+    OPS ==&gt; SEC
+
+    style GEN fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
+    style OPS fill:#0F172A,stroke:#2DD4BF,stroke-width:2px,color:#F8FAFC
+    style SEC fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
+
+    classDef content fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#FFFFFF
+    classDef spec fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
+    classDef core fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
+    classDef security fill:#9A3412,stroke:#FB923C,stroke-width:2px,color:#FFFFFF
+    classDef surface fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF</code></pre></figure>
 <p>The digest is a SHA-256 over the sorted list of <code>(path, sha256(content))</code> pairs of a skill&#x27;s files. The release version is not part of any skill, so a version bump changes no digest, and <code>index.json</code> carries <code>last_changed_version</code> forward while a digest is unchanged.</p>
 <h2>Consumption modes</h2>
 <ul><li><strong>Native install</strong> for <code>aider</code>, <code>antigravity</code>, <code>claude</code> and <code>codex</code>: skills</li></ul>

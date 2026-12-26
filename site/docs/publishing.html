@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publishing - AgtMLS Manual</title>
 <style>
-body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.55; }
-header, main, footer { max-width: 980px; margin: 0 auto; padding: 20px 24px; }
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.6; }
+header, main, footer { max-width: 1020px; margin: 0 auto; padding: 20px 24px; }
 header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
-header > div { max-width: 980px; margin: 0 auto; }
+header > div { max-width: 1020px; margin: 0 auto; }
 nav { font-size: 0.92em; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #ffffff; border: 1px solid #d9dee5; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
+th { background: #eef2f6; }
 pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
+figure.diagram { margin: 18px 0; border: 1px solid #334155; border-radius: 8px; overflow: hidden; background: #0f172a; }
+figure.diagram figcaption { padding: 8px 14px; font-size: 0.85em; font-weight: 600; color: #cbd5e1; background: #1e293b; border-bottom: 1px solid #334155; }
+pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
 </style>
 </head>
@@ -24,7 +30,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <p>Every release workflow is written and uses <strong>Trusted Publishing</strong>, so no long-lived token exists in any repository or any GitHub secret. That is the point: a token that does not exist cannot leak, be committed, or be stolen from a workflow run.</p>
 <p>The cost is a one-time registration per package, done in a browser. It cannot be scripted, and nothing publishes until it is done.</p>
 <h2>What is already true</h2>
-<p>| Package | Registry | Workflow | Job environment | | :--- | :--- | :--- | :--- | | <code>agtmls</code> | PyPI | <code>agtmls/.github/workflows/release.yml</code> | <code>pypi</code> | | <code>agtmls-core</code>, <code>agtmls-cli</code> | crates.io | <code>agtmls-core/.github/workflows/release.yml</code> | <code>crates-io</code> | | <code>@sebastienrousseau/agtmls-wasm</code> | npmjs | <code>agtmls-wasm/.github/workflows/release.yml</code> | <code>npm</code> |</p>
+<table><thead><tr><th>Package</th><th>Registry</th><th>Workflow</th><th>Job environment</th></tr></thead><tbody><tr><td><code>agtmls</code></td><td>PyPI</td><td><code>agtmls/.github/workflows/release.yml</code></td><td><code>pypi</code></td></tr><tr><td><code>agtmls-core</code>, <code>agtmls-cli</code></td><td>crates.io</td><td><code>agtmls-core/.github/workflows/release.yml</code></td><td><code>crates-io</code></td></tr><tr><td><code>@sebastienrousseau/agtmls-wasm</code></td><td>npmjs</td><td><code>agtmls-wasm/.github/workflows/release.yml</code></td><td><code>npm</code></td></tr></tbody></table>
 <p>Each job already declares <code>permissions: id-token: write</code>, which is what mints the OIDC identity the registry exchanges for a short-lived token.</p>
 <h2>One-time setup</h2>
 <h3>1. Create the GitHub environment</h3>
