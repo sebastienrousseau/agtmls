@@ -63,6 +63,16 @@ class ReadmeTemplateTests(SubsetCase):
         self.assertEqual(code, 1, output)
         self.assertIn("missing structure: ossf-scorecard", output)
 
+    def test_disallowed_image_sources_are_refused(self) -> None:
+        for bad in (
+            ".github/demo.gif",
+            "https://raw.githubusercontent.com/sebastienrousseau/agtmls/main/.github/demo.gif",
+        ):
+            with self.subTest(src=bad):
+                code, output = self.rewrite(self.text + f'\n<img src="{bad}" alt="bad" />\n')
+                self.assertEqual(code, 1, output)
+                self.assertIn(f"disallowed image src: {bad}", output)
+
     def test_a_missing_readme_is_refused(self) -> None:
         self.readme.unlink()
         code, output = self.drive()

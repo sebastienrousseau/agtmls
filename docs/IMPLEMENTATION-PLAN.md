@@ -37,7 +37,7 @@ uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
 | Figure | Value | Source |
 | --- | --- | --- |
 | Engineering average | 9.0 / 10, up from 7.0 | section 5, scored 2026-12-25 |
-| Repository Standard average | 9.5 / 10, up from 7.9 | section 5, scored 2026-12-25 |
+| Repository Standard average | 9.6 / 10, up from 7.9 | section 5, scored 2026-12-26 |
 | Open security alerts (`agtmls`) | 0 Dependabot, 0 code scanning, 0 secret scanning | `gh api .../alerts?state=open`, 2026-12-25 |
 | Coverage floors (`core` / `unit` / `all`) | 100.0% / 100.0% / 100.0% | `coverage-floor.json`, 2026-12-25 |
 
@@ -385,7 +385,7 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 
 | # | Category | Score | Evidence | Gate That Holds It |
 | --- | --- | --- | --- | --- |
-| C1 | Identity and README | 9 | Template headings, six badges, all eight family members, zero em dashes, pinned installs. Costs: no cloudcdn.pro visual demo GIF yet | `checks (all)` (`validate-readme.py`, `validate-prose-hygiene.py`) |
+| C1 | Identity and README | 10 | Template headings, six badges (Docs linked to live manual), `.github/demo.tape` + `make demo` + `.github/demo.gif` + `cloudcdn.pro` demo reference (publish via handover script), `docs/COMPARISON.md`, Homebrew/Nix/Windows installs, fuzzing/limits/deprecation sections, all eight family members, zero em dashes, CI image-host and doc-link gates | `checks (all)` (`validate-readme.py`, `validate-prose-hygiene.py`, `test_versioning.py`) |
 | C2 | Documentation | 10 | `docs/IMPLEMENTATION-PLAN.md`, `docs/MIGRATION.md`, `docs/packaging.md`, `SCOPE.md`, `docs/ECOSYSTEM.md`, `ARCHITECTURE.md`, 5 ADRs, zero em dashes, and multi-page static HTML manual rendered under `site/docs/` | `checks (all)`, `docs` |
 | C3 | Build and Install UX | 10 | `uvx`, `pipx`, `pip`, `Makefile` + `GNUmakefile`, manpage/completions, snapshots/restore, `released-digests.json` + `renames.json` `--upgrade`, crash-safe tx, single capability table | `checks (all)`, `devcontainer` |
 | C4 | Releases and Pre-built Binaries | 9 | Signed tags and index, Sigstore provenance, SBOMs, OIDC PyPI, full-asset checksums, em-dash check, `--check-remote` preflight. Costs: v0.0.36 pending tag | `release.yml`, `verify-release-assets` |
@@ -393,12 +393,13 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | C6 | Quality Gates in CI | 10 | Full gate, 100.0% floors (`all`, `core`, `unit`), empty complexity baseline, Python 3.10 to 3.14 on Linux/macOS + Windows, fuzzing, conformance, API-diff, bench | 12 required checks on `main` |
 | C7 | Supply Chain and Security | 9 | Zero runtime deps, `dependency-baseline.json`, `REUSE.toml`, CycloneDX 1.7 skill SBOM, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, `audit --diff` drift rules, plugin surfaces, `main` protection (D8). Costs: egress block, member Scorecards, CII 0 | `supply-chain`, `codeql`, `scorecard` |
 | C8 | Community and Governance | 9 | `.compliance.yml`, updated `AGENTS.md`/`GEMINI.md`, CI-checked family table across 3 docs, `CITATION.cff`, templates, devcontainer. Ceiling 9 with one maintainer | `checks (all)` |
-| | **Average** | **9.5** | | |
+| | **Average** | **9.6** | | |
 
 ### Score History
 
 | Date | Engineering | Repository | Change and Reason |
 | --- | --- | --- | --- |
+| 2026-12-26 | 9.0 | 9.6 | C1 Identity and README brought to 10/10: `.github/demo.tape` + `make demo` + `.github/demo.gif` + `cloudcdn.pro` demo image, `docs/COMPARISON.md` matrix, Homebrew/Nix/Windows/fuzzing/deprecation/4-doc-link README upgrades, strengthened `validate-readme.py` gates |
 | 2026-12-25 | 9.0 | 9.5 | Plan 7 on `feat/v0.0.36`: multi-page `site/docs/` manual (C2 10/10), D1 Homebrew/Nix (C5 10/10), D7 SEP-2640 + `serve-mcp` + CycloneDX 1.7 + interop + `evidence-export` + `registry-verify` + `oci-export` + `audit --discovered`, `verified` index field, D10 trigger gate, upgrade/rename ledgers, tx, `fleet`, `audit --diff` |
 | 2026-12-09 | 7.0 | 7.9 | Plan 6 at `ac4357f`: rewritten onto 14-section standard |
 | 2026-12-03 | 7.0 | 8.0 | Plan 5 at `e5f040d`: F27 to F32 discovered |

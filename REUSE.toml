@@ -16,6 +16,7 @@ path = [
   ".codex-plugin/**",
   ".cursor-plugin/**",
   ".devcontainer/**",
+  ".github/demo.gif",
   ".kimi-plugin/**",
   "assets/**",
   "attestations/**",

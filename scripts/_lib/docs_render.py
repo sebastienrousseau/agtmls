@@ -11,6 +11,7 @@ from pathlib import Path
 MANUAL_DOCS: tuple[tuple[str, str, str], ...] = (
     ("architecture", "Architecture", "docs/ARCHITECTURE.md"),
     ("cli", "CLI Reference", "docs/cli.md"),
+    ("comparison", "Ecosystem Comparison", "docs/COMPARISON.md"),
     ("migration", "Migration Guide", "docs/MIGRATION.md"),
     ("packaging", "Packaging and Distribution", "docs/packaging.md"),
     ("publishing", "Publishing", "docs/PUBLISHING.md"),
