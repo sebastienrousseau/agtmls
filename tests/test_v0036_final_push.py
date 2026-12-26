@@ -43,14 +43,22 @@ class DocsSiteManualTests(unittest.TestCase):
             "Paragraph with `code`, **bold**, and [link](https://example.test).\n\n"
             "- bullet one\n"
             "- bullet two\n\n"
-            "```sh\necho hi\n```\n"
+            "| Layer | Role |\n"
+            "| :--- | :--- |\n"
+            "| Core | Digest |\n\n"
+            "![Architecture diagram](https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg)\n\n"
+            "```sh\necho hi\n```\n\n"
+            "```mermaid\nflowchart TB\n  A --> B\n```\n"
         )
         rendered = docs_render.markdown_to_html(md)
         self.assertIn("<h1>Title</h1>", rendered)
         self.assertIn("<code>code</code>", rendered)
         self.assertIn("<strong>bold</strong>", rendered)
         self.assertIn("<ul><li>bullet one</li><li>bullet two</li></ul>", rendered)
+        self.assertIn("<table><thead><tr><th>Layer</th><th>Role</th></tr></thead><tbody><tr><td>Core</td><td>Digest</td></tr></tbody></table>", rendered)
+        self.assertIn('<img src="https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg" alt="Architecture diagram">', rendered)
         self.assertIn("<pre><code>echo hi</code></pre>", rendered)
+        self.assertIn('<figure class="diagram"><figcaption>Mermaid diagram</figcaption>', rendered)
 
         # Render manual pages on a partial tree (covers missing source doc branch).
         (self.tmp / "docs").mkdir()

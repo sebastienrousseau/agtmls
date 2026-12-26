@@ -32,8 +32,8 @@
 
 **Getting started**
 
-- [Install](#install): Python package, `uvx` / `pipx`, Homebrew / Nix, agent
-  plugins, workspace symlinks, source
+- [Install](#install): Python package, `uvx` / `pipx`, `mise`, Homebrew / Nix,
+  agent plugins, workspace symlinks, source
 - [Requirements](#requirements): minimum-toolchain policy, platforms
 - [Quick Start](#quick-start): list, inspect, audit, install, verify and fleet
   in one session
@@ -51,8 +51,8 @@
 - [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at
   [`docs/COMPARISON.md`](docs/COMPARISON.md)
 - [Benchmarks](#benchmarks): headline numbers; full tables in [`BENCHMARKS.md`](BENCHMARKS.md)
-- [Features](#features): discipline pipeline, editorial doctrine, skill
-  contract, CLI
+- [Features](#features): layered architecture, discipline pipeline, editorial
+  doctrine, skill contract, CLI
 - [Configuration](#configuration): bundles, providers, profiles, environment
 - [Examples](#examples): runnable example index
 
@@ -63,7 +63,7 @@
 - [Security](#security): reporting, boundaries, fuzzing, the analyzer, install
   verification, release evidence
 - [Documentation](#documentation): user manual, CLI reference, developer docs,
-  family map and all reference docs
+  troubleshooting, FAQ and all reference docs
 - [Stability guarantees](#stability-guarantees): SemVer axis, output stability,
   deprecation window, minimum-toolchain policy
 - [License](#license)
@@ -105,11 +105,15 @@ Each command names a release, so what runs is what was audited and signed;
 repositories' instructions, and this one follows the same rule. Every
 release moves these pins.
 
-### Homebrew and Nix
+### mise, Homebrew and Nix
 
-Generated package definitions live in-repo and are smoke-checked in CI:
+Install globally with [`mise`](https://mise.jdx.dev/) or use the generated
+in-repo Homebrew formula and Nix flake (smoke-checked in CI):
 
 ```bash
+# mise (macOS and Linux)
+mise use -g pipx:agtmls@0.0.36
+
 # Homebrew formula (macOS and Linuxbrew)
 brew install --formula pkg/homebrew/agtmls.rb
 
@@ -293,20 +297,36 @@ regression thresholds and the scaling measurement.
 
 ## Features
 
+### Layered architecture
+
+AgtMLS separates normative specifications, authored registry content,
+verification/security core logic, delivery surfaces, and runtime consumers into
+five explicit layers. Lower layers never import higher ones, and every derived
+artifact flows strictly downward from authored sources and `agtmls-spec`.
+
+<p align="center">
+  <img src="https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg" alt="AgtMLS Five-Layer Architecture: Specification and Conformance, Authored Registry Content, Verification and Security Core, CLI/MCP/Supply-Chain Surfaces, and Agent Runtimes and Polyglot Family Engines" width="100%" />
+</p>
+
+| Layer | Responsibility | Key paths |
+| :--- | :--- | :--- |
+| **1. Specification** | Single normative source for digests, rules, lockfiles, signatures and drift | `agtmls-spec`, `scripts/_lib/rules.json` |
+| **2. Registry content** | Flat authored skills, opt-in packs, system prompts, slash commands and subagents | `skills/`, `packs/`, `system-prompts/`, `commands/`, `agents/` |
+| **3. Verification & security core** | Content addressing, atomic installs, snapshots/restore, 57-rule static triage, drift detection and local policy | `scripts/_lib/digest.py`, `lockfile.py`, `tx.py`, `snapshot.py`, `analyzer.py`, `drift.py`, `policy_file.py` |
+| **4. Delivery & supply chain** | Stdlib CLI, fleet audits, SEP-2640 MCP server, SPDX/CycloneDX 1.7 SBOMs, Sigstore provenance, OCI 1.1, Homebrew/Nix | `src/agtmls/`, `scripts/agtmls.py`, `pkg/`, `SBOM.*.json`, `provenance.json` |
+| **5. Runtimes & family** | Native agent workspaces, 7 plugin manifests, 13 export bundles, plus Rust/WASM/Action/LSP/MCP surfaces | `providers.json`, `profiles.json`, `agtmls-core`, `agtmls-wasm`, `agtmls-action`, `agtmls-lsp`, `agtmls-mcp` |
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the module map,
+verification flow and trust boundaries.
+
 ### The discipline skills pipeline
 
-Six general skills (`bundle: null`) govern day-to-day engineering in any
+Seven general skills (`bundle: null`) govern day-to-day engineering in any
 language, in order:
 
-```mermaid
-flowchart LR
-    A["writing-plans"] --> B["test-driven-development"]
-    B --> C["systematic-debugging"]
-    C --> D["verification-before-completion"]
-    D --> E["anti-slop-pr-and-writing"]
-    E --> F["receiving-code-review"]
-    F --> G["handoff"]
-```
+<p align="center">
+  <img src="https://cloudcdn.pro/agtmls/v1/images/discipline-pipeline-v1.svg" alt="Engineering Discipline Skills Pipeline: Decompose, Build (TDD), Diagnose, Verify, Polish Prose and Diffs, Code Review Rigor, and Session Handoff" width="100%" />
+</p>
 
 | Phase | Skill | Invariant enforced |
 | :--- | :--- | :--- |
@@ -707,6 +727,33 @@ Primary entry points:
 | [`BENCHMARKS.md`](BENCHMARKS.md) | Measured timings, the regression method and its limits. |
 | [`CHANGELOG.md`](CHANGELOG.md) | Per-release record of additions, fixes and changes. |
 | [`CREDITS.md`](CREDITS.md) | Where adopted ideas came from, and the projects studied. |
+
+### Troubleshooting
+
+| Symptom | Cause | Resolution |
+| :--- | :--- | :--- |
+| `agtmls install` exits `3` | A source skill does not match its SHA-256 digest in `index.json` | Inspect local edits with `git status` or regenerate derived metadata via `agtmls index --write` |
+| `agtmls verify` reports `MODIFIED` | An installed skill changed after lockfile creation | Run `agtmls restore --list` to roll back, or `agtmls install --upgrade` if the change is intentional |
+| `agtmls audit` flags `AGT-POLICY-*` or `AGT-CAP-*` | Skill frontmatter or body contradicts `metadata.json` capabilities | Align `allowed-tools` and `metadata.json` flags (`executes_commands`, `network_access`, `writes_files`) |
+| Installed CLI reads wheel bundle instead of local clone | `AGTMLS_HOME` is unset | Export `AGTMLS_HOME=/path/to/agtmls` before running `agtmls` |
+
+### Frequently Asked Questions
+
+- **Why does AgtMLS have zero runtime dependencies?**
+  Every script, validator, generator and CLI command uses only the Python
+  standard library so `uvx agtmls`, `pipx` and `mise` resolve zero transitive
+  packages and never break offline.
+- **Why are skills stored in a flat `skills/<name>/` directory?**
+  Agent runtimes scan skill folders non-recursively. Nesting skills would hide
+  them; project-specific suites live in opt-in `packs/<bundle>/skills/`.
+- **Does `agtmls audit` replace a runtime sandbox?**
+  No. Static analysis is deterministic first-stage triage over 57 rules. Pair
+  it with `agtmls verify` lockfiles, a sandboxed runtime and human review for
+  third-party skills.
+- **How does AgtMLS relate to `sebastienrousseau/standards`?**
+  The portfolio standards define the repository invariants, README contract,
+  licensing and dependency discipline; AgtMLS implements and enforces those
+  rules for agent skills across its eight-repository family.
 
 ---
 

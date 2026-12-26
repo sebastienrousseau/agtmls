@@ -33,6 +33,19 @@ export targets) read the files it installs.
 5. **Guarded patch-line releases.** Versions move by exactly `0.0.1`
    (`VERSIONING.md`); `bump-version.py` is the only thing that edits them.
 
+## Layered architecture
+
+AgtMLS is structured into five strict layers. Data and trust invariants flow
+downward from `agtmls-spec` and authored content into the stdlib-only core,
+delivery surfaces, and external runtimes; lower layers never depend on upper
+layers.
+
+<!-- markdownlint-disable-next-line MD013 -->
+![AgtMLS Five-Layer Architecture](https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg)
+
+Source vector:
+[`docs/diagrams/layered-architecture.svg`](diagrams/layered-architecture.svg).
+
 ## Modules
 
 | Layer | Files | Role |
@@ -48,22 +61,11 @@ export targets) read the files it installs.
 
 ## Data flow
 
-```text
-skills/<name>/ and packs/<bundle>/skills/<name>/{SKILL.md, metadata.json, reference.md}   authored
-   │
-   ├─ sync-skill-frontmatter.py   metadata.json → portable frontmatter (ADR 0002)
-   ├─ generate-skill-index.py     index.json: per-skill integrity = sha256 digest,
-   │                              last_changed_version, safety_policy, allowed_tools
-   ├─ other generators            CATALOG.md, site/, plugin manifests,
-   │                              mcp-resources.json, SBOMs, provenance.json
-   │
-   ├─ install   recompute every digest against index.json; any mismatch → exit 3
-   │            before copying → setup-workspace.sh → <target>/.agtmls/manifest.json
-   ├─ verify    compare the installed tree to the lockfile: modified, missing,
-   │            drifted or unmanaged files
-   ├─ export    provider-adapted bundles for the 13 export targets
-   └─ audit     analyzer over every file of a skill, plus its metadata
-```
+<!-- markdownlint-disable-next-line MD013 -->
+![Deterministic Generation, Verification and Distribution Flow](https://cloudcdn.pro/agtmls/v1/images/data-flow-v1.svg)
+
+Source vector:
+[`docs/diagrams/data-flow.svg`](diagrams/data-flow.svg).
 
 The digest is a SHA-256 over the sorted list of `(path, sha256(content))`
 pairs of a skill's files. The release version is not part of any skill, so a

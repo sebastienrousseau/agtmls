@@ -21,6 +21,18 @@ live in [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
 | [`agtmls-spec`](https://github.com/sebastienrousseau/agtmls-spec) | Normative specification, rules as data (`AGT-*.toml`), schemas and conformance corpus (L1 to L5) | Lockstep | Specification / TOML |
 | [`agtmls-wasm`](https://github.com/sebastienrousseau/agtmls-wasm) | `@sebastienrousseau/agtmls-wasm`: Rust engine compiled to WebAssembly for Node and browsers | Lockstep | Rust / WebAssembly |
 
+## Family architecture
+
+Every engine in the family consumes the normative rules and schemas from
+`agtmls-spec`. The Python registry and Rust engine implement the same L1 to L5
+conformance vectors, feeding downstream editor, CI, MCP and WebAssembly tools.
+
+<!-- markdownlint-disable-next-line MD013 -->
+![AgtMLS Eight-Repository Lockstep Ecosystem](https://cloudcdn.pro/agtmls/v1/images/ecosystem-architecture-v1.svg)
+
+Source vector:
+[`docs/diagrams/ecosystem-architecture.svg`](diagrams/ecosystem-architecture.svg).
+
 ## Versioning policy
 
 Every member advances by `0.0.1` together on its `feat/v<next>` branch, clears
