@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosystem - AgtMLS Manual</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.55; }
+header, main, footer { max-width: 980px; margin: 0 auto; padding: 20px 24px; }
+header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
+header > div { max-width: 980px; margin: 0 auto; }
+nav { font-size: 0.92em; margin-top: 8px; }
+pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<header><div>
+<a href="../index.html">AgtMLS Registry Catalog</a>
+<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+</div></header>
+<main data-page="ecosystem">
+<h1>AgtMLS Ecosystem</h1>
+<p>The AgtMLS family consists of eight repositories that release in lockstep at one version (decision D18). The single family roadmap and audit scorecard live in [<code>docs/IMPLEMENTATION-PLAN.md</code>](IMPLEMENTATION-PLAN.md); architectural details live in [<code>docs/ARCHITECTURE.md</code>](ARCHITECTURE.md).</p>
+<h2>Family repositories</h2>
+<p>| Repository | Role | Release Model | Language | | :--- | :--- | :--- | :--- | | <a href="https://github.com/sebastienrousseau/agtmls"><code>agtmls</code></a> | Lead repository: content-addressed skill registry, CLI and reference verifier | Lockstep | Python (stdlib only) | | <a href="https://github.com/sebastienrousseau/agtmls-action"><code>agtmls-action</code></a> | GitHub Action auditing skills and workflows with SARIF output and sticky PR comments | Lockstep | TypeScript / Composite | | <a href="https://github.com/sebastienrousseau/agtmls-core"><code>agtmls-core</code></a> | Rust engine: digests, rule evaluator, index signatures, attestations (spec level L5) | Lockstep | Rust | | <a href="https://github.com/sebastienrousseau/agtmls-lsp"><code>agtmls-lsp</code></a> | Language server: live diagnostics, frontmatter completion and capability-narrowing actions | Lockstep | Rust | | <a href="https://github.com/sebastienrousseau/agtmls-mcp"><code>agtmls-mcp</code></a> | Model Context Protocol server over stdio: search, inspect, audit and verify | Lockstep | Rust | | <a href="https://github.com/sebastienrousseau/agtmls-scorecard"><code>agtmls-scorecard</code></a> | Automated rubric scorer evaluating repositories against [<code>docs/SCORECARD.md</code>](SCORECARD.md) | Lockstep | Rust | | <a href="https://github.com/sebastienrousseau/agtmls-spec"><code>agtmls-spec</code></a> | Normative specification, rules as data (<code>AGT-*.toml</code>), schemas and conformance corpus (L1 to L5) | Lockstep | Specification / TOML | | <a href="https://github.com/sebastienrousseau/agtmls-wasm"><code>agtmls-wasm</code></a> | <code>@sebastienrousseau/agtmls-wasm</code>: Rust engine compiled to WebAssembly for Node and browsers | Lockstep | Rust / WebAssembly |</p>
+<h2>Versioning policy</h2>
+<p>Every member advances by <code>0.0.1</code> together on its <code>feat/v&lt;next&gt;</code> branch, clears its hygiene checks (<code>AGENTS.md</code> section 0), updates sibling version pins, and tags <code>v&lt;next&gt;</code> in lockstep. The rubric every member targets is defined in [<code>docs/SCORECARD.md</code>](SCORECARD.md).</p>
+</main>
+<footer><p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. Dual-licensed under Apache-2.0 OR MIT.</p></footer>
+</body>
+</html>

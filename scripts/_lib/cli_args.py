@@ -122,6 +122,21 @@ def evidence_export_args(args) -> list[str]:
     return cmd
 
 
+def registry_verify_args(args) -> list[str]:
+    """Arguments forwarded to verify-registry.py."""
+    cmd = ["--registry", args.registry]
+    option(cmd, "--policy", args.policy and args.policy.resolve())
+    switch(cmd, "--json", args.json)
+    return cmd
+
+
+def oci_export_args(args) -> list[str]:
+    """Arguments forwarded to export-oci.py."""
+    cmd = ["--out-dir", str(args.out_dir.resolve())]
+    switch(cmd, "--verify", args.verify)
+    return cmd
+
+
 def install_flags(args, cmd: list[str]) -> None:
     """Append boolean workspace-install flags onto `cmd`."""
     for flag, on in (("--skills-only", args.skills_only), ("--copy", args.copy),

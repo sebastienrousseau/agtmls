@@ -227,6 +227,15 @@ def _platform_commands(sub) -> None:
     ev_export.add_argument("--runs-dir", type=Path)
     ev_export.add_argument("--output", type=Path)
 
+    reg_verify = sub.add_parser("registry-verify", help="verify a private file:// or https:// registry mirror against policy")
+    reg_verify.add_argument("--registry", required=True)
+    reg_verify.add_argument("--policy", type=Path)
+    reg_verify.add_argument("--json", action="store_true")
+
+    oci_export = sub.add_parser("oci-export", help="export or verify an OCI 1.1 image layout of the registry")
+    oci_export.add_argument("--out-dir", type=Path, required=True)
+    oci_export.add_argument("--verify", action="store_true")
+
 
 def _audit_commands(sub) -> None:
     """Auditing, importing and indexing: audit, import-skill, index."""
@@ -236,6 +245,7 @@ def _audit_commands(sub) -> None:
     audit_cmd.add_argument("--foreign", metavar="PATH|GIT-URL@SHA", help="audit every skill in a repository that is not this registry")
     audit_cmd.add_argument("--diff", metavar="BASE..HEAD", help="audit a git diff for instruction-file and gate-loosening drift")
     audit_cmd.add_argument("--diff-root", type=Path, help="git repository root for --diff (defaults to cwd)")
+    audit_cmd.add_argument("--discovered", metavar="DIR", type=Path, help="audit unmanaged skills discovered in DIR")
     audit_cmd.add_argument("--strict", action="store_true", help="fail on warnings")
     audit_cmd.add_argument("--pedantic", action="store_true", help="also report emoji-presentation selectors at LOW")
     audit_cmd.add_argument("--json", action="store_true", help="output JSON (the same as --format json)")

@@ -120,7 +120,13 @@ run the stdlib MCP server over stdio serving SEP\-2640 skill:// resources.
 \fBevidence-export\fR [\-h] [\-\-format {json,csv}] [\-\-runs\-dir RUNS_DIR] [\-\-output OUTPUT]
 export supporting audit and invocation evidence as JSON or CSV.
 .TP
-\fBaudit\fR [\-h] [\-\-all] [\-\-foreign PATH|GIT\-URL@SHA] [\-\-diff BASE..HEAD] [\-\-diff\-root DIFF_ROOT] [\-\-strict] [\-\-pedantic] [\-\-json] [\-\-format {text,json,sarif}] [\-\-baseline BASELINE] [\-\-write\-baseline WRITE_BASELINE] [\-\-changed\-agent\-config BASE] [path]
+\fBregistry-verify\fR [\-h] \-\-registry REGISTRY [\-\-policy POLICY] [\-\-json]
+verify a private file:// or https:// registry mirror against policy.
+.TP
+\fBoci-export\fR [\-h] \-\-out\-dir OUT_DIR [\-\-verify]
+export or verify an OCI 1.1 image layout of the registry.
+.TP
+\fBaudit\fR [\-h] [\-\-all] [\-\-foreign PATH|GIT\-URL@SHA] [\-\-diff BASE..HEAD] [\-\-diff\-root DIFF_ROOT] [\-\-discovered DIR] [\-\-strict] [\-\-pedantic] [\-\-json] [\-\-format {text,json,sarif}] [\-\-baseline BASELINE] [\-\-write\-baseline WRITE_BASELINE] [\-\-changed\-agent\-config BASE] [path]
 statically audit skills for prompt injection, steganography, and security risks.
 .TP
 \fBimport-skill\fR [\-h] [\-\-name NAME] [\-\-bundle BUNDLE] source

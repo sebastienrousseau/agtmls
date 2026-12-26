@@ -117,7 +117,8 @@
       "prompt_file": "AGENTS.md",
       "skills_dir": ".agents/skills",
       "approval_settings": [],
-      "user_skills_dirs": []
+      "user_skills_dirs": [],
+      "user_skills_dirs_note": "Antigravity loads workspace skills from .agents/skills and packaged plugins from root plugin.json; no unverified user-level skill directory is assumed."
     },
     "claude": {
       "agents_dir": ".claude/agents",

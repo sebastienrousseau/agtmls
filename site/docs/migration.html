@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration Guide - AgtMLS Manual</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.55; }
+header, main, footer { max-width: 980px; margin: 0 auto; padding: 20px 24px; }
+header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
+header > div { max-width: 980px; margin: 0 auto; }
+nav { font-size: 0.92em; margin-top: 8px; }
+pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<header><div>
+<a href="../index.html">AgtMLS Registry Catalog</a>
+<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+</div></header>
+<main data-page="migration">
+<h1>Migration Guide</h1>
+<p>How to upgrade across AgtMLS <code>0.0.x</code> releases without losing local edits or breaking installed workspaces.</p>
+<h2>General upgrade workflow</h2>
+<p>1. Check installed workspace state before upgrading:</p>
+<p>``<code>bash agtmls verify claude --target /path/to/repo </code>``</p>
+<p>2. Re-run <code>agtmls install</code> with your target language, agent, and pinned version (<code>uvx agtmls==&lt;version&gt;</code>). Any hand-authored prompt file (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>CONVENTIONS.md</code>) is snapshotted under <code>.agtmls/snapshots/</code> and backed up before overwrite (<code>--force</code> required to replace an unmanaged file). 3. If an upgrade changes a file you want back byte for byte, list and restore the pre-write snapshot:</p>
+<p>``<code>bash agtmls restore --list --target /path/to/repo agtmls restore &lt;snapshot-id&gt; --target /path/to/repo </code>``</p>
+<p>4. Re-verify the lockfile and signatures:</p>
+<p>``<code>bash agtmls verify claude --signatures --target /path/to/repo </code>``</p>
+<h2>Notable version transitions</h2>
+<ul><li><strong>Upcoming <code>v0.0.36</code></strong>:</li><li><code>agtmls evolve</code> now requires at least two independent session transcripts</li></ul>
+<p>and a human-authored <code>--reason</code>, and refuses proposals that weaken tests, coverage floors, CI steps, or <code>MUST</code> requirements.</p>
+<ul><li><code>agtmls audit --foreign --format json</code> adds <code>coverage.binary_files</code></li></ul>
+<p>(<code>{&quot;count&quot;: N, &quot;paths&quot;: [...]}</code>) and skips text and steganography rules on binary files.</p>
+<ul><li><code>agtmls doctor --json</code> emits per-skill character and approximate token</li></ul>
+<p>inventories by delivery class (<code>every_session</code>, <code>on_use</code>, <code>on_demand</code>).</p>
+<ul><li>New commands: <code>agtmls restore</code> (workspace snapshots) and <code>agtmls policy</code></li></ul>
+<p>(<code>agtmls-policy.json</code> local policy evaluation).</p>
+<ul><li><strong>Lockstep family releases (from <code>v0.0.34</code> onwards)</strong>:</li><li>All eight AgtMLS family repositories release together at one version.</li><li>Install snippets pin exact versions (<code>agtmls==&lt;version&gt;</code>, <code>#v&lt;version&gt;</code>).</li><li><strong>v0.0.15 to v0.0.16</strong>:</li><li>The <code>noyalib</code> skills moved to <code>packs/noyalib/skills/</code>. Pass</li></ul>
+<p><code>--bundle noyalib</code> or install the <code>agtmls-noyalib@agtmls</code> plugin to keep them.</p>
+<ul><li><strong>v0.0.9 to v0.0.10</strong>:</li><li><code>index.json.sig</code> release signing began at <code>v0.0.10</code>. Use <code>v0.0.10</code> or</li></ul>
+<p>newer when enforcing <code>agtmls verify --signatures</code>.</p>
+</main>
+<footer><p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. Dual-licensed under Apache-2.0 OR MIT.</p></footer>
+</body>
+</html>

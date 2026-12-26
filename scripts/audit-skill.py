@@ -361,6 +361,7 @@ def parse_args() -> tuple[argparse.ArgumentParser, argparse.Namespace]:
     parser.add_argument("--foreign", metavar="PATH|GIT-URL@SHA", help="Audit every skill in a repository that is not this registry")
     parser.add_argument("--diff", metavar="BASE..HEAD", help="Audit a git diff for instruction-file and gate-loosening drift")
     parser.add_argument("--diff-root", type=Path, default=ROOT, help="Git repository root for --diff")
+    parser.add_argument("--discovered", metavar="DIR", type=Path, help="Audit unmanaged skills discovered in a workspace")
     parser.add_argument("--strict", action="store_true", help="Fail on warnings (MEDIUM/LOW) as well as HIGH/CRITICAL")
     parser.add_argument("--pedantic", action="store_true", help="Also report emoji-presentation selectors (AGT-STEG-002, LOW)")
     parser.add_argument("--format", choices=["text", "json", "sarif"], default="text", help="Output format")
@@ -475,6 +476,9 @@ def main() -> int:
     if args.diff:
         from _lib import drift
         return drift.run_diff_audit(args.diff, args.diff_root, args.format)
+    if args.discovered:
+        from _lib import discovered
+        return discovered.run_discovered_audit(args.discovered, args.format, args.strict)
     if not (args.foreign or args.path or args.all):
         parser.print_help(sys.stderr)
         return 2

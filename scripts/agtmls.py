@@ -401,6 +401,7 @@ def audit_command(args) -> int:
     cli_args.option(cmd, "--diff", args.diff)
     if args.diff:
         cli_args.option(cmd, "--diff-root", (args.diff_root or Path.cwd()).resolve())
+    cli_args.option(cmd, "--discovered", args.discovered and args.discovered.resolve())
     cli_args.switch(cmd, "--strict", args.strict)
     cli_args.switch(cmd, "--pedantic", args.pedantic)
     cli_args.option(cmd, "--format", cli_args.audit_format(args))
@@ -578,6 +579,8 @@ HANDLERS = {
     "usage": lambda args: run(script("session-usage.py", *cli_args.usage_args(args))),
     "serve-mcp": lambda args: run(script("serve-mcp.py", *cli_args.serve_mcp_args(args))),
     "evidence-export": lambda args: run(script("export-evidence.py", *cli_args.evidence_export_args(args))),
+    "registry-verify": lambda args: run(script("verify-registry.py", *cli_args.registry_verify_args(args))),
+    "oci-export": lambda args: run(script("export-oci.py", *cli_args.oci_export_args(args))),
     "release-check": lambda args: run(script("release-check.py")),
     "audit": audit_command,
     "import-skill": import_skill_command,

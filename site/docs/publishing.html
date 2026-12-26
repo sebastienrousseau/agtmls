@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publishing - AgtMLS Manual</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.55; }
+header, main, footer { max-width: 980px; margin: 0 auto; padding: 20px 24px; }
+header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
+header > div { max-width: 980px; margin: 0 auto; }
+nav { font-size: 0.92em; margin-top: 8px; }
+pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<header><div>
+<a href="../index.html">AgtMLS Registry Catalog</a>
+<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+</div></header>
+<main data-page="publishing">
+<h1>Publishing the ecosystem</h1>
+<p>Every release workflow is written and uses <strong>Trusted Publishing</strong>, so no long-lived token exists in any repository or any GitHub secret. That is the point: a token that does not exist cannot leak, be committed, or be stolen from a workflow run.</p>
+<p>The cost is a one-time registration per package, done in a browser. It cannot be scripted, and nothing publishes until it is done.</p>
+<h2>What is already true</h2>
+<p>| Package | Registry | Workflow | Job environment | | :--- | :--- | :--- | :--- | | <code>agtmls</code> | PyPI | <code>agtmls/.github/workflows/release.yml</code> | <code>pypi</code> | | <code>agtmls-core</code>, <code>agtmls-cli</code> | crates.io | <code>agtmls-core/.github/workflows/release.yml</code> | <code>crates-io</code> | | <code>@sebastienrousseau/agtmls-wasm</code> | npmjs | <code>agtmls-wasm/.github/workflows/release.yml</code> | <code>npm</code> |</p>
+<p>Each job already declares <code>permissions: id-token: write</code>, which is what mints the OIDC identity the registry exchanges for a short-lived token.</p>
+<h2>One-time setup</h2>
+<h3>1. Create the GitHub environment</h3>
+<p>For each repository above: <strong>Settings → Environments → New environment</strong>, named exactly as the table says. Add yourself as a <strong>required reviewer</strong>.</p>
+<p>The reviewer gate is the part worth not skipping. Trusted Publishing means any workflow run on that repository which reaches the publish job can publish; the environment is what puts a human between a merged pull request and the registry.</p>
+<h3>2. Register the trusted publisher</h3>
+<p><strong>PyPI</strong>: pypi.org → *Your projects* → <code>agtmls</code> → *Publishing* → *Add a new publisher* → GitHub:</p>
+<pre><code>Owner:        sebastienrousseau
+Repository:   agtmls
+Workflow:     release.yml
+Environment:  pypi</code></pre>
+<p><strong>crates.io</strong>: crates.io → <code>agtmls-core</code> → *Settings* → *Trusted Publishing*. Repeat for <code>agtmls-cli</code>; each crate is registered separately.</p>
+<pre><code>Repository:   sebastienrousseau/agtmls-core
+Workflow:     release.yml
+Environment:  crates-io</code></pre>
+<p><strong>npmjs</strong>: npmjs.com → <code>@sebastienrousseau/agtmls-wasm</code> → *Settings* → *Trusted publisher*. npm offers this only for a package that already exists, so the first version is published by hand; tick *Allow npm publish*, or only a staged publish is permitted.</p>
+<pre><code>Repository:   sebastienrousseau/agtmls-wasm
+Workflow:     release.yml
+Environment:  npm</code></pre>
+<p>For a package that does not exist yet, npm and PyPI both accept a *pending* publisher, registered before the first release. crates.io requires the crate to exist, so the first <code>agtmls-core</code> publish needs a token; delete it afterwards.</p>
+<h3>3. Rehearse before releasing</h3>
+<p>Every workflow takes a <code>dry_run</code> input, defaulting to true:</p>
+<pre><code>gh workflow run release.yml --repo sebastienrousseau/agtmls-wasm -f dry_run=true</code></pre>
+<p>A dry run builds, validates and runs <code>npm publish --dry-run</code> or the equivalent. It proves the pipeline without putting anything on a registry.</p>
+<h3>4. Release</h3>
+<pre><code>git tag -s v&lt;version&gt; &lt;commit&gt; -m &quot;AgtMLS v&lt;version&gt;&quot;
+python3 scripts/release-preflight.py --tag v&lt;version&gt; --commit &lt;commit&gt; \
+    --notes docs/release-notes/v&lt;version&gt;.md --pending-checksums
+git push origin refs/tags/v&lt;version&gt;</code></pre>
+<p>The tag is the trigger. Each workflow checks the tag against the version in the repository and refuses if they disagree, so a mistyped tag fails before it publishes rather than after.</p>
+<h2>Order matters once</h2>
+<p><code>agtmls-cli</code> depends on <code>agtmls-core</code> by exact version, so the core must be on the index before the CLI can resolve it. The workflow publishes them in that order with a pause between; nothing else in the ecosystem has a publish-order constraint.</p>
+<p><code>agtmls-wasm</code> and <code>agtmls-mcp</code> depend on <code>agtmls-core</code> by <strong>pinned git revision</strong> until it is on crates.io. After the first crates.io release, change both to a version pin: a git dependency is reproducible but it is not something a downstream consumer can audit as easily as a registry version.</p>
+<h2>Checking your work</h2>
+<pre><code>python3 scripts/check-publishing-readiness.py</code></pre>
+<p>It reports, per package, whether the workflow exists, whether it declares <code>id-token: write</code>, and whether the environment name matches what the registry will be told. It cannot see the registry side; that is the part you confirm in the browser.</p>
+<h2>Container images (Decision D1 B)</h2>
+<p>Container images are marked <strong>not applicable</strong> for <code>agtmls</code>. The CLI is pure stdlib Python with zero runtime dependencies; CI consumers run pinned <code>uvx agtmls==&lt;version&gt;</code> or <code>sebastienrousseau/agtmls-action</code>, while local package managers use PyPI, Homebrew (<code>pkg/homebrew/agtmls.rb</code>), or Nix (<code>pkg/nix/flake.nix</code>; see [<code>docs/packaging.md</code>](packaging.md)). Shipping a container image would add a base-image patching surface without solving a deployment problem those channels do not already cover.</p>
+</main>
+<footer><p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. Dual-licensed under Apache-2.0 OR MIT.</p></footer>
+</body>
+</html>

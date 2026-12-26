@@ -113,7 +113,11 @@
         "loops",
         "review",
         "validation"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -176,7 +180,11 @@
         "release",
         "security",
         "validation"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -240,7 +248,11 @@
         "docs",
         "release",
         "review"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -304,7 +316,11 @@
       "tags": [
         "docs",
         "validation"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": true
+      }
     },
     {
       "allowed_tools": [
@@ -368,7 +384,11 @@
         "ci",
         "config",
         "planning"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -436,7 +456,11 @@
       ],
       "tags": [
         "porting"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -499,7 +523,11 @@
       "tags": [
         "ci",
         "review"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -562,7 +590,11 @@
       "tags": [
         "continuity",
         "validation"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -627,7 +659,11 @@
         "ci",
         "debugging",
         "incident"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -698,7 +734,11 @@
         "ci",
         "incident",
         "noyalib"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -769,7 +809,11 @@
         "diagnostics",
         "noyalib",
         "qa"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -840,7 +884,11 @@
         "noyalib",
         "release",
         "security"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -910,7 +958,11 @@
         "ci",
         "noyalib",
         "release"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -979,7 +1031,11 @@
       "tags": [
         "config",
         "noyalib"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1049,7 +1105,11 @@
         "coverage",
         "debugging",
         "noyalib"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1120,7 +1180,11 @@
         "debugging",
         "noyalib",
         "qa"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1191,7 +1255,11 @@
         "diagnostics",
         "noyalib",
         "validation"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1264,7 +1332,11 @@
         "noyalib",
         "qa",
         "release"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1336,7 +1408,11 @@
         "release",
         "review",
         "yaml"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1408,7 +1484,11 @@
         "noyalib",
         "refactoring",
         "validation"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1478,7 +1558,11 @@
         "noyalib",
         "research",
         "validation"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1549,7 +1633,11 @@
         "noyalib",
         "qa",
         "validation"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1616,7 +1704,11 @@
         "engineering",
         "release",
         "review"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1680,7 +1772,11 @@
       "tags": [
         "ci",
         "review"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1743,7 +1839,11 @@
       ],
       "tags": [
         "refactoring"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1809,7 +1909,11 @@
       "tags": [
         "debugging",
         "qa"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1875,7 +1979,11 @@
       "tags": [
         "qa",
         "refactoring"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -1937,7 +2045,11 @@
         "noyalib",
         "porting",
         "routing"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -2000,7 +2112,11 @@
         "porting",
         "qa",
         "validation"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -2064,7 +2180,11 @@
       "tags": [
         "config",
         "porting"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": true
+      }
     },
     {
       "allowed_tools": [
@@ -2131,7 +2251,11 @@
         "research",
         "validation",
         "web-reach"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -2196,7 +2320,11 @@
         "docs",
         "planning",
         "review"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     },
     {
       "allowed_tools": [
@@ -2266,7 +2394,11 @@
         "config",
         "noyalib",
         "yaml"
-      ]
+      ],
+      "verified": {
+        "status": "verified",
+        "uplift_case": false
+      }
     }
   ]
 }

@@ -17,12 +17,15 @@ python3 scripts/agtmls.py audit --all --strict --baseline .agtmls-audit-baseline
 python3 scripts/agtmls.py audit --foreign /path/to/other-repo
 python3 scripts/agtmls.py audit --foreign https://github.com/owner/repo@<40-hex commit> --format json
 python3 scripts/agtmls.py audit --diff main..HEAD --format json
+python3 scripts/agtmls.py audit --discovered /path/to/repo --format json
 python3 scripts/agtmls.py fleet /path/to/repos --format json
 python3 scripts/agtmls.py check-claims transcript.json --json
 python3 scripts/agtmls.py usage --record --skill systematic-debugging --outcome pass
 python3 scripts/agtmls.py usage --json
 python3 scripts/agtmls.py serve-mcp
 python3 scripts/agtmls.py evidence-export --format json
+python3 scripts/agtmls.py registry-verify --registry file:///path/to/mirror --json
+python3 scripts/agtmls.py oci-export --out-dir dist/oci
 python3 scripts/agtmls.py packaging --check
 python3 scripts/agtmls.py interop --check
 python3 scripts/agtmls.py install rust claude --user --copy --dry-run

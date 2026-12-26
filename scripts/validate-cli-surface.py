@@ -70,6 +70,8 @@ EXPECTED = {
     "usage",
     "serve-mcp",
     "evidence-export",
+    "registry-verify",
+    "oci-export",
     "release-check",
     "import-skill",
     "index",

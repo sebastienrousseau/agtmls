@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope and Non-Goals - AgtMLS Manual</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.55; }
+header, main, footer { max-width: 980px; margin: 0 auto; padding: 20px 24px; }
+header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
+header > div { max-width: 980px; margin: 0 auto; }
+nav { font-size: 0.92em; margin-top: 8px; }
+pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<header><div>
+<a href="../index.html">AgtMLS Registry Catalog</a>
+<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+</div></header>
+<main data-page="scope">
+<h1>Scope and Non-Goals</h1>
+<p>What AgtMLS builds, what it deliberately excludes, and why. Decisions recorded here match [<code>docs/IMPLEMENTATION-PLAN.md</code>](docs/IMPLEMENTATION-PLAN.md) section 9.</p>
+<h2>In scope</h2>
+<ul><li>Content-addressed skill registry with per-skill SHA-256 digests, signed</li></ul>
+<p><code>index.json</code> (<code>ALLOWED_SIGNERS</code>), per-skill in-toto attestations, and a signed advisory feed.</p>
+<ul><li>Stdlib-only, offline, deterministic Python CLI (<code>agtmls</code>) with zero runtime</li></ul>
+<p>dependencies and zero default telemetry.</p>
+<ul><li>Static security analysis (<code>AGT-*</code> rules defined as data in <code>agtmls-spec</code>),</li></ul>
+<p>policy honesty checks, capability-escalation checks, and local policy enforcement (<code>agtmls-policy.json</code>).</p>
+<ul><li>Pre-write workspace snapshots and byte-exact restore (<code>agtmls restore</code>),</li></ul>
+<p>lockfile verification (<code>agtmls verify</code>), and always-loaded listing budgets.</p>
+<ul><li>Reproducible release artifacts, SPDX 2.3 and CycloneDX 1.6 SBOMs, Sigstore</li></ul>
+<p>build provenance, and PEP 740 PyPI attestations.</p>
+<h2>Deliberately out of scope</h2>
+<ul><li><strong>General multi-target installer competing with APM or <code>gh skill</code></strong>:</li></ul>
+<p>interoperate with those installers rather than competing on agent count.</p>
+<ul><li><strong>Public skill directory or leaderboard</strong>: <code>skills.sh</code> owns discovery; AgtMLS</li></ul>
+<p>is a verification and integrity layer.</p>
+<ul><li><strong>LLM-based malware scanner in the core</strong>: breaks the stdlib, offline, and</li></ul>
+<p>deterministic invariants. Ingest third-party SARIF as attestations instead.</p>
+<ul><li><strong>Runtime sandboxing or detonation in the core CLI</strong>: declarative files do</li></ul>
+<p>not isolate agent execution; detonation remains a separate paid or external control.</p>
+<ul><li>**Orchestrators, swarms, TUIs, vector databases, embedding routers, or</li></ul>
+<p>automatic skill rewriting**: proposals are corroborated, redacted, and always require human review.</p>
+<ul><li>**Telemetry on by default, promo feeds, auto-updates, sponsored content, or</li></ul>
+<p>presets disabling user approvals**.</p>
+<ul><li><strong>Unverified claims</strong>: never claim &quot;AIBOM&quot;, &quot;regulatory compliance&quot;, or</li></ul>
+<p>unbounded malware detection. Emit supporting evidence and state heuristic limits clearly in [<code>SECURITY.md</code>](SECURITY.md).</p>
+<ul><li><strong>Workflow YAML parser for CI rules</strong>: <code>AGT-CI-001</code> through <code>AGT-CI-005</code></li></ul>
+<p>remain deterministic data patterns (decision D17).</p>
+</main>
+<footer><p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. Dual-licensed under Apache-2.0 OR MIT.</p></footer>
+</body>
+</html>

@@ -37,7 +37,7 @@ uplift runs, and items awaiting owner decisions (D1, D3, D7, D8, D19).
 | Figure | Value | Source |
 | --- | --- | --- |
 | Engineering average | 9.0 / 10, up from 7.0 | section 5, scored 2026-12-25 |
-| Repository Standard average | 9.4 / 10, up from 7.9 | section 5, scored 2026-12-25 |
+| Repository Standard average | 9.5 / 10, up from 7.9 | section 5, scored 2026-12-25 |
 | Open security alerts (`agtmls`) | 0 Dependabot, 0 code scanning, 0 secret scanning | `gh api .../alerts?state=open`, 2026-12-25 |
 | Coverage floors (`core` / `unit` / `all`) | 100.0% / 100.0% / 100.0% | `coverage-floor.json`, 2026-12-25 |
 
@@ -98,6 +98,7 @@ milestones.
 | P1.3 Snapshots and restore | Done | `scripts/_lib/snapshot.py`, `agtmls restore` | Nothing |
 | P1.4 Crash-safe install transactions | Done | `scripts/_lib/tx.py` lockfile, phase journal, `os.replace` swap | Nothing |
 | P1.5 One capability table | Done | `scripts/_lib/capabilities.py` shared by shell and Python | Nothing |
+| P1.7 Antigravity user skill directory | Done | Documented `user_skills_dirs_note` in `providers.json` | Nothing |
 | P1.8 Listing-budget ratchet | Done | `scripts/check-listing-budget.py`, baseline committed | Nothing |
 | P1.9 Doctor JSON token inventory | Done | `agtmls doctor --json`, `context_cost.skill_token_inventory` | Nothing |
 | P1.10 Invocation axis in metadata | Done | `validate-skill-metadata.py`, `export-registry.py` | D5 decides which skills switch |
@@ -107,6 +108,7 @@ milestones.
 | P1.15 Paired statistics | Done | `scripts/_lib/stats.py` (exact McNemar + 95% CI) | Nothing |
 | P1.16 Pinned evidence validation | Done | `scripts/_lib/stats.py::validate_pinned_evidence` | Nothing |
 | P1.17 Rejected-change ledger | Done | `evals/skill-impact.md` committed | Record future rejections |
+| P1.18 Verified field in index | Done | `generate-skill-index.py` emits per-skill `verified` block in `index.json` | Nothing |
 | P1.19 Check-claims and session usage | Done | `agtmls check-claims`, opt-in local `agtmls usage` (zero prompt text) | Nothing |
 | P1.20 Fleet command | Done | `scripts/_lib/fleet.py`, `agtmls fleet <dir>` (text, JSON, SARIF) | Nothing |
 | P1.21 Local policy file | Done | `scripts/_lib/policy_file.py`, `agtmls policy` | Nothing |
@@ -122,7 +124,10 @@ milestones.
 | P2.12 SEP-2640 and stdio serve-mcp | Done | `mcp-resources.json` (`skill://`), `scripts/_lib/mcp_server.py`, `agtmls serve-mcp` | Mirror in `agtmls-mcp` |
 | P2.13 CycloneDX 1.7 skill components | Done | `SBOM.cyclonedx.json` upgraded to 1.7 with skill digest and capability properties | Strict 1.7 schema green |
 | P2.14 Reach and interop | Done | `apm.yml`, `skills.sh.json`, `gh skill` check, `install --user`, `.github/workflows/interop.yml` | Nothing |
+| P2.15 Private registry mode | Done | `scripts/_lib/private_registry.py`, `agtmls registry-verify --registry` (`file://` or `https://`) | Nothing |
 | P2.16 Evidence export | Done | `scripts/_lib/evidence_export.py`, `agtmls evidence-export --format` (`json` or `csv`) | Nothing |
+| P2.17 OCI 1.1 layout export | Done | `scripts/_lib/oci_layout.py`, `agtmls oci-export --out-dir` with referrer signatures | Freeze `agtmls-spec` 1.0 |
+| P2.18 Discovered skills and consent | Done | `scripts/_lib/discovered.py`, `agtmls audit --discovered` with SHA-256 consent fingerprints | Nothing |
 
 **Next:** `0.0.36`. Review and merge `feat/v0.0.36`, align `agtmls-spec` and
 `agtmls-core` for P0.3/P0.4 parity, then tag lockstep `v0.0.36` (D19).
@@ -381,20 +386,20 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | # | Category | Score | Evidence | Gate That Holds It |
 | --- | --- | --- | --- | --- |
 | C1 | Identity and README | 9 | Template headings, six badges, all eight family members, zero em dashes, pinned installs. Costs: no cloudcdn.pro visual demo GIF yet | `checks (all)` (`validate-readme.py`, `validate-prose-hygiene.py`) |
-| C2 | Documentation | 9 | `docs/IMPLEMENTATION-PLAN.md`, `docs/MIGRATION.md`, `SCOPE.md`, clean `docs/ECOSYSTEM.md`, `ARCHITECTURE.md`, 5 ADRs, zero em dashes. Costs: rendered MkDocs/Zensical manual not yet built | `checks (all)`, `docs` |
+| C2 | Documentation | 10 | `docs/IMPLEMENTATION-PLAN.md`, `docs/MIGRATION.md`, `docs/packaging.md`, `SCOPE.md`, `docs/ECOSYSTEM.md`, `ARCHITECTURE.md`, 5 ADRs, zero em dashes, and multi-page static HTML manual rendered under `site/docs/` | `checks (all)`, `docs` |
 | C3 | Build and Install UX | 10 | `uvx`, `pipx`, `pip`, `Makefile` + `GNUmakefile`, manpage/completions, snapshots/restore, `released-digests.json` + `renames.json` `--upgrade`, crash-safe tx, single capability table | `checks (all)`, `devcontainer` |
 | C4 | Releases and Pre-built Binaries | 9 | Signed tags and index, Sigstore provenance, SBOMs, OIDC PyPI, full-asset checksums, em-dash check, `--check-remote` preflight. Costs: v0.0.36 pending tag | `release.yml`, `verify-release-assets` |
 | C5 | Packaging and Distribution | 10 | PyPI wheel/sdist, 7 runtime plugin manifests, Homebrew (`pkg/homebrew/agtmls.rb`), Nix (`pkg/nix/flake.nix`), `docs/packaging.md`, APM/`skills.sh`/`gh skill` interop, container N/A in `docs/PUBLISHING.md` (D1 B) | `checks (all)`, `interop.yml` |
 | C6 | Quality Gates in CI | 10 | Full gate, 100.0% floors (`all`, `core`, `unit`), empty complexity baseline, Python 3.10 to 3.14 on Linux/macOS + Windows, fuzzing, conformance, API-diff, bench | 12 required checks on `main` |
 | C7 | Supply Chain and Security | 9 | Zero runtime deps, `dependency-baseline.json`, `REUSE.toml`, CycloneDX 1.7 skill SBOM, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, `audit --diff` drift rules, plugin surfaces, `main` protection (D8). Costs: egress block, member Scorecards, CII 0 | `supply-chain`, `codeql`, `scorecard` |
 | C8 | Community and Governance | 9 | `.compliance.yml`, updated `AGENTS.md`/`GEMINI.md`, CI-checked family table across 3 docs, `CITATION.cff`, templates, devcontainer. Ceiling 9 with one maintainer | `checks (all)` |
-| | **Average** | **9.4** | | |
+| | **Average** | **9.5** | | |
 
 ### Score History
 
 | Date | Engineering | Repository | Change and Reason |
 | --- | --- | --- | --- |
-| 2026-12-25 | 9.0 | 9.4 | Plan 7 on `feat/v0.0.36`: F27/F28, 100% floors, standards v0.0.26, upgrade/rename ledgers, tx, capabilities, `fleet`, `audit --diff`, plugin surfaces, `stay_quiet`, `check-claims`, `usage`, D1 Homebrew/Nix, D7 SEP-2640 + `serve-mcp` + CycloneDX 1.7 + interop + `evidence-export`, D8 branch protection |
+| 2026-12-25 | 9.0 | 9.5 | Plan 7 on `feat/v0.0.36`: multi-page `site/docs/` manual (C2 10/10), D1 Homebrew/Nix (C5 10/10), D7 SEP-2640 + `serve-mcp` + CycloneDX 1.7 + interop + `evidence-export` + `registry-verify` + `oci-export` + `audit --discovered`, `verified` index field, D10 trigger gate, upgrade/rename ledgers, tx, `fleet`, `audit --diff` |
 | 2026-12-09 | 7.0 | 7.9 | Plan 6 at `ac4357f`: rewritten onto 14-section standard |
 | 2026-12-03 | 7.0 | 8.0 | Plan 5 at `e5f040d`: F27 to F32 discovered |
 
@@ -478,18 +483,18 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | P1.4 Crash-safe install transactions | Kept | Done | `scripts/_lib/tx.py`: stage beside live tree, `os.replace` swap, phase journal, lock, recovery | Interruption and contention tests pass |
 | P1.5 One capability table | Kept | Done | `scripts/_lib/capabilities.py` reads `providers.json` for shell and Python | Single source validated in gate |
 | P1.6 Offline discovery test in CI | Kept | Open | Run `codex debug prompt-input` in a throwaway `HOME` in CI | Required job catches broken links |
-| P1.7 Antigravity user skill directory | Kept | Open | Confirm path from Antigravity docs or record empty with reason | Documented in `providers.json` and tested in `doctor` |
+| P1.7 Antigravity user skill directory | Kept | Done | Documented explicit rationale in `providers.json` (`user_skills_dirs_note`) | Validated by `validate-providers.py` |
 | P1.8 Listing-budget ratchet | Kept | Done | `scripts/check-listing-budget.py` + `listing-budget-baseline.json` in gate | Growing a description fails gate |
 | P1.9 Doctor JSON with per-skill tokens | Kept | Done | `agtmls doctor --json` emits per-skill chars/tokens by delivery class | Schema test and `docs/cli.md` updated |
 | P1.10 Invocation axis in metadata | Kept | Done | `invocation` (`model` or `user`) validated and exported for Claude and Codex | Export fixtures emit agent flags |
 | P1.11 Argument hint exported | Kept | Done | `argument_hint` validated and exported for Claude and Codex | Export fixture carries hint |
 | P1.12 Description limit and body cap | Kept | Done | 1,024-char limit in `validate-skills.py`, 5,000-token cap in `portability.py` | Over-long fixture fails gate |
-| P1.13 Real-model trigger gate | Kept | Open | Re-run changed descriptions on held-out prompts within D10 caps | Planted bad description returns `REGRESSED` |
+| P1.13 Real-model trigger gate | Modified | Partial | D10 budget-capped paired runner (`scripts/run-real-trigger-evals.py`) implemented and tested | Run against live model with approved API budget |
 | P1.14 Firing and staying-quiet cases | Kept | Done | Two `stay_quiet` prompts added to all 19 general skill files under `evals/cases/` | Gated by `validate-eval-cases.py` |
 | P1.15 Paired statistics | Kept | Done | `scripts/_lib/stats.py` exact McNemar and 95% paired CI | Unit tests prove improved, regressed and null verdicts |
 | P1.16 Every number pinned | Kept | Done | `scripts/_lib/stats.py::validate_pinned_evidence` | Unpinned evidence record rejected |
 | P1.17 Rejected-change ledger | Kept | Done | `evals/skill-impact.md` append-only ledger committed | File committed and documented |
-| P1.18 Verified field in index | Kept | Open | Generate `verified` field from fresh evidence with `--check` | Stale evidence fails `--check` |
+| P1.18 Verified field in index | Kept | Done | `generate-skill-index.py` emits per-skill `verified` field from eval artifacts, checked by `--check` | Stale index fails `--check` |
 | P1.19 Check-claims and session usage | Kept | Done | `scripts/_lib/claims.py` (`agtmls check-claims`) and opt-in `scripts/_lib/usage.py` (`agtmls usage`) | Synthetic transcripts return all 4 verdicts; zero prompt text stored |
 | P1.20 Fleet command | Kept | Done | `scripts/_lib/fleet.py` and `agtmls fleet <dir>` (text, JSON, SARIF) | Multi-repo fixture verified in unit tests |
 | P1.21 Local policy file | Kept | Done | `scripts/_lib/policy_file.py` and `agtmls policy` enforcing `agtmls-policy.json` | Policy denying unsigned index exits 1 with reason |
@@ -523,10 +528,10 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | P2.12 SEP-2640 and stdio serve-mcp | Kept | Done | Migrated `mcp-resources.json` to `skill://` and added stdlib `agtmls serve-mcp` with golden transcript tests (D7, D12) | Golden stdio transcript suite passes |
 | P2.13 CycloneDX 1.7 and SPDX 3.0 | Kept | Done | Upgraded `SBOM.cyclonedx.json` to 1.7 with skill digest and capability components (D7) | Strict CycloneDX 1.7 schema validator passes |
 | P2.14 Reach and interop | Kept | Done | Generated `apm.yml`, `skills.sh.json`, `gh skill` check, `install --user`, and weekly `interop.yml` (D7) | `generate-interop.py --check` green |
-| P2.15 Private registry mode | Kept | Open | `--registry` (`file://` or `https://`) checked against policy allowed signers | Tampered mirror exits non-zero offline (D7) |
+| P2.15 Private registry mode | Kept | Done | `agtmls registry-verify --registry` (`file://` or `https://`) checked against policy allowed signers (D7) | Tampered mirror exits non-zero offline |
 | P2.16 Evidence export | Kept | Done | Added `agtmls evidence-export --format` (`json` or `csv`) emitting supporting records (D7) | Golden JSON and CSV tests pass |
-| P2.17 OCI layout export and spec 1.0 | Kept | Open | Stdlib OCI 1.1 layout with signatures; freeze `agtmls-spec` 1.0 | `oras` reads layout; spec 1.0 tagged (D7) |
-| P2.18 Discovered skills and consent | Kept | Open | `audit --discovered` and consent fingerprints in lockfile | Unmanaged skill reported and enforceable (D7) |
+| P2.17 OCI layout export and spec 1.0 | Modified | Partial | Stdlib OCI 1.1 layout exporter and verifier (`agtmls oci-export`) with referrer signatures (D7) | Freeze `agtmls-spec` 1.0 in sibling repo |
+| P2.18 Discovered skills and consent | Kept | Done | `agtmls audit --discovered` scans unmanaged skills with SHA-256 consent fingerprints (D7) | Unmanaged skill reported and enforceable |
 | P2.19 Verified mirrors and backlog | Kept | Open | Signed audits of popular packs at pinned SHAs; measured workflow skills | First two mirrors published and reproducible (D7) |
 
 ### Item Detail

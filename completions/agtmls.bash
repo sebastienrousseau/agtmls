@@ -6,7 +6,7 @@ _agtmls_completions() {
     local cur prev words cword
     _init_completion || return
 
-    local subcommands="audit bench bump-version check check-claims diff docs-site doctor evidence evidence-export evolve export fleet import-skill index install interop list mcp-resources next-version optimize pack packaging plugin-manifests policy profiles propose-skill provenance provider-install providers release-check release-dry-run release-pack restore sbom scaffold-skill search serve-mcp show stats status uninstall usage verify verify-release-assets"
+    local subcommands="audit bench bump-version check check-claims diff docs-site doctor evidence evidence-export evolve export fleet import-skill index install interop list mcp-resources next-version oci-export optimize pack packaging plugin-manifests policy profiles propose-skill provenance provider-install providers registry-verify release-check release-dry-run release-pack restore sbom scaffold-skill search serve-mcp show stats status uninstall usage verify verify-release-assets"
 
     if [[ $cword -eq 1 ]]; then
         COMPREPLY=( $(compgen -W "${subcommands}" -- "$cur") )

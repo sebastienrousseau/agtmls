@@ -1854,7 +1854,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "017f4233aecd05bdc180690317c4e83036a8ddc215cdedafcb11be9f75af075e"
+          "content": "caa93e8acd9495916069ecb2b4e2bd590d0d5a02074d6e2ec267ca54a05ee2e5"
         }
       ],
       "name": "index.json",
@@ -2349,7 +2349,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "950700658d0f14b45fb34f9ba5bc3440eb2c06175ffb83919d20ccddcc71f72a"
+          "content": "519473cec571356488420a22be6b44d71e3a5535d3e900014921609a7ab42d13"
         }
       ],
       "name": "providers.json",
@@ -2514,7 +2514,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d9424e47a2c069e0bcaae89295ff7fdbb6ceb20d9e17f0206b118acd2164d0c2"
+          "content": "4eb8e24cf65ff8b27e5b5f1401b52b4331cc1d30d1cf96ae0c40f79a69711c64"
         }
       ],
       "name": "scripts/_lib/cli_args.py",
@@ -2525,7 +2525,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4eb29d1970fdf5897cda7f84974ef09c96766cfd9d44e007c445c18035d6fd05"
+          "content": "a79917c9ad30dcbd015336415acbc305ca44da201617d9675a4273575f5378f0"
         }
       ],
       "name": "scripts/_lib/cli_parser.py",
@@ -2584,6 +2584,28 @@
         }
       ],
       "name": "scripts/_lib/digest.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/discovered.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c69d44d0aaf54eeadc0c8af516e7ae0f8e400df47dcb06a15dfc22283517ecd8"
+        }
+      ],
+      "name": "scripts/_lib/discovered.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/docs_render.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4aa3220c10095f661deb2c78a7fa3f873c1bd5b9025836a23f48b7083ee053e9"
+        }
+      ],
+      "name": "scripts/_lib/docs_render.py",
       "type": "file"
     },
     {
@@ -2741,6 +2763,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/_lib/oci_layout.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "138fe3c84fc0ab5d3e01eb7dfefcb16cf5479edd85444a1b2f41f07055f3cd20"
+        }
+      ],
+      "name": "scripts/_lib/oci_layout.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/_lib/policy.py",
       "hashes": [
         {
@@ -2782,6 +2815,17 @@
         }
       ],
       "name": "scripts/_lib/posture.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/private_registry.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f5d329de7d6f8b16c0c192669262b499356f880932c32c457021d684e4ba9e0d"
+        }
+      ],
+      "name": "scripts/_lib/private_registry.py",
       "type": "file"
     },
     {
@@ -2903,6 +2947,17 @@
         }
       ],
       "name": "scripts/_lib/stats.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/trigger_gate.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "561e49d97ab8008fb2b80cd73659b6aff443c1392c5200a44db9e9cfad3b95a9"
+        }
+      ],
+      "name": "scripts/_lib/trigger_gate.py",
       "type": "file"
     },
     {
@@ -3031,7 +3086,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ad9ce9ba3f381c05f367164a2f26313bf271cb45d8c8139da8ba6539f3b0e9eb"
+          "content": "81e9dd834756f495f53f358df46cc8b8a5ec989351e5de44574b23acc5ad9efe"
         }
       ],
       "name": "scripts/agtmls.py",
@@ -3053,7 +3108,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "faf51d17fb32ed0a978af65d1d15e7ecab9c23dc554d37981836e0d05344bcf7"
+          "content": "f4664a4f78dca115087c0e957ccf9a5ff90c6b4f35bc5f2b89f823c33d436387"
         }
       ],
       "name": "scripts/audit-skill.py",
@@ -3181,6 +3236,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "scripts/export-oci.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6d037d5e5b20e2ac8cad07c6484ab0e59b0d7a02ebe647889dcdb792708ec7c8"
+        }
+      ],
+      "name": "scripts/export-oci.py",
+      "type": "file"
+    },
+    {
       "bom-ref": "scripts/export-registry.py",
       "hashes": [
         {
@@ -3251,7 +3317,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f8302478b076a932cb9c40cde3cd67cdd029a986b7786b4e2ef18972032b4b57"
+          "content": "7f9c3f62c961104a13a2962dd58bcead9a984f38e84328db80d09cefe5de0a1e"
         }
       ],
       "name": "scripts/generate-docs-site.py",
@@ -3350,7 +3416,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e1851c6b0adfb6399ea17a7c320bfdbb6f0cb70e8c110b150cc626fd1ae9284d"
+          "content": "c1318c18fe074f60dc281b32aa5f403496794c53ad8192970ba2d3106859420a"
         }
       ],
       "name": "scripts/generate-skill-index.py",
@@ -3585,6 +3651,17 @@
         }
       ],
       "name": "scripts/run-foreign-acceptance.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/run-real-trigger-evals.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba6bbfb3e3e3a93630b5f67157f5182b1981a0ae183a8d0b71f26854472d4b38"
+        }
+      ],
+      "name": "scripts/run-real-trigger-evals.py",
       "type": "file"
     },
     {
@@ -3944,7 +4021,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a31e8431c701f0de9e491e18471c7ccdcb49f04699825de0d1a41ea1d9f8c34b"
+          "content": "c01e05dd09fa5121384a0bc640a7502468e82088445df5e1aba89379445bf39a"
         }
       ],
       "name": "scripts/validate-cli-surface.py",
@@ -3988,7 +4065,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "90a57a8b6dfd288db9865195dabefc26163ab0dabc985e99a4f92bc0bb4ca850"
+          "content": "a3edc92297eb760cd6ddb7d190da61f5416700802f83d6f926157f52850bc6be"
         }
       ],
       "name": "scripts/validate-docs-site.py",
@@ -4300,6 +4377,17 @@
         }
       ],
       "name": "scripts/validate-version-policy.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/verify-registry.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a761df31927485accc1bc5104f74ef5272cc10aa30009681faf42daf0f7d113f"
+        }
+      ],
+      "name": "scripts/verify-registry.py",
       "type": "file"
     },
     {
@@ -6928,7 +7016,7 @@
       "type": "application",
       "version": "0.0.35"
     },
-    "timestamp": "2026-12-25T23:42:46Z",
+    "timestamp": "2026-12-26T00:01:23Z",
     "tools": {
       "components": [
         {
