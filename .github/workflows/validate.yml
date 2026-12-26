@@ -258,13 +258,65 @@ jobs:
         # leg of the matrix.
         run: python3 scripts/agtmls-doctor.py --skip-gate
 
+  codex-discovery:
+    # Plan P1.6: verify an installed Codex workspace is actually discovered by
+    # OpenAI Codex offline in a throwaway HOME (catches broken symlinks/paths).
+    name: codex offline discovery
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Download SHA-256-verified Codex CLI
+        env:
+          CODEX_URL: https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-unknown-linux-musl.tar.gz
+          CODEX_SHA256: 5e71d014a798f154f0bf569f7b3b580b6506ddc3981fadbe8c7947c9bb8ea008
+        run: |
+          mkdir -p "$RUNNER_TEMP/codex"
+          curl -fsSL "$CODEX_URL" -o "$RUNNER_TEMP/codex/codex.tar.gz"
+          echo "$CODEX_SHA256  $RUNNER_TEMP/codex/codex.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/codex/codex.tar.gz" -C "$RUNNER_TEMP/codex"
+          BIN="$(find "$RUNNER_TEMP/codex" -maxdepth 2 -type f -name 'codex*' ! -name '*.tar.gz' | head -n 1)"
+          chmod +x "$BIN"
+          mv "$BIN" "$RUNNER_TEMP/codex/codex"
+      - name: Install into throwaway HOME and verify codex debug prompt-input
+        run: |
+          TMP="$(mktemp -d)"
+          mkdir -p "$TMP/home/.codex" "$TMP/repo"
+          git -C "$TMP/repo" init -q
+          python3 scripts/agtmls.py install python codex --target "$TMP/repo" --copy
+          OUT="$(cd "$TMP/repo" && HOME="$TMP/home" CODEX_HOME="$TMP/home/.codex" "$RUNNER_TEMP/codex/codex" debug prompt-input "hello")"
+          python3 - "$TMP/repo/.agtmls/manifest.json" "$OUT" <<'PY'
+          import json, sys
+          manifest = json.loads(open(sys.argv[1], encoding="utf-8").read())
+          prompt_json = sys.argv[2]
+          assert "AGENTS.md" in prompt_json, "AGENTS.md missing from codex prompt-input"
+          skills = sorted(manifest.get("skills", {}).keys())
+          assert len(skills) >= 15, f"expected >= 15 installed skills, got {len(skills)}"
+          missing = [s for s in skills if s not in prompt_json]
+          assert not missing, f"codex did not discover installed skills: {missing}"
+          print(f"OK: codex debug prompt-input discovered AGENTS.md and all {len(skills)} installed skills offline")
+          PY
+
   checks-all:
     # Branch protection requires this check by name. It stands for every
     # leg of the checks matrix, so adding or dropping a version never
     # renames a required check.
     name: checks (all)
     if: always()
-    needs: checks
+    needs: [checks, codex-discovery]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
@@ -277,7 +329,8 @@ jobs:
       - name: Every leg of the matrix passed
         env:
           RESULT: ${{ needs.checks.result }}
-        run: test "$RESULT" = success
+          DISCOVERY_RESULT: ${{ needs.codex-discovery.result }}
+        run: test "$RESULT" = success && test "$DISCOVERY_RESULT" = success
 
   # Branch protection requires a status check literally named
   # "validate-skills". Matrix legs report as "checks (os, version)", which
