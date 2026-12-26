@@ -3,13 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scope and Non-Goals - AgtMLS Manual</title>
+<title>AgtMLS Scope &amp; Non-Goals: Registry Design Limits</title>
+<meta name="description" content="Clear boundaries of what AgtMLS owns as a stdlib-only, content-addressed agent skills registry and which runtime concerns stay explicitly out of scope.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Sebastien Rousseau">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.svg">
+<link rel="apple-touch-icon" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<link rel="canonical" href="https://sebastienrousseau.com/agtmls/docs/scope.html">
+<link rel="alternate" hreflang="en" href="https://sebastienrousseau.com/agtmls/docs/scope.html">
+<link rel="alternate" hreflang="x-default" href="https://sebastienrousseau.com/agtmls/docs/scope.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AgtMLS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AgtMLS Scope &amp; Non-Goals: Registry Design Limits">
+<meta property="og:description" content="Clear boundaries of what AgtMLS owns as a stdlib-only, content-addressed agent skills registry and which runtime concerns stay explicitly out of scope.">
+<meta property="og:url" content="https://sebastienrousseau.com/agtmls/docs/scope.html">
+<meta property="og:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AgtMLS Scope &amp; Non-Goals: Registry Design Limits">
+<meta name="twitter:description" content="Clear boundaries of what AgtMLS owns as a stdlib-only, content-addressed agent skills registry and which runtime concerns stay explicitly out of scope.">
+<meta name="twitter:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta name="twitter:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AgtMLS Scope & Non-Goals: Registry Design Limits","description":"Clear boundaries of what AgtMLS owns as a stdlib-only, content-addressed agent skills registry and which runtime concerns stay explicitly out of scope.","url":"https://sebastienrousseau.com/agtmls/docs/scope.html","mainEntityOfPage":"https://sebastienrousseau.com/agtmls/docs/scope.html","image":"https://cloudcdn.pro/agtmls/v1/logos/agtmls.png","inLanguage":"en","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"Sebastien Rousseau","url":"https://sebastienrousseau.com/"},"isPartOf":{"@type":"WebSite","name":"AgtMLS","url":"https://sebastienrousseau.com/agtmls/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgtMLS Registry Catalog","item":"https://sebastienrousseau.com/agtmls/"},{"@type":"ListItem","position":2,"name":"Scope and Non-Goals","item":"https://sebastienrousseau.com/agtmls/docs/scope.html"}]}]}</script>
 <style>
 body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.6; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { position: static; display: inline-block; padding: 8px 12px; background: #0f172a; color: #ffffff; }
 header, main, footer { max-width: 1020px; margin: 0 auto; padding: 20px 24px; }
 header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
 header > div { max-width: 1020px; margin: 0 auto; }
+a { color: #0b4f8a; }
 nav { font-size: 0.92em; margin-top: 8px; }
+nav a[aria-current="page"] { font-weight: 700; color: #0f172a; text-decoration: none; }
 table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #ffffff; border: 1px solid #d9dee5; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
 th { background: #eef2f6; }
@@ -19,17 +49,19 @@ figure.diagram img { display: block; width: 100%; height: auto; }
 figure.diagram figcaption { padding: 8px 14px; font-size: 0.86em; font-weight: 600; color: #334155; background: #f8fafc; border-top: 1px solid #e2e8f0; }
 pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+footer { color: #334155; font-size: 0.92em; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <header><div>
-<a href="../index.html">AgtMLS Registry Catalog</a>
-<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+<a href="../">AgtMLS Registry Catalog</a>
+<nav aria-label="Manual navigation"><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html" aria-current="page">Scope and Non-Goals</a></nav>
 </div></header>
-<main data-page="scope">
-<h1>Scope and Non-Goals</h1>
-<p>What AgtMLS builds, what it deliberately excludes, and why. Decisions recorded here match [<code>docs/IMPLEMENTATION-PLAN.md</code>](docs/IMPLEMENTATION-PLAN.md) section 9.</p>
-<h2>In scope</h2>
+<main id="content" data-page="scope">
+<h1 id="scope-and-non-goals">Scope and Non-Goals</h1>
+<p>What AgtMLS builds, what it deliberately excludes, and why. Decisions recorded here match <a href="implementation-plan.html"><code>docs/IMPLEMENTATION-PLAN.md</code></a> section 9.</p>
+<h2 id="in-scope">In scope</h2>
 <ul><li>Content-addressed skill registry with per-skill SHA-256 digests, signed</li></ul>
 <p><code>index.json</code> (<code>ALLOWED_SIGNERS</code>), per-skill in-toto attestations, and a signed advisory feed.</p>
 <ul><li>Stdlib-only, offline, deterministic Python CLI (<code>agtmls</code>) with zero runtime</li></ul>
@@ -40,7 +72,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <p>lockfile verification (<code>agtmls verify</code>), and always-loaded listing budgets.</p>
 <ul><li>Reproducible release artifacts, SPDX 2.3 and CycloneDX 1.6 SBOMs, Sigstore</li></ul>
 <p>build provenance, and PEP 740 PyPI attestations.</p>
-<h2>Deliberately out of scope</h2>
+<h2 id="deliberately-out-of-scope">Deliberately out of scope</h2>
 <ul><li><strong>General multi-target installer competing with APM or <code>gh skill</code></strong>:</li></ul>
 <p>interoperate with those installers rather than competing on agent count.</p>
 <ul><li><strong>Public skill directory or leaderboard</strong>: <code>skills.sh</code> owns discovery; AgtMLS</li></ul>
@@ -54,7 +86,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <ul><li>**Telemetry on by default, promo feeds, auto-updates, sponsored content, or</li></ul>
 <p>presets disabling user approvals**.</p>
 <ul><li><strong>Unverified claims</strong>: never claim &quot;AIBOM&quot;, &quot;regulatory compliance&quot;, or</li></ul>
-<p>unbounded malware detection. Emit supporting evidence and state heuristic limits clearly in [<code>SECURITY.md</code>](SECURITY.md).</p>
+<p>unbounded malware detection. Emit supporting evidence and state heuristic limits clearly in <a href="security.html"><code>SECURITY.md</code></a>.</p>
 <ul><li><strong>Workflow YAML parser for CI rules</strong>: <code>AGT-CI-001</code> through <code>AGT-CI-005</code></li></ul>
 <p>remain deterministic data patterns (decision D17).</p>
 </main>

@@ -411,15 +411,26 @@ class ShellSyntaxValidatorTests(SliceFixture):
 
 
 class DocsSiteValidatorTests(SliceFixture):
-    """The published catalog page: complete, and free of script.
+    """The published catalog page: complete, SEO-valid, and free of executable script.
 
     The page is served as a static file; an inline script in it would be
     code running on the project's domain that no review looked for.
     """
 
     SCRIPT = "validate-docs-site.py"
-    PATHS = ("site/index.html",)
+    PATHS = ("site/index.html", "site/robots.txt", "site/llms.txt", "site/404.html")
     PAGE = "site/index.html"
+
+    @classmethod
+    def populate(cls) -> None:
+        # Match the slice (index only, no manual docs copied into the fixture).
+        cls.fixture.joinpath("site/sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            "  <url><loc>https://sebastienrousseau.com/agtmls/</loc></url>\n"
+            "</urlset>\n",
+            encoding="utf-8",
+        )
 
     def test_the_generated_page_passes(self) -> None:
         self.assertIn("OK: docs site valid", self.assert_clean())
@@ -429,7 +440,7 @@ class DocsSiteValidatorTests(SliceFixture):
         self.assert_catches("site/index.html missing", count=1)
 
     def test_each_required_section_is_checked(self) -> None:
-        for needle in ("AgtMLS Registry Catalog", "Quality", "Export Targets",
+        for needle in ("Documentation Manual", "Quality", "Export Targets",
                        "cross-language-port", "providers.json"):
             with self.subTest(needle=needle):
                 self.replace(self.PAGE, needle, "")
@@ -439,6 +450,53 @@ class DocsSiteValidatorTests(SliceFixture):
     def test_an_inline_script_is_caught_whatever_its_case(self) -> None:
         self.replace(self.PAGE, "</body>", "<SCRIPT>alert(1)</SCRIPT></body>")
         self.assert_catches("must remain static without inline scripts", count=1)
+
+    def test_malformed_json_ld_and_unclosed_script_are_caught(self) -> None:
+        self.replace(self.PAGE, "</body>", '<script type="application/ld+json">{bad</script></body>')
+        self.assert_catches("must remain static without inline scripts", count=1)
+        self.doCleanups()
+        self.replace(self.PAGE, "</body>", "<script>unclosed</body>")
+        self.assert_catches("must remain static without inline scripts", count=1)
+
+    def test_seo_tag_and_aux_file_regressions_are_caught(self) -> None:
+        self.replace(self.PAGE, '<link rel="icon"', '<link rel="shortcut"')
+        self.assert_catches('site/index.html missing \'<link rel="icon"\'', count=1)
+        self.doCleanups()
+        self.replace(self.PAGE, "<h1>AgtMLS Registry Catalog</h1>", "<h2>AgtMLS Registry Catalog</h2>")
+        self.assert_catches("site/index.html must have exactly one <h1>", count=1)
+        self.doCleanups()
+        self.replace(self.PAGE, "</body>", '<a href="index.html">bad</a></body>')
+        self.assert_catches("site/index.html links to index.html instead of directory URL", count=1)
+        self.doCleanups()
+        self.replace(self.PAGE, "</body>", '<img src="https://cloudcdn.pro/x.svg" alt="ok"></body>')
+        self.assert_catches("site/index.html image missing width attribute", "site/index.html image missing height attribute", count=2)
+        self.doCleanups()
+        self.replace(self.PAGE, "</body>", '<img src="https://cloudcdn.pro/x.svg" width="10" height="10"></body>')
+        self.assert_catches("site/index.html image missing alt attribute", count=1)
+        self.doCleanups()
+        self.replace(self.PAGE, "</body>", "<p>[raw](file.md)</p></body>")
+        self.assert_catches("site/index.html contains unconverted Markdown link", count=1)
+        self.doCleanups()
+        self.overwrite("site/sitemap.xml", "<broken")
+        self.assert_catches("site/sitemap.xml invalid XML", count=1)
+        self.doCleanups()
+        self.overwrite("site/sitemap.xml", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>')
+        self.assert_catches("site/sitemap.xml URLs do not match canonical site pages", count=1)
+        self.doCleanups()
+        self.remove("site/sitemap.xml")
+        self.assert_catches("site/sitemap.xml missing", count=1)
+        self.doCleanups()
+        self.remove("site/404.html")
+        self.assert_catches("site/404.html missing", count=1)
+        self.doCleanups()
+        self.overwrite("site/404.html", "<html><body>404</body></html>")
+        self.assert_catches("site/404.html missing noindex robots tag", "site/404.html missing author attribution", count=2)
+        self.doCleanups()
+        self.remove("site/robots.txt")
+        self.assert_catches("site/robots.txt missing or missing sitemap directive", count=1)
+        self.doCleanups()
+        self.remove("site/llms.txt")
+        self.assert_catches("site/llms.txt missing or missing canonical home URL", count=1)
 
 
 class IgnorePolicyValidatorTests(SliceFixture):

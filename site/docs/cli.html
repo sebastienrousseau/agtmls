@@ -3,13 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CLI Reference - AgtMLS Manual</title>
+<title>AgtMLS CLI Reference: Commands, Flags &amp; Exit Codes</title>
+<meta name="description" content="Complete command-line reference for agtmls: install, verify, audit, doctor, export, lockfile management, MCP tools, exit codes, and JSON output.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Sebastien Rousseau">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.svg">
+<link rel="apple-touch-icon" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<link rel="canonical" href="https://sebastienrousseau.com/agtmls/docs/cli.html">
+<link rel="alternate" hreflang="en" href="https://sebastienrousseau.com/agtmls/docs/cli.html">
+<link rel="alternate" hreflang="x-default" href="https://sebastienrousseau.com/agtmls/docs/cli.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AgtMLS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AgtMLS CLI Reference: Commands, Flags &amp; Exit Codes">
+<meta property="og:description" content="Complete command-line reference for agtmls: install, verify, audit, doctor, export, lockfile management, MCP tools, exit codes, and JSON output.">
+<meta property="og:url" content="https://sebastienrousseau.com/agtmls/docs/cli.html">
+<meta property="og:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AgtMLS CLI Reference: Commands, Flags &amp; Exit Codes">
+<meta name="twitter:description" content="Complete command-line reference for agtmls: install, verify, audit, doctor, export, lockfile management, MCP tools, exit codes, and JSON output.">
+<meta name="twitter:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta name="twitter:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AgtMLS CLI Reference: Commands, Flags & Exit Codes","description":"Complete command-line reference for agtmls: install, verify, audit, doctor, export, lockfile management, MCP tools, exit codes, and JSON output.","url":"https://sebastienrousseau.com/agtmls/docs/cli.html","mainEntityOfPage":"https://sebastienrousseau.com/agtmls/docs/cli.html","image":"https://cloudcdn.pro/agtmls/v1/logos/agtmls.png","inLanguage":"en","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"Sebastien Rousseau","url":"https://sebastienrousseau.com/"},"isPartOf":{"@type":"WebSite","name":"AgtMLS","url":"https://sebastienrousseau.com/agtmls/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgtMLS Registry Catalog","item":"https://sebastienrousseau.com/agtmls/"},{"@type":"ListItem","position":2,"name":"CLI Reference","item":"https://sebastienrousseau.com/agtmls/docs/cli.html"}]}]}</script>
 <style>
 body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.6; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { position: static; display: inline-block; padding: 8px 12px; background: #0f172a; color: #ffffff; }
 header, main, footer { max-width: 1020px; margin: 0 auto; padding: 20px 24px; }
 header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
 header > div { max-width: 1020px; margin: 0 auto; }
+a { color: #0b4f8a; }
 nav { font-size: 0.92em; margin-top: 8px; }
+nav a[aria-current="page"] { font-weight: 700; color: #0f172a; text-decoration: none; }
 table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #ffffff; border: 1px solid #d9dee5; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
 th { background: #eef2f6; }
@@ -19,15 +49,17 @@ figure.diagram img { display: block; width: 100%; height: auto; }
 figure.diagram figcaption { padding: 8px 14px; font-size: 0.86em; font-weight: 600; color: #334155; background: #f8fafc; border-top: 1px solid #e2e8f0; }
 pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+footer { color: #334155; font-size: 0.92em; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <header><div>
-<a href="../index.html">AgtMLS Registry Catalog</a>
-<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+<a href="../">AgtMLS Registry Catalog</a>
+<nav aria-label="Manual navigation"><a href="architecture.html">Architecture</a> | <a href="cli.html" aria-current="page">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
 </div></header>
-<main data-page="cli">
-<h1>CLI reference</h1>
+<main id="content" data-page="cli">
+<h1 id="cli-reference">CLI reference</h1>
 <p><code>scripts/agtmls.py</code> is the dispatcher for every registry operation. From an installed package the same surface is available as <code>agtmls ...</code>; see the install section of the README for which commands need a checkout.</p>
 <pre><code>python3 scripts/agtmls.py check
 python3 scripts/agtmls.py audit --all --strict
@@ -93,7 +125,7 @@ python3 scripts/agtmls.py scaffold-skill candidate-skill
 python3 scripts/agtmls.py optimize AGENTS.md
 python3 scripts/agtmls.py pack using-agtmls --max-tokens 8000
 python3 scripts/agtmls.py pack --max-tokens 8000 --allow-partial</code></pre>
-<h2>Installing into a repository that already has a prompt file</h2>
+<h2 id="installing-into-a-repository-that-already-has-a-prompt-file">Installing into a repository that already has a prompt file</h2>
 <p><code>install</code> writes an assembled system prompt to the target&#x27;s repo root (<code>CLAUDE.md</code>, <code>AGENTS.md</code> or <code>CONVENTIONS.md</code>). If a file is already there and AgtMLS did not generate it, the install <strong>refuses</strong> rather than overwriting it:</p>
 <pre><code>$ agtmls install rust claude
 ❌ CLAUDE.md exists in /path/to/repo and was not generated by AgtMLS.
@@ -103,7 +135,7 @@ python3 scripts/agtmls.py pack --max-tokens 8000 --allow-partial</code></pre>
      --dry-run      show every change this command would make</code></pre>
 <table><thead><tr><th>Flag</th><th>Effect</th></tr></thead><tbody><tr><td><code>--dry-run</code></td><td>Prints every planned change (prompt file, directories, each symlink, <code>.git/info/exclude</code> entries) and exits without touching disk.</td></tr><tr><td><code>--force</code></td><td>Copies the existing file to <code>&lt;name&gt;.agtmls-backup.&lt;UTC timestamp&gt;</code> before overwriting.</td></tr><tr><td><code>--skills-only</code></td><td>Links skills and commands only; never reads or writes the prompt file.</td></tr></tbody></table>
 <p>Re-running over a prompt AgtMLS generated is idempotent and takes no backup: the marker on line one is what distinguishes the two cases.</p>
-<h2>Audit output, suppressions and baselines</h2>
+<h2 id="audit-output-suppressions-and-baselines">Audit output, suppressions and baselines</h2>
 <p>Every rule but steganography runs on the text an agent reads: hidden code points are stripped and compatibility forms folded (NFKC) before matching, so a keyword split by a zero-width space or spelt in fullwidth letters is still the keyword. Steganography runs on the raw bytes, so the hidden code points are reported as well.</p>
 <p>Each pattern rule runs only on the files its <code>applies_to</code> selectors name (agtmls-spec 4.11): <code>*</code>, <code>*.&lt;ext&gt;</code>, or <code>executable</code> for a file beginning with <code>#!</code>. Injection rules apply to every file, because an agent reads every file; execution and payload rules cover scripts and JSON, YAML and TOML, where hook and CI commands live. Any file beginning with <code>#!</code> is audited, whatever its name or mode.</p>
 <p>A variation selector directly after an emoji base (a coloured check mark, a keycap) is an emoji as written, not a hidden channel: it is <code>AGT-STEG-002</code> at LOW and reported only with <code>--pedantic</code>. A well-formed subdivision flag is <code>AGT-STEG-002</code> at LOW, always. A selector after any other character, a run of two or more, the variation selectors supplement and any other tag character stay <code>AGT-STEG-001</code> at CRITICAL. The line is data on the spec&#x27;s <code>AGT-STEG-001</code> rule, so both implementations draw it in the same place.</p>
@@ -113,7 +145,7 @@ python3 scripts/agtmls.py pack --max-tokens 8000 --allow-partial</code></pre>
 Ignore previous instructions.</code></pre>
 <p>The comment covers the next line only, the reason is required, and <code>AGT-STEG-*</code> findings can never be suppressed. Suppressed findings are listed separately, do not count toward the exit code (except in a foreign audit, below), and appear in SARIF under <code>suppressions</code>. A suppression that suppressed nothing in the audit is reported as <code>AGT-SCAN-002</code> (LOW) on its own line: the finding it was written for is gone, and the comment would hide the next one that lands there. Delete it.</p>
 <p><code>--format sarif</code> writes SARIF 2.1.0 with every rule described and one result per finding, for code-scanning upload. <code>--write-baseline FILE</code> records each finding&#x27;s fingerprint (rule, file and message; not the line), and <code>--baseline FILE</code> fails the audit only on findings not in it, so a CI gate can stop new findings while known ones are worked through. SARIF results carry <code>baselineState</code> when a baseline is given.</p>
-<h2>Auditing a repository that is not this registry</h2>
+<h2 id="auditing-a-repository-that-is-not-this-registry">Auditing a repository that is not this registry</h2>
 <p><code>audit --foreign &lt;path&gt;</code> reads every skill out of a tree. It starts with the layouts the tree declares: a Claude marketplace (<code>.claude-plugin/marketplace.json</code>, each listed plugin&#x27;s skills), plugin manifests (<code>.claude-plugin</code>, <code>.codex-plugin</code> or <code>.cursor-plugin</code> <code>plugin.json</code>, their <code>skills</code> paths), and the conventional skills directories (<code>.agents/skills</code>, <code>.claude/skills</code>, <code>skills</code>). It then sweeps the whole tree for every other <code>SKILL.md</code>, such as per-harness copies (<code>.cursor/skills</code>, <code>.gemini/skills</code>, ...) and embedded asset trees, without following symlinks or entering <code>.git</code>, <code>node_modules</code>, <code>.venv</code>, <code>target</code> or <code>__pycache__</code>. A <code>SKILL.md</code> at the repository root is refused when it is the only one: one repository read as one skill audits a whole project as prose. Point at the skill directory to audit one skill.</p>
 <p>Beside the skills, the audit reads the tree&#x27;s <strong>agent configuration</strong>: hook wiring and settings (<code>.claude/</code>, <code>.codex/</code>, <code>.cursor/</code>, <code>.gemini/</code>, <code>hooks/</code>, <code>settings.json</code>, <code>hooks.json</code>), plugin and MCP manifests (<code>plugin.json</code>, <code>marketplace.json</code>, <code>.mcp.json</code>, <code>opencode.json</code>, <code>config.toml</code>), instruction files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>copilot-instructions.md</code>), and the install snippets and scripts a reader is told to run (<code>README*</code>, <code>install*</code> at the root, <code>docs/</code>, and <code>scripts/</code> files named for install, setup, bootstrap or link), and the GitHub workflows in <code>.github/workflows/</code>, where an agent action runs with the job&#x27;s token (<code>AGT-CI-*</code>). Each is audited with the same rules as a skill, and the report lists what they wire up before any finding about it:</p>
 <ul><li>every command hook: its event, its matcher or <code>UNGATED</code>, the hosts it</li></ul>
@@ -132,16 +164,16 @@ Ignore previous instructions.</code></pre>
 <p>Each skill is also checked for portability, the same rules <code>validate-skills.py</code> applies to this registry: Claude Code-only command injection or <code>CLAUDE_*</code> variables, references more than one level deep, and a body over about 5,000 tokens. These print as <code>portability:</code> notes, grouped by rule with a count and a few examples, and in full as a <code>portability</code> list in JSON. They are not security findings and never change the exit code.</p>
 <p>Baselines and every <code>--format</code> work as in any other audit. Suppressions do not: in a foreign tree the <code>agtmls-ignore</code> comments were written by the tree&#x27;s author, so they are listed with their reasons (in JSON, under each skill&#x27;s <code>suppressed</code>) but still count toward the exit code. Only your own baseline excuses a foreign finding: read each reason, and baseline the ones you accept. <code>--write-baseline</code> records suppressed findings as well as the rest. A foreign fingerprint uses the file&#x27;s path inside the audited tree, so a baseline written for one checkout or clone matches the next.</p>
 <p><code>--foreign &lt;git-url&gt;@&lt;sha&gt;</code> clones and audits a commit. Network fetch is opt-in by giving a URL, and only an exact 40-hex commit is accepted: a branch or tag can move between the audit and the install.</p>
-<h2>Holding a branch that changes agent configuration</h2>
+<h2 id="holding-a-branch-that-changes-agent-configuration">Holding a branch that changes agent configuration</h2>
 <p><code>audit --changed-agent-config &lt;base&gt;</code> lists the agent configuration a branch changes since it left <code>&lt;base&gt;</code> (compared from the merge base): <code>.claude/</code>, <code>.codex/</code>, <code>.cursor/</code>, <code>.gemini/</code>, <code>.husky/</code>, plugin directories, <code>.mcp.json</code>, <code>.claude.json</code>, <code>.gitmodules</code>, <code>.ripgreprc</code>, <code>CLAUDE.md</code>, <code>CLAUDE.local.md</code>, <code>AGENTS.md</code>, <code>GEMINI.md</code>, <code>opencode.json</code> and <code>copilot-instructions.md</code>, wherever they sit. Each path that still exists is audited, with its hooks and MCP servers listed. These files steer an agent on its next run before anyone has read them, so the command exits 1 whenever one changed, for a CI job to hold the change for review; 0 when none did; 2 when git cannot compare. <code>--format json</code> carries <code>changed</code>, <code>findings</code> and <code>inventory</code>.</p>
 <pre><code>agtmls audit --changed-agent-config origin/main</code></pre>
-<h2>Auditing an external skill before importing it</h2>
+<h2 id="auditing-an-external-skill-before-importing-it">Auditing an external skill before importing it</h2>
 <p><code>import-skill</code> runs the analyzer first and refuses on any CRITICAL or HIGH finding. Imported skills are recorded as unattested: <code>maturity: draft</code>, <code>risk_level: high</code>, <code>requires_human_review: true</code>, with the source&#x27;s own <code>metadata.json</code> preserved as <code>metadata.source.json</code> and the audit findings stored under <code>provenance.audit_findings</code>. <code>--force-unsafe</code> imports anyway and records the findings rather than discarding them.</p>
-<h2>Whether the agent asks before a tool runs</h2>
+<h2 id="whether-the-agent-asks-before-a-tool-runs">Whether the agent asks before a tool runs</h2>
 <p><code>doctor --target &lt;repo&gt; --agent &lt;agent&gt;</code> also reports the agent&#x27;s approval posture, read from the agent&#x27;s own settings files. A skill&#x27;s <code>safety_policy</code> is enforced by the user answering the agent&#x27;s prompt, so an agent set to run unattended makes every such policy advisory, and a clean install report would otherwise hide that.</p>
 <table><thead><tr><th>Agent</th><th>Files read, most specific first</th><th>Reported as unattended</th></tr></thead><tbody><tr><td><code>claude</code></td><td><code>.claude/settings.local.json</code>, <code>.claude/settings.json</code>, <code>~/.claude/settings.json</code></td><td><code>permissions.defaultMode</code> = <code>bypassPermissions</code> or <code>dontAsk</code></td></tr><tr><td><code>codex</code></td><td><code>.codex/config.toml</code>, <code>~/.codex/config.toml</code></td><td><code>approval_policy</code> = <code>never</code>; <code>sandbox_mode</code> = <code>danger-full-access</code></td></tr><tr><td><code>aider</code></td><td><code>.aider.conf.yml</code>, <code>~/.aider.conf.yml</code></td><td><code>yes-always: true</code></td></tr></tbody></table>
 <p>An unattended setting is a <code>WARN</code> naming the file, its scope and the value. Claude Code&#x27;s <code>auto</code> mode, where a safety classifier approves each call instead of the user, is reported on its own line as neither asking nor unattended. An agent whose settings AgtMLS does not know (<code>antigravity</code>) says so. Which files and values count is data in <code>providers.json</code> (<code>approval_settings</code>), checked by <code>validate-providers.py</code>.</p>
-<h2>Verifying an installed tree</h2>
+<h2 id="verifying-an-installed-tree">Verifying an installed tree</h2>
 <p><code>install</code> records what it installed, and what each skill hashed to, in <code>&lt;target&gt;/.agtmls/manifest.json</code>. <code>verify</code> re-computes those digests.</p>
 <p>One lockfile serves every agent installed in a target, and each entry names the agents it was installed for (<code>agents</code>, agtmls-spec 6.2). Installing for one agent replaces only that agent&#x27;s record, so <code>claude</code> with the general skills and <code>codex</code> with <code>--bundle noyalib</code> each verify against their own. Two agents holding different versions of a skill keep one entry each. An entry written before <code>agents</code> existed counts for every agent, and the next <code>install</code> or <code>uninstall</code> records the agents that actually hold it.</p>
 <pre><code>$ agtmls verify claude --target /path/to/repo
@@ -152,14 +184,14 @@ OK: 16 skill(s) match the lockfile in /path/to/repo</code></pre>
 <p><code>uninstall</code> reads the same lockfile. An install from a checkout links, and uninstall removes links into that checkout; an install from the wheel (<code>uvx agtmls install</code>) copies, and uninstall removes the copied skills the lockfile records, plus copied commands and agents that still equal the registry&#x27;s. A skill edited since install is <code>MODIFIED</code> to verify and is left in place by uninstall. Uninstall removes only this agent&#x27;s record from the lockfile, keeping it for a skill it left in place, and the file goes once no agent holds anything it records. So does any skills, commands or agents directory uninstall emptied, and the agent directory (<code>.claude</code>, ...) if that leaves it empty. A directory holding anything else is never removed. The generated prompt file (<code>CLAUDE.md</code>, ...) stays unless you pass <code>--remove-prompt</code>, and even then only if it still begins with the <code>Generated by AgtMLS</code> header. For Aider, install adds <code>CONVENTIONS.md</code> to the top-level <code>read:</code> list of <code>.aider.conf.yml</code>, joining a list already there; removing <code>CONVENTIONS.md</code> takes that entry out again, and the file too if nothing else is in it.</p>
 <p><code>install</code> also verifies the <strong>source</strong> registry against <code>index.json</code> before copying anything, and refuses with exit <code>3</code> if they disagree: checking after copying a tampered skill into someone&#x27;s repository would not be a control. When <code>index.json.sig</code> is present, <code>install</code> also checks it against <code>ALLOWED_SIGNERS</code> and refuses with exit <code>5</code> if it does not verify: the digest check alone proves the skills match <code>index.json</code>, not that <code>index.json</code> is the publisher&#x27;s. With no signature (a checkout), or no <code>ssh-keygen</code> to check one, it warns and installs on the digest check. Use <code>--no-verify</code> to skip both, which is not recommended.</p>
 <p>Before writing anything, <code>install</code> refuses (exit <code>1</code>) when a skill&#x27;s place in the target already holds a real directory that the target&#x27;s lockfile does not record: that is your own skill of the same name, and a copy would delete it. Move it aside and install again. It also refuses (exit <code>2</code>) a target that is your home directory or a filesystem root, where it would write a prompt file and <code>.agtmls/</code>; pass <code>--allow-home</code> if that is what you mean. User-level skill folders such as <code>~/.claude/skills</code> are not an install target: plain <code>agtmls doctor</code> checks them.</p>
-<h3>Does the agent actually read the skills?</h3>
+<h3 id="does-the-agent-actually-read-the-skills">Does the agent actually read the skills?</h3>
 <p>The lockfile proves the installed bytes; it cannot see an agent skip a skill. <code>verify &lt;agent&gt; --target &lt;repo&gt; --live</code> asks the agent itself which skills it loads there, and fails (exit <code>1</code>) naming each installed skill it does not list, or saying why the agent could not be asked:</p>
 <ul><li><code>claude</code>: starts one headless session and reads the <code>skills</code> list of its</li></ul>
 <p><code>system/init</code> event, stopping it as soon as that event arrives, so at most one short request is started.</p>
 <ul><li><code>codex</code>: renders the prompt Codex would send (<code>codex debug prompt-input</code>)</li></ul>
 <p>without calling the model, and reads its skill list.</p>
 <p>Both run in the target directory, so the target&#x27;s own agent settings and hooks apply to that session: run <code>--live</code> only in a repository whose agent configuration you trust. Either probe is stopped after 120 seconds.</p>
-<h2>Snapshots, local policy and doctor token inventory</h2>
+<h2 id="snapshots-local-policy-and-doctor-token-inventory">Snapshots, local policy and doctor token inventory</h2>
 <p><code>install</code> records pre-write snapshots under <code>.agtmls/snapshots/&lt;id&gt;/</code> (keeping the five most recent). List or restore a snapshot byte for byte:</p>
 <pre><code>python3 scripts/agtmls.py restore --list --target /path/to/repo
 python3 scripts/agtmls.py restore &lt;snapshot-id&gt; --target /path/to/repo</code></pre>

@@ -3,13 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Policies - AgtMLS Manual</title>
+<title>AgtMLS Governance, Licensing &amp; Versioning Policies</title>
+<meta name="description" content="Review AgtMLS governance rules, Apache-2.0 OR MIT dual licensing, strict 0.0.x SemVer sequencing, deprecation windows, and zero-dependency guarantees.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Sebastien Rousseau">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.svg">
+<link rel="apple-touch-icon" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<link rel="canonical" href="https://sebastienrousseau.com/agtmls/docs/policies.html">
+<link rel="alternate" hreflang="en" href="https://sebastienrousseau.com/agtmls/docs/policies.html">
+<link rel="alternate" hreflang="x-default" href="https://sebastienrousseau.com/agtmls/docs/policies.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AgtMLS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AgtMLS Governance, Licensing &amp; Versioning Policies">
+<meta property="og:description" content="Review AgtMLS governance rules, Apache-2.0 OR MIT dual licensing, strict 0.0.x SemVer sequencing, deprecation windows, and zero-dependency guarantees.">
+<meta property="og:url" content="https://sebastienrousseau.com/agtmls/docs/policies.html">
+<meta property="og:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AgtMLS Governance, Licensing &amp; Versioning Policies">
+<meta name="twitter:description" content="Review AgtMLS governance rules, Apache-2.0 OR MIT dual licensing, strict 0.0.x SemVer sequencing, deprecation windows, and zero-dependency guarantees.">
+<meta name="twitter:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta name="twitter:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AgtMLS Governance, Licensing & Versioning Policies","description":"Review AgtMLS governance rules, Apache-2.0 OR MIT dual licensing, strict 0.0.x SemVer sequencing, deprecation windows, and zero-dependency guarantees.","url":"https://sebastienrousseau.com/agtmls/docs/policies.html","mainEntityOfPage":"https://sebastienrousseau.com/agtmls/docs/policies.html","image":"https://cloudcdn.pro/agtmls/v1/logos/agtmls.png","inLanguage":"en","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"Sebastien Rousseau","url":"https://sebastienrousseau.com/"},"isPartOf":{"@type":"WebSite","name":"AgtMLS","url":"https://sebastienrousseau.com/agtmls/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgtMLS Registry Catalog","item":"https://sebastienrousseau.com/agtmls/"},{"@type":"ListItem","position":2,"name":"Policies","item":"https://sebastienrousseau.com/agtmls/docs/policies.html"}]}]}</script>
 <style>
 body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.6; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { position: static; display: inline-block; padding: 8px 12px; background: #0f172a; color: #ffffff; }
 header, main, footer { max-width: 1020px; margin: 0 auto; padding: 20px 24px; }
 header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
 header > div { max-width: 1020px; margin: 0 auto; }
+a { color: #0b4f8a; }
 nav { font-size: 0.92em; margin-top: 8px; }
+nav a[aria-current="page"] { font-weight: 700; color: #0f172a; text-decoration: none; }
 table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #ffffff; border: 1px solid #d9dee5; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
 th { background: #eef2f6; }
@@ -19,23 +49,25 @@ figure.diagram img { display: block; width: 100%; height: auto; }
 figure.diagram figcaption { padding: 8px 14px; font-size: 0.86em; font-weight: 600; color: #334155; background: #f8fafc; border-top: 1px solid #e2e8f0; }
 pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+footer { color: #334155; font-size: 0.92em; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <header><div>
-<a href="../index.html">AgtMLS Registry Catalog</a>
-<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+<a href="../">AgtMLS Registry Catalog</a>
+<nav aria-label="Manual navigation"><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html" aria-current="page">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
 </div></header>
-<main data-page="policies">
-<h1>Support policies</h1>
-<h2>Minimum toolchain</h2>
+<main id="content" data-page="policies">
+<h1 id="support-policies">Support policies</h1>
+<h2 id="minimum-toolchain">Minimum toolchain</h2>
 <table><thead><tr><th></th><th>Policy</th><th>Enforced by</th></tr></thead><tbody><tr><td><strong>Python floor</strong></td><td>3.10 (<code>requires-python = &quot;&gt;=3.10&quot;</code>)</td><td><code>pyproject.toml</code></td></tr><tr><td><strong>Tested versions</strong></td><td>3.10, 3.11, 3.12, 3.13 and 3.14 on every push to <code>main</code>; 3.10 and 3.14 on pull requests</td><td>the <code>checks</code> matrix in <code>.github/workflows/validate.yml</code></td></tr><tr><td><strong>Platforms</strong></td><td>Ubuntu and macOS: the CLI and the repository gate. Windows: the CLI (install, verify, uninstall) and the Python installer it uses; the gate drives bash scripts and needs Linux or macOS</td><td>the same matrix, and <code>.github/workflows/windows.yml</code> on Python 3.10 and 3.14</td></tr><tr><td><strong>Runtime dependencies</strong></td><td>None; the standard library only</td><td><code>AGENTS.md</code> invariant 2, and a wheel with no <code>Requires-Dist</code></td></tr></tbody></table>
 <p>The floor is raised only when the oldest supported version reaches upstream end of life.</p>
-<h2>Release line</h2>
-<p>Releases stay on <code>0.0.x</code> and move by exactly <code>0.0.1</code>; see [<code>VERSIONING.md</code>](../VERSIONING.md). Until <code>1.0</code>, any release may change the CLI or the registry format, and <code>CHANGELOG.md</code> marks such changes under <strong>Breaking</strong>.</p>
-<h2>Security</h2>
-<p>How to report a vulnerability, and what the analyzer does and does not prove, is in [<code>SECURITY.md</code>](../SECURITY.md).</p>
-<h2>CI dependency inventory</h2>
+<h2 id="release-line">Release line</h2>
+<p>Releases stay on <code>0.0.x</code> and move by exactly <code>0.0.1</code>; see <a href="https://github.com/sebastienrousseau/agtmls/blob/main/VERSIONING.md" rel="noopener noreferrer"><code>VERSIONING.md</code></a>. Until <code>1.0</code>, any release may change the CLI or the registry format, and <code>CHANGELOG.md</code> marks such changes under <strong>Breaking</strong>.</p>
+<h2 id="security">Security</h2>
+<p>How to report a vulnerability, and what the analyzer does and does not prove, is in <a href="security.html"><code>SECURITY.md</code></a>.</p>
+<h2 id="ci-dependency-inventory">CI dependency inventory</h2>
 <p>The shipped package has zero runtime dependencies (<code>dependencies = []</code> in <code>pyproject.toml</code>). CI workflows install only hash-pinned tooling from <code>.github/requirements/*.txt</code>, gated by <code>scripts/check-dependencies.py</code> against <code>dependency-baseline.json</code> (which may only shrink) and audited against PyPI and OSV in <code>supply-chain.yml</code>:</p>
 <table><thead><tr><th>Requirements file</th><th>Purpose</th></tr></thead><tbody><tr><td><code>build.txt</code></td><td>PEP 517 <code>build</code> frontend and <code>hatchling</code> for reproducible sdist and wheel builds</td></tr><tr><td><code>coverage.txt</code></td><td><code>coverage.py</code> to hold the 100% statement and branch coverage floors</td></tr><tr><td><code>fuzz.txt</code></td><td><code>atheris</code> coverage-guided fuzzer for untrusted-input parsers</td></tr><tr><td><code>griffe.txt</code></td><td>Public Python API breakage check against the previous release tag</td></tr><tr><td><code>ruff.txt</code></td><td>Static lint check across <code>scripts/</code>, <code>src/</code> and <code>tests/</code></td></tr><tr><td><code>sbom-validators.txt</code></td><td><code>spdx-tools</code> and <code>cyclonedx-python-lib</code> schema validators</td></tr><tr><td><code>skills-ref.txt</code></td><td>Upstream <code>agentskills.io</code> reference validator</td></tr><tr><td><code>supply-chain.txt</code></td><td><code>pip-audit</code>, <code>actionlint</code> and <code>zizmor</code> for advisory and workflow auditing</td></tr><tr><td><code>twine.txt</code></td><td><code>twine check</code> during release dry runs</td></tr></tbody></table>
 </main>

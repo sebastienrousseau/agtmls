@@ -1,7 +1,7 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-26T14:55:48Z",
+    "created": "2026-12-26T17:58:25Z",
     "creators": [
       "Tool: agtmls-generate-sbom",
       "Person: Sebastien Rousseau",
@@ -3809,11 +3809,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "89870d8bcfba0f78c4a1e1dc32bcee787cc6f4ac"
+          "checksumValue": "6f8b324e651baf3f4b47ef9891b16561d3f4dc7c"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "3ca02e4624a96deb24c57ae82a9951f30440ec4596f69945d42ba67f492bce31"
+          "checksumValue": "eba844f21a0acdebb0513db16074e84a1ca375dab349ed0043dc4e8ba81fcf14"
         }
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
@@ -4250,6 +4250,22 @@
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
       "fileName": "./scripts/_lib/signatures.py",
+      "licenseConcluded": "Apache-2.0 OR MIT"
+    },
+    {
+      "SPDXID": "SPDXRef-File-scripts--lib-site-seo.py",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e2c9cfab5094af351491a5012dc38b22e24b995b"
+        },
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e82743e1c6ebec442a18bd9c5b664c5ead96e8605c31b8a1cdcdf7c3a63ddf45"
+        }
+      ],
+      "copyrightText": "Copyright 2026 Sebastien Rousseau",
+      "fileName": "./scripts/_lib/site_seo.py",
       "licenseConcluded": "Apache-2.0 OR MIT"
     },
     {
@@ -4849,11 +4865,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c519750fa9e5111811de74c32df8a96c7eeeda5b"
+          "checksumValue": "0494b2593de72496dc07c39125ce3476feedd24d"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "7f9c3f62c961104a13a2962dd58bcead9a984f38e84328db80d09cefe5de0a1e"
+          "checksumValue": "de8dddac7f43fe0e676b52a1372005c9827cfd60bd156edb3dfa8f4bf2d6d129"
         }
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
@@ -5937,11 +5953,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a92832895c5b7a35293f30d260743cf5e8781d91"
+          "checksumValue": "ef0eb4e24dd0c678bea6b0e8e68fffad243e5fed"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "a3edc92297eb760cd6ddb7d190da61f5416700802f83d6f926157f52850bc6be"
+          "checksumValue": "f7813d8d8808cda2a884c53f93167f97574c4e5e08f1b3e76b82f10b025e31e9"
         }
       ],
       "copyrightText": "Copyright 2026 Sebastien Rousseau",
@@ -8901,6 +8917,7 @@
         "SPDXRef-File-scripts--lib-scaling.py",
         "SPDXRef-File-scripts--lib-selection.py",
         "SPDXRef-File-scripts--lib-signatures.py",
+        "SPDXRef-File-scripts--lib-site-seo.py",
         "SPDXRef-File-scripts--lib-skill-roots.py",
         "SPDXRef-File-scripts--lib-snapshot.py",
         "SPDXRef-File-scripts--lib-stamp.py",
