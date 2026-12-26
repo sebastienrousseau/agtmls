@@ -4087,7 +4087,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f7813d8d8808cda2a884c53f93167f97574c4e5e08f1b3e76b82f10b025e31e9"
+          "content": "795b571bf8c8891deef07c1f1b0ccff5168a18d156384dd0d47a9599e1fc06f5"
         }
       ],
       "name": "scripts/validate-docs-site.py",
@@ -7038,7 +7038,7 @@
       "type": "application",
       "version": "0.0.36"
     },
-    "timestamp": "2026-12-26T17:58:25Z",
+    "timestamp": "2026-12-26T18:11:30Z",
     "tools": {
       "components": [
         {

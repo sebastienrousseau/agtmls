@@ -10,6 +10,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,8 +22,6 @@ SITE = ROOT / "site" / "index.html"
 # (~/Code/AGENTS.md section 7.1.2).
 AUTHOR_LINE = '© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>'
 
-SCRIPT_OPEN_RE = re.compile(r"<script\b", re.IGNORECASE)
-SCRIPT_PAIR_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.IGNORECASE | re.DOTALL)
 TITLE_RE = re.compile(r"<title>([^<]+)</title>", re.IGNORECASE)
 DESC_RE = re.compile(r'<meta\s+name="description"\s+content="([^"]*)"', re.IGNORECASE)
 H1_RE = re.compile(r"<h1\b", re.IGNORECASE)
@@ -42,9 +41,7 @@ REQUIRED_INDEX_NEEDLES = (
 )
 
 
-def _valid_json_ld(attrs: str, body: str) -> bool:
-    if 'type="application/ld+json"' not in attrs.lower():
-        return False
+def _valid_json_ld(body: str) -> bool:
     try:
         data = json.loads(body)
     except json.JSONDecodeError:
@@ -52,15 +49,45 @@ def _valid_json_ld(attrs: str, body: str) -> bool:
     return isinstance(data, dict) and data.get("@context") == "https://schema.org"
 
 
+class _ScriptInspector(HTMLParser):
+    """HTMLParser that permits only closed, inline Schema.org JSON-LD blocks."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.in_script = False
+        self.is_json_ld = False
+        self.buf: list[str] = []
+        self.unsafe = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "script":
+            return
+        self.in_script = True
+        self.buf.clear()
+        attr_map = {k.lower(): (v or "").lower() for k, v in attrs}
+        self.is_json_ld = attr_map.get("type") == "application/ld+json" and "src" not in attr_map
+        if not self.is_json_ld:
+            self.unsafe = True
+
+    def handle_data(self, data: str) -> None:
+        if self.in_script:
+            self.buf.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() != "script" or not self.in_script:
+            return
+        if self.is_json_ld and not _valid_json_ld("".join(self.buf)):
+            self.unsafe = True
+        self.in_script = False
+
+
 def script_errors(label: str, text: str) -> list[str]:
     """Allow only valid Schema.org JSON-LD blocks; reject all executable scripts."""
-    opens = len(SCRIPT_OPEN_RE.findall(text))
-    pairs = list(SCRIPT_PAIR_RE.finditer(text))
-    if opens != len(pairs):
+    inspector = _ScriptInspector()
+    inspector.feed(text)
+    inspector.close()
+    if inspector.unsafe or inspector.in_script:
         return [f"{label} must remain static without inline scripts"]
-    for match in pairs:
-        if not _valid_json_ld(match.group(1), match.group(2)):
-            return [f"{label} must remain static without inline scripts"]
     return []
 
 

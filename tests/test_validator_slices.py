@@ -455,7 +455,7 @@ class DocsSiteValidatorTests(SliceFixture):
         self.replace(self.PAGE, "</body>", '<script type="application/ld+json">{bad</script></body>')
         self.assert_catches("must remain static without inline scripts", count=1)
         self.doCleanups()
-        self.replace(self.PAGE, "</body>", "<script>unclosed</body>")
+        self.replace(self.PAGE, "</body>", '<script type="application/ld+json">{"@context":"https://schema.org"}</body>')
         self.assert_catches("must remain static without inline scripts", count=1)
 
     def test_seo_tag_and_aux_file_regressions_are_caught(self) -> None:
