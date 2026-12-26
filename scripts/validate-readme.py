@@ -46,9 +46,31 @@ STRUCTURE = [
     '<p align="center">',
     '<h1 align="center">',
     "ossf-scorecard",
+    "https://cloudcdn.pro/agtmls/v1/logos/",
+    "https://cloudcdn.pro/agtmls/v1/images/demo-",
+    "SECURITY.md",
+    "DEVELOPMENT.md",
+    "docs/ECOSYSTEM.md",
+    "docs/POLICIES.md",
+    "docs/COMPARISON.md",
 ]
 TITLE = re.compile(r'<h1 align="center">([^<]+)</h1>')
 H2 = re.compile(r"(?m)^## ([^\n]+)$")
+IMG_SRC = re.compile(r'<img\b[^>]*\bsrc="([^"]+)"')
+ALLOWED_IMG_PREFIXES = (
+    "https://cloudcdn.pro/",
+    "https://img.shields.io/",
+    "https://glama.ai/",
+)
+
+
+def image_problems(text: str) -> list[str]:
+    """Every image comes from cloudcdn.pro or a badge service (never relative or raw GitHub)."""
+    return [
+        f"disallowed image src: {src}"
+        for src in IMG_SRC.findall(text)
+        if not src.startswith(ALLOWED_IMG_PREFIXES)
+    ]
 
 
 def problems(text: str) -> list[str]:
@@ -61,6 +83,7 @@ def problems(text: str) -> list[str]:
     required = [heading.format(project=project) for heading in HEADINGS]
     found = heading_problems(required, H2.findall(text))
     found += [f"missing structure: {signal}" for signal in STRUCTURE if signal not in text]
+    found += image_problems(text)
     return found
 
 

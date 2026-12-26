@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+name: interop
+
+# Weekly verification of packaging (Homebrew, Nix), interop manifests
+# (APM, skills.sh, gh skill), and SEP-2640 MCP resources (Plan P2.14).
+on:
+  schedule:
+    - cron: "17 7 * * 2"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  interop:
+    name: verify packaging and interop manifests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Check packaging manifests (Homebrew and Nix)
+        run: python3 scripts/generate-packaging.py --check
+      - name: Check interop manifests (APM, skills.sh, gh skill)
+        run: python3 scripts/generate-interop.py --check
+      - name: Check SEP-2640 MCP resources
+        run: python3 scripts/generate-mcp-resources.py --check

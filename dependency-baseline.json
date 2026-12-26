@@ -1,0 +1,17 @@
+{
+  "generated_by": "scripts/check-dependencies.py --write",
+  "note": "Committed dependency count ceiling per lockfile (AGENTS.md section 11.4). Runtime dependencies stay 0; CI tooling ceilings may only shrink.",
+  "requirements": {
+    ".github/requirements/build.txt": 7,
+    ".github/requirements/coverage.txt": 6,
+    ".github/requirements/fuzz.txt": 1,
+    ".github/requirements/griffe.txt": 4,
+    ".github/requirements/ruff.txt": 1,
+    ".github/requirements/sbom-validators.txt": 42,
+    ".github/requirements/skills-ref.txt": 5,
+    ".github/requirements/supply-chain.txt": 31,
+    ".github/requirements/twine.txt": 36
+  },
+  "runtime": 0,
+  "schema_version": 1
+}

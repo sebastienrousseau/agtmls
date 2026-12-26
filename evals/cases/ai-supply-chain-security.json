@@ -14,5 +14,9 @@
     "use ai supply chain security for this task",
     "check our MCP servers for tool poisoning before the release"
   ],
-  "skill": "ai-supply-chain-security"
+  "skill": "ai-supply-chain-security",
+  "stay_quiet": [
+    "center a button vertically with CSS flexbox",
+    "format today as YYYY-MM-DD in Python"
+  ]
 }

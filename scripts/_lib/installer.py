@@ -15,23 +15,24 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from _lib import aider_conf, digest, lockfile, selection, skill_roots
+from _lib import (
+    aider_conf,
+    capabilities,
+    digest,
+    lockfile,
+    selection,
+    skill_roots,
+    snapshot,
+    tx,
+    upgrade,
+)
 
-AGENT_CONFIGS: dict[str, tuple[str, str]] = {
-    "claude": (".claude", "CLAUDE.md"),
-    "aider": (".aider", "CONVENTIONS.md"),
-    "codex": (".codex", "AGENTS.md"),
-    "antigravity": (".agents", "AGENTS.md"),
-    "agy": (".agents", "AGENTS.md"),
-}
+AGENT_CONFIGS: dict[str, tuple[str, str]] = capabilities.native_agent_configs()
 
 
 def agent_config(agent: str) -> tuple[str, str]:
-    """Map agent identifier to (dot_dir, prompt_filename)."""
-    cfg = AGENT_CONFIGS.get(agent)
-    if cfg is None:
-        raise ValueError(f"Unknown agent CLI: '{agent}'")
-    return cfg
+    """Map agent identifier to (dot_dir, prompt_filename) via providers.json."""
+    return capabilities.agent_config(agent)
 
 
 def prompt_is_ours(prompt_path: Path) -> bool:
@@ -62,12 +63,13 @@ def say(*parts: object, file=None) -> None:
 
 
 def backup_prompt(prompt_path: Path, dry_run: bool) -> Path:
-    """Create timestamped backup of existing user prompt file."""
+    """Create timestamped backup and workspace snapshot of existing user prompt file."""
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     backup_path = prompt_path.with_name(f"{prompt_path.name}.agtmls-backup.{timestamp}")
     if dry_run:
         say(f"   [dry-run] would back up {prompt_path.name} → {backup_path.name}")
     else:
+        snapshot.create_snapshot(prompt_path.parent, [prompt_path.name], reason="install")
         shutil.copy2(prompt_path, backup_path)
         say(f"💾 Backed up your existing {prompt_path.name} → {backup_path.name}")
     return backup_path
@@ -188,14 +190,31 @@ def install_skills(
     dry_run: bool,
     bundles: set[str],
     skills: set[str] | None = None,
+    upgrade_mode: bool = False,
+    force: bool = False,
 ) -> int:
-    """Install the selected skills (`selection.wanted`) into skills directory:
-    general ones, or only those in `skills` when given, plus bundled ones."""
-    linked = 0
-    for skill_path in selected_skills(root, bundles, skills):
-        link_or_copy(skill_path, skills_dir / skill_path.name, copy, dry_run)
-        linked += 1
-    return linked
+    """Install selected skills; with `upgrade_mode`, preserve local hand edits
+    (not in released-digests.json) and converge renames.json aliases."""
+    chosen = selected_skills(root, bundles, skills)
+    if upgrade_mode:
+        plan = upgrade.plan_upgrade(root, skills_dir, chosen, force=force)
+        for name in plan.preserve_edits:
+            say(f"   preserving hand-edited skill: {name} (pass --force to replace)")
+        chosen = plan.replace
+        if plan.renames:
+            upgrade.remove_renamed(skills_dir, plan.renames, dry_run)
+    if dry_run:
+        for skill_path in chosen:
+            link_or_copy(skill_path, skills_dir / skill_path.name, copy, True)
+        return len(chosen)
+    target = skills_dir.parent.parent
+    tx.recover(target)
+    with tx.WorkspaceLock(target):
+        transaction = tx.InstallTransaction(target)
+        for skill_path in chosen:
+            transaction.stage(skill_path, skills_dir / skill_path.name, copy)
+        transaction.commit()
+    return len(chosen)
 
 
 def skill_bundle(skill_path: Path) -> str | None:
@@ -394,52 +413,41 @@ def install_workspace(
     dry_run: bool = False,
     bundles: list[str] | None = None,
     skills: list[str] | None = None,
+    upgrade_mode: bool = False,
 ) -> int:
-    """Execute complete workspace setup for specified language and agent.
-    `skills`, when not None, limits the general skills to that list."""
+    """Execute complete workspace setup for specified language and agent."""
     try:
         cli_dir, prompt_file = agent_config(agent)
     except ValueError as exc:
         say(f"❌ {exc}", file=sys.stderr)
-        say(
-            "   Supported: claude | aider | codex | antigravity (agy)", file=sys.stderr
-        )
+        say("   Supported: claude | aider | codex | antigravity (agy)", file=sys.stderr)
         return 1
 
     bundle_set, listed = selection_sets(bundles, skills)
-    # Before anything is written, the prompt included: a refusal halfway
-    # through would leave a half-installed workspace.
-    if refuse_foreign(foreign_skill_dirs(root, target, target / cli_dir / "skills", bundle_set, listed), cli_dir):
+    if not upgrade_mode and refuse_foreign(
+        foreign_skill_dirs(root, target, target / cli_dir / "skills", bundle_set, listed), cli_dir
+    ):
         return 1
 
-    rc = _handle_prompt(
-        root, target, language, agent, prompt_file, skills_only, force, dry_run
-    )
+    rc = _handle_prompt(root, target, language, agent, prompt_file, skills_only, force, dry_run)
     if rc != 0:
         return rc
 
     cli_path = target / cli_dir
-    skills_dir = cli_path / "skills"
-    commands_dir = cli_path / "commands"
-    agents_dir = cli_path / "agents"
-
+    skills_dir, commands_dir, agents_dir = cli_path / "skills", cli_path / "commands", cli_path / "agents"
     if not dry_run:
         for directory in (skills_dir, commands_dir, agents_dir):
             directory.mkdir(parents=True, exist_ok=True)
 
     update_git_exclude(target, cli_dir, prompt_file, agent, skills_only, dry_run)
-    linked_skills = install_skills(root, skills_dir, copy, dry_run, bundle_set, listed)
+    linked_skills = install_skills(root, skills_dir, copy, dry_run, bundle_set, listed, upgrade_mode, force)
     linked_agents = install_agents(root, agents_dir, copy, dry_run)
     install_commands(root, commands_dir, copy, dry_run)
     report_install("copied" if copy else "linked", linked_skills, linked_agents, bundle_set)
     if skills_only:
-        say(
-            f"✅ AgtMLS setup complete (skills-only): skills → {cli_dir}/skills/. No system prompt written."
-        )
+        say(f"✅ AgtMLS setup complete (skills-only): skills → {cli_dir}/skills/. No system prompt written.")
     else:
-        say(
-            f"✅ AgtMLS setup complete: system prompt → {prompt_file}, skills → {cli_dir}/skills/."
-        )
+        say(f"✅ AgtMLS setup complete: system prompt → {prompt_file}, skills → {cli_dir}/skills/.")
     return 0
 
 
@@ -481,6 +489,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--listed-only", action="store_true",
                         help="Install only the general skills named by --skill")
     parser.add_argument("--skill", action="append", default=[], help="A general skill to install")
+    parser.add_argument("--upgrade", action="store_true",
+                        help="Replace stale published skills while preserving local hand edits")
     return parser
 
 
@@ -499,4 +509,5 @@ def run_argv(argv: list[str], cwd: Path, root: Path) -> int:
         dry_run=args.dry_run,
         bundles=args.bundle,
         skills=args.skill if args.listed_only else None,
+        upgrade_mode=args.upgrade,
     )

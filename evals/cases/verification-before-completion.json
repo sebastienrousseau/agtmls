@@ -15,5 +15,9 @@
       "prompt": "explain YAML merge keys",
       "owner": "yaml-domain-reference"
     }
+  ],
+  "stay_quiet": [
+    "define big-O notation in one sentence",
+    "what does the -p flag do in mkdir -p"
   ]
 }

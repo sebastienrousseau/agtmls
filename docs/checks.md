@@ -4,7 +4,7 @@
 # The check gate
 
 Every check CI runs, in order. `checks.json`, `scripts/run-all-checks.py`,
-and `.github/workflows/validate.yml` must agree on this list —
+and `.github/workflows/validate.yml` must agree on this list;
 `validate-check-manifest.py` fails the build if they drift.
 
 Run them all with one command:
@@ -29,6 +29,10 @@ python3 scripts/validate-profiles.py
 python3 scripts/validate-templates.py
 python3 scripts/validate-doc-links.py
 python3 scripts/validate-readme.py
+python3 scripts/validate-prose-hygiene.py
+python3 scripts/validate-implementation-plan.py
+python3 scripts/check-dependencies.py
+python3 scripts/check-listing-budget.py
 python3 scripts/validate-json-files.py
 python3 scripts/validate-python-scripts.py
 python3 scripts/validate-shell-syntax.py
@@ -51,9 +55,12 @@ python3 scripts/validate-skill-metadata.py
 python3 scripts/sync-skill-frontmatter.py --check
 python3 scripts/generate-plugin-manifests.py --check
 python3 scripts/generate-skill-index.py --check
+python3 scripts/generate-released-digests.py --check
 python3 scripts/generate-catalog.py --check
 python3 scripts/generate-docs-site.py --check
 python3 scripts/generate-mcp-resources.py --check
+python3 scripts/generate-packaging.py --check
+python3 scripts/generate-interop.py --check
 python3 scripts/generate-benchmarks-doc.py --check
 python3 scripts/generate-checks-doc.py --check
 python3 scripts/generate-manpage.py --check

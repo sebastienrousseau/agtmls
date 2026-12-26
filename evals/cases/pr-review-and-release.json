@@ -14,5 +14,9 @@
     "Use when preparing a pull request, reviewing implementation risk, writing release notes, checking CI, packaging artifacts, or deciding whether a repository is ready to ship.",
     "is this repository ready to ship a release"
   ],
-  "skill": "pr-review-and-release"
+  "skill": "pr-review-and-release",
+  "stay_quiet": [
+    "write a one-line regex matching five digits",
+    "explain the difference between TCP and UDP"
+  ]
 }

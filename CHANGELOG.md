@@ -7,7 +7,76 @@ All notable changes to AgtMLS are recorded here.
 
 ## Unreleased
 
+### Added
+
+- `.compliance.yml` (`tier: L3`, `criticality: standard`), `REUSE.toml`, and
+  `LICENSES/` for machine-verifiable REUSE 3.3 / SPDX dual-licence metadata.
+- `docs/IMPLEMENTATION-PLAN.md` (single family roadmap and audit scorecard)
+  with a stdlib plan linter (`scripts/validate-implementation-plan.py`).
+- `scripts/check-dependencies.py` and `dependency-baseline.json` holding zero
+  runtime dependencies and a non-increasing hash-pinned CI dependency ceiling,
+  plus a CI dependency inventory in `docs/POLICIES.md`.
+- `scripts/check-listing-budget.py` and `listing-budget-baseline.json` holding
+  always-loaded skill listing budgets per profile (Plan P1.8).
+- `agtmls doctor --json` reporting per-skill character and approximate token
+  inventories by delivery class (`every_session`, `on_use`, `on_demand`, P1.9).
+- Optional `invocation` (`model` or `user`) and `argument_hint` metadata
+  fields, exported per target runtime (`disable-model-invocation` for Claude,
+  `agents/openai.yaml` for Codex, Plan P1.10 and P1.11).
+- `agtmls restore` (`scripts/_lib/snapshot.py`, `scripts/restore-snapshot.py`)
+  recording pre-write workspace snapshots under `.agtmls/snapshots/` and
+  restoring hand-authored prompt files byte for byte (Plan P1.3).
+- `agtmls policy` (`scripts/_lib/policy_file.py`, `scripts/policy-check.py`)
+  validating and evaluating local `agtmls-policy.json` constraints (Plan P1.21).
+- `scripts/_lib/stats.py` providing exact two-sided McNemar tests, 95% paired
+  score-difference intervals, and pinned evidence schema validation, plus
+  `evals/skill-impact.md` as the append-only rejected-change ledger (P1.15 to
+  P1.17).
+- `scripts/validate-prose-hygiene.py` rejecting U+2014 em dashes across
+  primary docs and metadata and verifying all eight family repositories are
+  listed in `README.md` and `docs/ECOSYSTEM.md` (Plan P0.7).
+- `docs/MIGRATION.md`, `SCOPE.md`, and an explicit limits section in
+  `SECURITY.md` (Plan P1.22).
+- `UnpaidAttention/claude-code-ultimate-sdlc-framework` pinned at
+  `fce9658b5a259fb0949fdd55779b23258958cc0e` in
+  `evals/security/foreign-acceptance.json` (Plan P0.5).
+
 ### Changed
+
+- `AGENTS.md` and generated `GEMINI.md` now reference
+  `https://github.com/sebastienrousseau/standards` (all seven master standards).
+- `docs/ECOSYSTEM.md` retired the stale 0.0.7 plan in favour of the
+  eight-member lockstep family table and link to `docs/IMPLEMENTATION-PLAN.md`;
+  `README.md` now includes `agtmls-scorecard` and zero U+2014 em dashes.
+- `coverage-floor.json` raised the `all` floor from `77.0` to `100.0` (P0.9).
+- `scripts/check-skill-collisions.py` now rejects collisions with built-in
+  Claude Code and OpenAI Codex skill names (Plan P2.5).
+- `scripts/evolve-session.py` now requires a human `--reason`, at least two
+  independent session transcripts, and refuses gate-loosening proposals while
+  logging refusals (Plan P2.6).
+- `scripts/_lib/release_notes.py` rejects U+2014 em dashes;
+  `scripts/release-body.py` and `release.yml` hash every attached release asset
+  including `SHA256SUMS`; `scripts/release-preflight.py` adds `--check-remote`
+  to block on open security alerts or issues.
+- Historical release record (Plan P1.22, F15): earlier iterations `v0.0.21`
+  and `v0.0.23` were not published as GitHub releases, and PyPI does not hold
+  `0.0.9` or `0.0.21` through `0.0.24`; published releases from `v0.0.25`
+  onwards are audited end to end by `release-audit.py`.
+
+### Fixed
+
+- `AGT-STEG-001` now widens its emoji base table with Unicode 16.0
+  `Emoji=Yes` text-default bases (`scripts/_lib/emoji_data.py`), eliminating
+  false CRITICAL findings on `U+2139 U+FE0F`, `U+25C0 U+FE0F`, `U+00A9 U+FE0F`
+  and `U+203C U+FE0F` while keeping `a` + `U+FE0F` CRITICAL (Plan P0.3, F27).
+- Binary files (NUL byte in first 8 KiB or known image/archive magic headers,
+  `scripts/_lib/binary.py`) now skip text and steganography rules and are
+  reported under `coverage.binary_files` in foreign audits (Plan P0.4, F28).
+- `CITATION.cff` lists its licence as `[Apache-2.0, MIT]`, which CFF 1.2
+  accepts; the `Apache-2.0 OR MIT` expression failed schema validation.
+  The licence consistency check reads the list form.
+
+### Changed (earlier on main)
 
 - `KEYS.asc` trusts the CachyOS workstation's signing key,
   `SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`, so commits
@@ -16,12 +85,6 @@ All notable changes to AgtMLS are recorded here.
   verify.
 - Conduct reports go through the repository's private GitHub reporting
   form instead of the noreply address, which cannot receive mail.
-
-### Fixed
-
-- `CITATION.cff` lists its licence as `[Apache-2.0, MIT]`, which CFF 1.2
-  accepts; the `Apache-2.0 OR MIT` expression failed schema validation.
-  The licence consistency check reads the list form.
 
 ### Dependencies
 

@@ -83,6 +83,11 @@ def audit_tag(tag: str, commit: str) -> list[str]:
     return errors
 
 
+def _asset_digest(asset: dict) -> str | None:
+    digest = str(asset.get("digest") or "").removeprefix("sha256:")
+    return digest or None
+
+
 def audit_release(tag: str, repo: str, commit: str) -> tuple[list[str], str | None]:
     """(problems, SHA256SUMS text) for the GitHub release.
 
@@ -95,9 +100,7 @@ def audit_release(tag: str, repo: str, commit: str) -> tuple[list[str], str | No
     if view.returncode != 0:
         return [f"no GitHub release for {tag}: {view.stderr.strip()}"], None
     release = json.loads(view.stdout)
-    errors = []
-    if release.get("isDraft"):
-        errors.append(f"the {tag} release is still a draft")
+    errors = [f"the {tag} release is still a draft"] if release.get("isDraft") else []
     listed = run("gh", "api", f"repos/{repo}/releases/{release['databaseId']}/assets?per_page=100")
     assets = json.loads(listed.stdout or "[]") if listed.returncode == 0 else []
     sums_asset = next((asset for asset in assets if asset["name"] == "SHA256SUMS"), None)
@@ -107,7 +110,8 @@ def audit_release(tag: str, repo: str, commit: str) -> tuple[list[str], str | No
         "gh", "api", "-H", "Accept: application/octet-stream",
         f"repos/{repo}/releases/assets/{sums_asset['id']}",
     ).stdout
-    errors += notes_problems(f"{tag} release body", release.get("body") or "", sums, published=True)
+    errors += notes_problems(f"{tag} release body", release.get("body") or "", sums, published=True,
+                             sums_digest=_asset_digest(sums_asset))
     if release.get("name") != title(tag.removeprefix("v")):
         errors.append(f"the {tag} release is titled {release.get('name')!r}, not {title(tag.removeprefix('v'))!r}")
     errors += audit_assets(assets, sums)

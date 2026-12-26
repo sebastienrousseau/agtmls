@@ -1,0 +1,47 @@
+{
+  "generated_by": "scripts/check-listing-budget.py --write",
+  "note": "Always-loaded listing character ceilings per profile (Plan P1.8). Ceilings may only shrink.",
+  "profiles": {
+    "all": {
+      "approx_tokens": 2728,
+      "chars": 10911,
+      "skills": 33
+    },
+    "discipline": {
+      "approx_tokens": 993,
+      "chars": 3971,
+      "skills": 11
+    },
+    "general": {
+      "approx_tokens": 1353,
+      "chars": 5409,
+      "skills": 15
+    },
+    "minimal": {
+      "approx_tokens": 68,
+      "chars": 271,
+      "skills": 1
+    },
+    "noyalib": {
+      "approx_tokens": 2232,
+      "chars": 8927,
+      "skills": 26
+    },
+    "polyglot": {
+      "approx_tokens": 1070,
+      "chars": 4278,
+      "skills": 12
+    },
+    "research": {
+      "approx_tokens": 1045,
+      "chars": 4179,
+      "skills": 12
+    },
+    "security": {
+      "approx_tokens": 1048,
+      "chars": 4190,
+      "skills": 12
+    }
+  },
+  "schema_version": 1
+}

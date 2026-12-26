@@ -30,7 +30,7 @@ stdlib alone.
 ## Everyday commands
 
 ```console
-make test       # Run the 65 unit tests
+make test       # Run the unit test suite
 make bench      # Run the benchmark (routing + behavioral eval checks)
 make doctor     # Run agtmls-doctor health check
 make check      # Run every check in checks.json
@@ -58,8 +58,8 @@ This runs:
 
 - `scripts/run-unit-tests.py`: Fast unit tests covering registry loading,
   manifest generation, packaging, and validation helpers.
-- `evals/`: Behavioral and routing eval test cases verifying skill matching and
-  prompt accuracy across all 30 skills.
+- `evals/`: Behavioral, routing, security, and uplift eval cases covering every
+  registered skill.
 - `scripts/bench.py`: Evaluates benchmark routing and behavioral assertions.
 
 ## Release model

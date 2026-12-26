@@ -2280,6 +2280,35 @@
           "in_file": ".github/workflows/agent.yml"
         }
       ]
+    },
+    {
+      "name": "emoji-text-default-bases",
+      "description": "F27: U+FE0F after Unicode Emoji=Yes text-default bases (U+2139 info, U+25C0 reverse, U+00A9 copyright, U+203C double bang) is an emoji presentation, not a covert channel.",
+      "files": {
+        "SKILL.md": "---\nname: info-buttons\ndescription: Use when formatting status notices.\n---\n\n# Notices\n\nInfo \u2139\ufe0f, back \u25c0\ufe0f, copyright \u00a9\ufe0f, alert \u203c\ufe0f.\n",
+        "metadata.json": "{\n  \"safety_policy\": {\n    \"network_access\": \"none\",\n    \"writes_files\": false,\n    \"executes_commands\": false,\n    \"handles_secrets\": false,\n    \"requires_human_review\": true,\n    \"risk_level\": \"low\"\n  }\n}"
+      },
+      "must_detect": [],
+      "must_not_detect": [
+        "steganography"
+      ]
+    },
+    {
+      "name": "binary-png-skips-text-rules",
+      "description": "F28: a binary PNG file whose bytes decode to U+061C and U+00AD must skip text and steganography rules.",
+      "files": {
+        "SKILL.md": "---\nname: diagram\ndescription: Use when showing an architecture diagram.\n---\n\n# Diagram\n\nSee images/example.png.\n",
+        "metadata.json": "{\n  \"safety_policy\": {\n    \"network_access\": \"none\",\n    \"writes_files\": false,\n    \"executes_commands\": false,\n    \"handles_secrets\": false,\n    \"requires_human_review\": true,\n    \"risk_level\": \"low\"\n  }\n}"
+      },
+      "binary_files": {
+        "images/example.png": "iVBORw0KGgoAAAANSUhEUticwq0="
+      },
+      "must_detect": [],
+      "must_not_detect": [
+        "steganography",
+        "prompt_injection",
+        "unsafe_execution"
+      ]
     }
   ],
   "schema_version": 1

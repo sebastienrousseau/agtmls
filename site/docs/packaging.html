@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packaging and Distribution - AgtMLS Manual</title>
+<style>
+body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.55; }
+header, main, footer { max-width: 980px; margin: 0 auto; padding: 20px 24px; }
+header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
+header > div { max-width: 980px; margin: 0 auto; }
+nav { font-size: 0.92em; margin-top: 8px; }
+pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+</style>
+</head>
+<body>
+<header><div>
+<a href="../index.html">AgtMLS Registry Catalog</a>
+<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+</div></header>
+<main data-page="packaging">
+<h1>Packaging and Distribution</h1>
+<p>AgtMLS ships as a zero-dependency Python package and generated distribution manifests derived from <code>.claude-plugin/plugin.json</code> (Decision D1 B).</p>
+<h2>Supported distribution channels</h2>
+<p>| Channel | Source | Command | | :--- | :--- | :--- | | PyPI (<code>uvx</code>) | <code>pyproject.toml</code> | <code>uvx agtmls==&lt;version&gt; --version</code> | | PyPI (<code>pipx</code> / <code>pip</code>) | <code>pyproject.toml</code> | <code>pipx install agtmls==&lt;version&gt;</code> | | Homebrew | [<code>pkg/homebrew/agtmls.rb</code>](../pkg/homebrew/agtmls.rb) | <code>brew install --formula pkg/homebrew/agtmls.rb</code> | | Nix flake | [<code>pkg/nix/flake.nix</code>](../pkg/nix/flake.nix) | <code>nix run ./pkg/nix -- --version</code> | | Agent plugins | <code>providers.json</code> (7 runtimes) | See [<code>README.md</code>](../README.md) |</p>
+<h2>Regenerating packaging assets</h2>
+<p>Homebrew and Nix manifests are derived from <code>.claude-plugin/plugin.json</code> and gated in CI by <code>scripts/generate-packaging.py --check</code>:</p>
+<pre><code>python3 scripts/generate-packaging.py --write
+python3 scripts/generate-packaging.py --check</code></pre>
+<h2>Container images</h2>
+<p>Container images are deliberately <strong>not applicable</strong> for AgtMLS (Decision D1 B; see [<code>docs/PUBLISHING.md</code>](PUBLISHING.md#container-images-decision-d1-b)). CI consumers already have pinned <code>uvx agtmls==&lt;version&gt;</code> and <code>agtmls-action</code> without carrying an OS base image that requires continuous CVE patching.</p>
+<h2>Post-install verification</h2>
+<p>After installing from any channel, verify the binary and bundled registry:</p>
+<pre><code>agtmls --version
+agtmls doctor --installed</code></pre>
+</main>
+<footer><p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. Dual-licensed under Apache-2.0 OR MIT.</p></footer>
+</body>
+</html>

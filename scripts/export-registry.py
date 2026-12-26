@@ -39,6 +39,53 @@ def copytree(src: Path, dst: Path) -> None:
     shutil.copytree(src, dst, ignore=ignore)
 
 
+def _inject_frontmatter_lines(skill_md: Path, extra_lines: list[str]) -> None:
+    text = skill_md.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        return
+    parts = text.split("\n---\n", 1)
+    if len(parts) != 2:
+        return
+    skill_md.write_text(parts[0] + "\n" + "\n".join(extra_lines) + "\n---\n" + parts[1], encoding="utf-8")
+
+
+def _export_claude_invocation(skill_dir: Path, invocation: str, hint: str | None) -> None:
+    lines: list[str] = []
+    if invocation == "user":
+        lines += ["disable-model-invocation: true", "user-invocable: true"]
+    if hint:
+        lines.append(f"argument-hint: {json.dumps(hint)}")
+    _inject_frontmatter_lines(skill_dir / "SKILL.md", lines)
+
+
+def _export_codex_invocation(skill_dir: Path, invocation: str, hint: str | None) -> None:
+    agents_dir = skill_dir / "agents"
+    agents_dir.mkdir(parents=True, exist_ok=True)
+    yaml_lines: list[str] = []
+    if invocation == "user":
+        yaml_lines.append("allow_implicit_invocation: false")
+    if hint:
+        yaml_lines.append(f"argument_hint: {json.dumps(hint)}")
+    (agents_dir / "openai.yaml").write_text("\n".join(yaml_lines) + "\n", encoding="utf-8")
+
+
+def apply_invocation_exports(skill_dir: Path, provider: str) -> None:
+    """Emit agent-native invocation flags and argument-hint into exported skills (P1.10, P1.11)."""
+    meta_path = skill_dir / "metadata.json"
+    if not meta_path.is_file():
+        return
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    invocation = str(meta.get("invocation", "model"))
+    raw_hint = meta.get("argument_hint")
+    hint = raw_hint.strip() if isinstance(raw_hint, str) and raw_hint.strip() else None
+    if invocation != "user" and not hint:
+        return
+    if provider in {"anthropic", "claude"}:
+        _export_claude_invocation(skill_dir, invocation, hint)
+    elif provider in {"openai", "codex"}:
+        _export_codex_invocation(skill_dir, invocation, hint)
+
+
 def _reproducible_filter(tarinfo: tarfile.TarInfo) -> tarfile.TarInfo:
     tarinfo.uid = 0
     tarinfo.gid = 0
@@ -102,7 +149,9 @@ def build(out_dir: Path, provider: str, profile: str | None, bundle: list[str]) 
         staging = Path(td) / "agtmls"
         (staging / "skills").mkdir(parents=True)
         for skill_path in selected_skill_paths(profile, bundle):
-            copytree(skill_path, staging / "skills" / skill_path.name)
+            dst = staging / "skills" / skill_path.name
+            copytree(skill_path, dst)
+            apply_invocation_exports(dst, provider)
         for rel in ["commands", "system-prompts"]:
             if (ROOT / rel).exists():
                 copytree(ROOT / rel, staging / rel)

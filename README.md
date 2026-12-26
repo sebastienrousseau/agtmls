@@ -16,10 +16,14 @@
 <p align="center">
   <a href="https://github.com/sebastienrousseau/agtmls/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/agtmls/validate.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://pypi.org/project/agtmls/"><img src="https://img.shields.io/pypi/v/agtmls.svg?style=for-the-badge&color=fc8d62&logo=python" alt="Registry" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/agtmls/tree/main/docs"><img src="https://img.shields.io/badge/docs-reference-blue.svg?style=for-the-badge&labelColor=555555&logo=markdown" alt="Docs" height="28" /></a>
+  <a href="https://sebastienrousseau.com/agtmls/"><img src="https://img.shields.io/badge/docs-user%20manual-blue.svg?style=for-the-badge&labelColor=555555&logo=markdown" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/agtmls"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/agtmls?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE-APACHE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/agtmls/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/python-3.10%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.10+" height="28" /></a>
+</p>
+
+<p align="center">
+  <img src="https://cloudcdn.pro/agtmls/v1/images/demo-0.0.36.gif" alt="AgtMLS CLI demo: registry stats, static security analysis across all 33 skills, digest-verified install and verify, and fleet audit" width="100%" />
 </p>
 
 ---
@@ -28,36 +32,40 @@
 
 **Getting started**
 
-- [Install](#install) — Python package, `uvx` / `pipx`, agent plugins, workspace
-  symlinks, source
-- [Requirements](#requirements) — toolchain floor, platforms
-- [Quick Start](#quick-start) — list, inspect, audit and verify in one session
+- [Install](#install): Python package, `uvx` / `pipx`, Homebrew / Nix, agent
+  plugins, workspace symlinks, source
+- [Requirements](#requirements): minimum-toolchain policy, platforms
+- [Quick Start](#quick-start): list, inspect, audit, install, verify and fleet
+  in one session
 
 **The AgtMLS ecosystem**
 
-- [The AgtMLS ecosystem](#the-agtmls-ecosystem) — `agtmls-spec`, `agtmls-core`,
-  `agtmls-wasm`, `agtmls-action`, `agtmls-mcp`, `agtmls-lsp`
+- [The AgtMLS ecosystem](#the-agtmls-ecosystem): `agtmls-spec`, `agtmls-core`,
+  `agtmls-wasm`, `agtmls-action`, `agtmls-mcp`, `agtmls-lsp`,
+  `agtmls-scorecard`
 
 **Library reference**
 
-- [Capabilities at a glance](#capabilities-at-a-glance) — the current surface by
+- [Capabilities at a glance](#capabilities-at-a-glance): the current surface by
   theme
-- [Ecosystem comparison](#ecosystem-comparison) — why no matrix is published yet
-- [Benchmarks](#benchmarks) — headline numbers; full tables in [`BENCHMARKS.md`](BENCHMARKS.md)
-- [Features](#features) — discipline pipeline, editorial doctrine, skill
+- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at
+  [`docs/COMPARISON.md`](docs/COMPARISON.md)
+- [Benchmarks](#benchmarks): headline numbers; full tables in [`BENCHMARKS.md`](BENCHMARKS.md)
+- [Features](#features): discipline pipeline, editorial doctrine, skill
   contract, CLI
-- [Configuration](#configuration) — bundles, providers, profiles, environment
-- [Examples](#examples) — runnable example index
+- [Configuration](#configuration): bundles, providers, profiles, environment
+- [Examples](#examples): runnable example index
 
 **Operational**
 
-- [When not to use AgtMLS](#when-not-to-use-agtmls) — limitations
-- [Development](#development) — make targets, the check gate, CI
-- [Security](#security) — boundaries, the analyzer, install verification,
-  release evidence
-- [Documentation](#documentation) — all reference docs
-- [Stability guarantees](#stability-guarantees) — SemVer axis, output stability,
-  minimum toolchain discipline
+- [When not to use AgtMLS](#when-not-to-use-agtmls): limitations
+- [Development](#development): make targets, fuzzing, the check gate, CI
+- [Security](#security): reporting, boundaries, fuzzing, the analyzer, install
+  verification, release evidence
+- [Documentation](#documentation): user manual, CLI reference, developer docs,
+  family map and all reference docs
+- [Stability guarantees](#stability-guarantees): SemVer axis, output stability,
+  deprecation window, minimum-toolchain policy
 - [License](#license)
 
 ---
@@ -85,6 +93,8 @@ uvx agtmls==0.0.35 install rust claude --skills-only --bundle noyalib
 # Persistent installation
 pipx install agtmls==0.0.35
 agtmls install rust claude
+agtmls install rust claude --user       # install into user-level runtime directory
+agtmls install rust claude --upgrade    # upgrade using released-digests ledger, keeping hand edits
 
 # Or into the current environment
 pip install agtmls==0.0.35
@@ -94,6 +104,21 @@ Each command names a release, so what runs is what was audited and signed;
 `agtmls audit` flags an unpinned runner (`AGT-SUPPLY-001`) in other
 repositories' instructions, and this one follows the same rule. Every
 release moves these pins.
+
+### Homebrew and Nix
+
+Generated package definitions live in-repo and are smoke-checked in CI:
+
+```bash
+# Homebrew formula (macOS and Linuxbrew)
+brew install --formula pkg/homebrew/agtmls.rb
+
+# Nix flake (run or install from a checkout)
+nix run ./pkg/nix -- --version
+```
+
+See [`docs/packaging.md`](docs/packaging.md) for package-manager details and
+APM (`apm.yml`), `skills.sh` (`skills.sh.json`), and `gh skill` interop.
 
 ### As an agent plugin
 
@@ -146,28 +171,33 @@ make DESTDIR=/tmp/stage install
 
 ## Requirements
 
-- **Python 3.10 or newer.** CI runs Python 3.10 to 3.14 on Ubuntu and macOS for
-  every push to `main`, and the floor and ceiling (3.10, 3.14) on pull requests.
-  The floor policy is in [`docs/POLICIES.md`](docs/POLICIES.md).
-- **No runtime dependencies.** Standard library only.
-- **Platforms.** Linux and macOS, both in CI; other POSIX systems are expected
-  to work but are not tested.
-- **Git**, for the workspace and source installs. Maintainer commits and tags
-  are signed with the OpenSSH keys in [`KEYS.asc`](KEYS.asc).
+- **Python 3.10 or newer.** CI tests Python 3.10 to 3.14 on Ubuntu and macOS
+  for every push to `main`, and the floor and ceiling (3.10, 3.14) on pull
+  requests and on Windows. The floor rises only when the oldest supported
+  Python version reaches upstream end of life; the policy and CI inventory are
+  recorded in [`docs/POLICIES.md`](docs/POLICIES.md).
+- **No runtime dependencies.** Standard library only (`dependencies = []` in
+  `pyproject.toml`).
+- **Platforms.** Linux, macOS and Windows are all tested in CI (Linux and macOS
+  run the full check gate; `.github/workflows/windows.yml` runs the CLI
+  install, verify and uninstall suite on Windows).
+- **Git**, for workspace and source installs. Maintainer commits and tags are
+  signed with the OpenSSH keys in [`KEYS.asc`](KEYS.asc).
 
 ---
 
 ## Quick Start
 
 ```bash
-agtmls list                              # the 31 registered skills
+agtmls list                              # the 33 registered skills
 agtmls list commands                     # slash commands
 agtmls search debugging                  # search by topic or tag
 agtmls show anti-slop-pr-and-writing     # metadata, risk level and instructions
 agtmls audit --all --strict              # static security analysis of every skill
 agtmls install rust claude               # verify the registry, install, write a lockfile
 agtmls verify claude                     # re-check the installed tree against it
-agtmls doctor                            # local health checks
+agtmls fleet .                           # audit every workspace under a directory
+agtmls doctor                            # local health and listing-budget checks
 ```
 
 `install` refuses with exit `3` if the registry does not match its own
@@ -194,6 +224,7 @@ the same specification for other surfaces.
 | [`agtmls-action`](https://github.com/sebastienrousseau/agtmls-action) | GitHub Action emitting SARIF to code scanning | Audit skills in pull requests |
 | [`agtmls-mcp`](https://github.com/sebastienrousseau/agtmls-mcp) | Model Context Protocol server over stdio | Give an agent registry tools and resources |
 | [`agtmls-lsp`](https://github.com/sebastienrousseau/agtmls-lsp) | Language server: diagnostics, frontmatter completion, code actions | Author skills in an editor |
+| [`agtmls-scorecard`](https://github.com/sebastienrousseau/agtmls-scorecard) | Automated rubric scorer against [`docs/SCORECARD.md`](docs/SCORECARD.md) | Gate repository quality in CI |
 
 ---
 
@@ -207,19 +238,34 @@ the same specification for other surfaces.
 | Registry | 4 subagents (`anti-slop-editor`, `security-sentinel`, `skill-author`, `registry-auditor`), in [`agents/`](agents/) | Shipped |
 | Integrity | Per-skill SHA-256 `integrity` digest, verified before install and recorded in a lockfile | Shipped |
 | Integrity | `agtmls verify`: modified, missing and unmanaged skills, exit `3` on drift | Shipped |
-| Analysis | Static analyzer with stable rule IDs (`AGT-STEG-*`, `AGT-INJ-*`, `AGT-EXEC-*`, `AGT-EXFIL-*`, `AGT-CAP-*`, `AGT-POLICY-*`), gated against an adversarial corpus | Shipped; heuristic, see [Security](#security) |
-| Providers | 4 native agents, 6 plugin targets, 13 export targets, in [`providers.json`](providers.json) | Shipped |
+| Upgrades | `install --upgrade` (released-digests and rename ledgers), pre-write snapshots (`agtmls restore`), crash-safe transactions | Shipped |
+| Analysis | Static analyzer with stable rule IDs (`AGT-STEG-*`, `AGT-INJ-*`, `AGT-EXEC-*`, `AGT-EXFIL-*`, `AGT-CAP-*`, `AGT-POLICY-*`, `AGT-DRIFT-*`), gated against an adversarial corpus | Shipped; heuristic, see [Security](#security) |
+| Fleet & policy | `agtmls fleet` (text, JSON, SARIF), `agtmls policy` (`agtmls-policy.json`), `audit --diff`, `audit --discovered` consent fingerprints | Shipped |
+| Providers | 4 native agents, 7 plugin targets, 13 export targets, in [`providers.json`](providers.json), plus `install --user` | Shipped |
+| MCP & interop | SEP-2640 `skill://` resources (`agtmls serve-mcp`), Homebrew (`pkg/homebrew/agtmls.rb`), Nix (`pkg/nix/flake.nix`), `apm.yml`, `skills.sh.json`, `gh skill` | Shipped |
 | Profiles | 6 named profiles (`minimal`, `polyglot`, `noyalib`, `security`, `research`, `discipline`), in [`profiles.json`](profiles.json) | Shipped |
-| Supply chain | SPDX 2.3 and CycloneDX 1.6 SBOMs, an in-toto statement, signed tags, one-build releases audited after publishing | Shipped |
+| Supply chain | SPDX 2.3 and CycloneDX 1.7 skill SBOMs, in-toto provenance, OCI 1.1 layout export (`oci-export`), compliance evidence export (`evidence-export`), signed tags, one-build releases | Shipped |
 
 ---
 
 ## Ecosystem comparison
 
-No comparison matrix is published yet. A matrix is only worth reading if every
-cell is sourced and dated for each project it names, and that evidence has not
-been gathered. [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) documents the AgtMLS
-repositories themselves.
+Every cell is dated to our 2026-12-09 inspection of each upstream repository.
+AgtMLS focuses on deterministic, offline verification and interoperates with
+adjacent installers via generated manifests rather than replacing them.
+
+| Project | Content-addressed lockfile | Signed registry & provenance | Static security & capability honesty | Zero runtime deps |
+| :--- | :---: | :---: | :---: | :---: |
+| **AgtMLS** | Yes (`sha256` + `verify`) | Yes (SSH + Sigstore + PEP 740) | Yes (57 rules + `AGT-CAP-*`) | Yes (stdlib only) |
+| **Microsoft APM** | Yes (lockfile) | Partial (Git refs) | Org policy only | No |
+| **`gh skill`** | Tree-SHA provenance | Tag / SHA pin | No | Bundled in `gh` |
+| **`skills.sh`** | No | No | No | No |
+| **Cisco `skill-scanner`** | No (scanner only) | No (scanner only) | Yes (YARA, dataflow, LLM) | No |
+| **Snyk `agent-scan`** | No (scanner only) | No (scanner only) | Yes (agent & MCP config) | No |
+| **`obra/superpowers`** | No | No | No | Markdown pack |
+
+See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the dated evidence,
+adoption snapshots and interoperability details.
 
 ---
 
@@ -337,14 +383,26 @@ metadata:
 `agtmls` (or `python3 scripts/agtmls.py` in a clone) dispatches every registry operation:
 
 ```bash
-agtmls doctor                     # local health
+agtmls doctor                     # local health and token-budget inventory
 agtmls status
 agtmls check                      # every check in checks.json
 agtmls audit --all --strict       # static security analysis
+agtmls audit --diff main..HEAD    # instruction-file and gate-loosening drift
+agtmls audit --discovered .       # discovered skills and consent fingerprints
+agtmls verify claude              # verify installed digests against lockfile
+agtmls restore --list             # inspect or restore pre-write snapshots
+agtmls fleet .                    # audit workspaces across a directory tree
+agtmls policy                     # evaluate local agtmls-policy.json rules
+agtmls serve-mcp                  # stdio MCP server exposing skill:// resources
+agtmls evidence-export --format json
+agtmls registry-verify --registry file:///path/to/mirror
+agtmls oci-export --out-dir dist/oci
 agtmls list                       # registry discovery
 agtmls search yaml
 agtmls show anti-slop-pr-and-writing
 agtmls stats
+agtmls check-claims               # verify README/doc counts against index
+agtmls usage --summary            # opt-in local session usage summary
 agtmls bench                      # evaluations and benchmarks
 agtmls scaffold-skill candidate-skill
 agtmls import-skill /path/to/external/skill --name candidate-skill
@@ -418,14 +476,14 @@ agtmls export --provider anthropic --profile noyalib --out-dir dist
 
 There is no `examples/` directory; the runnable examples are:
 
-- [Quick Start](#quick-start) — the everyday commands, in order.
-- [`docs/cli.md`](docs/cli.md) — the command-line reference.
-- [`templates/`](templates/) — what `agtmls scaffold-skill` renders a new skill
+- [Quick Start](#quick-start): the everyday commands, in order.
+- [`docs/cli.md`](docs/cli.md): the command-line reference.
+- [`templates/`](templates/): what `agtmls scaffold-skill` renders a new skill
   from.
 - [`evals/cases/`](evals/cases/) and
-  [`evals/behavioral/cases/`](evals/behavioral/cases/) — trigger and behavioural
+  [`evals/behavioral/cases/`](evals/behavioral/cases/): trigger and behavioural
   cases for every skill.
-- [`evals/security/corpus.json`](evals/security/corpus.json) — malicious and
+- [`evals/security/corpus.json`](evals/security/corpus.json): malicious and
   benign skills the analyzer is gated against.
 
 ---
@@ -456,24 +514,29 @@ make check      # every check in checks.json
 make test       # unit tests
 make bench      # routing and behavioural evaluations, benchmarks
 make doctor     # registry diagnostics
+make demo       # render .github/demo.gif from .github/demo.tape via VHS
 make clean      # caches and bytecode
 ```
 
 Local development needs Python 3.10+ and `make`.
 [`DEVELOPMENT.md`](DEVELOPMENT.md) reproduces every CI gate locally;
 [`docs/checks.md`](docs/checks.md) lists the checks, generated from
-`checks.json`. CI adds unit coverage (98% floor, library core 100%), ruff,
-CodeQL, SBOM schema validation, an API-breakage check and a wheel-size ceiling.
+`checks.json`. CI adds 100% unit/core/all coverage floors (`coverage-floor.json`),
+per-push replay of the five fuzz targets in `fuzz/`, ruff, CodeQL, SPDX and
+CycloneDX 1.7 SBOM schema validation, an API-breakage check and a wheel-size
+ceiling.
 
 ```text
 agtmls/
 ├── .claude-plugin/        # Claude Code plugin and marketplace manifests
-├── .github/               # Workflows, Dependabot, issue and PR templates
+├── .github/               # Workflows, Dependabot, demo tape, issue and PR templates
 ├── agents/                # Subagents
 ├── commands/              # Slash commands
 ├── completions/           # Generated shell completions
-├── docs/                  # Architecture, CLI, checks, ecosystem, policies
+├── docs/                  # Architecture, CLI, comparison, checks, ecosystem, packaging, policies
 ├── evals/                 # Trigger, behavioural and security suites
+├── fuzz/                  # Atheris harness, five parser targets and regression seeds
+├── pkg/                   # Generated Homebrew formula and Nix flake
 ├── references/            # Registry schema and bundle specifications
 ├── scripts/               # CLI, generators and validators (stdlib only)
 ├── share/man/man1/        # Generated manpage
@@ -487,22 +550,26 @@ agtmls/
 ├── mcp-resources.json     # MCP resource catalogue (generated)
 ├── profiles.json          # Named profiles
 ├── providers.json         # Native agents, plugin and export targets
-├── SBOM.spdx.json         # SPDX 2.3 SBOM (generated; CycloneDX alongside)
+├── SBOM.spdx.json         # SPDX 2.3 SBOM (generated; CycloneDX 1.7 alongside)
 ├── provenance.json        # Unsigned in-toto statement of registry state (generated)
-└── site/index.html        # Static catalogue (generated)
+└── site/                  # Static catalogue and multi-page User Manual (generated)
 ```
 
 ---
 
 ## Security
 
+**Vulnerability reporting:** report security issues privately according to
+[`SECURITY.md`](SECURITY.md); do not open public issues for undisclosed
+vulnerabilities.
+
 Two kinds of protection, and they are not equally strong. **Content addressing
 and install verification** are structural: a skill that differs from what the
 registry published is refused, whatever it contains. **The static analyzer** is
 first-stage triage: it flags known patterns of prompt injection, hidden Unicode,
 unsafe execution and capability escalation, and a determined author can evade it
-— packed or obfuscated payloads bypass static skill scanners over 90% of the
-time ([arXiv 2607.02357](https://arxiv.org/abs/2607.02357)).
+(packed or obfuscated payloads bypass static skill scanners over 90% of the
+time, [arXiv 2607.02357](https://arxiv.org/abs/2607.02357)).
 [`SECURITY.md`](SECURITY.md#boundaries-and-heuristics) lists which is which.
 
 ### Content addressing and install verification
@@ -518,7 +585,7 @@ recording what each skill hashed to. `verify` recomputes those digests:
 | Status | Meaning | Exit |
 | :--- | :--- | ---: |
 | *(clean)* | Every recorded skill is byte-identical to what was installed | `0` |
-| `MODIFIED` | Content changed since install — a local edit, or tampering | `3` |
+| `MODIFIED` | Content changed since install (a local edit, or tampering) | `3` |
 | `MISSING` | Recorded in the lockfile but no longer present | `3` |
 | `UNMANAGED` | Present but not installed by AgtMLS. Reported, never deleted | `0` |
 
@@ -529,7 +596,7 @@ behaviour.
 ### The static analyzer
 
 [`scripts/audit-skill.py`](scripts/audit-skill.py) inspects every file in a
-skill — markdown, shell, Python, JSON and anything executable — without running
+skill (markdown, shell, Python, JSON and anything executable) without running
 it. Each finding has a stable rule ID, so it can be suppressed, exported or
 tracked:
 
@@ -576,11 +643,25 @@ the expected rule IDs are committed
 finding, and records the import as unattested (`maturity: draft`, `risk_level:
 high`, `requires_human_review: true`).
 
+### Fuzzing and resource limits
+
+- **Parser fuzzing**: [`fuzz/targets.py`](fuzz/targets.py) defines five targets
+  covering every untrusted-input parser (`json_escapes`, `normalize`,
+  `audit_content`, `advisory_feed`, `checksums`). Atheris drives them on Linux
+  in CI (`.github/workflows/fuzz.yml`), and `tests/test_fuzz_targets.py` replays
+  committed seeds and seeded random inputs on every push across all platforms.
+  AgtMLS is not enrolled in Google OSS-Fuzz.
+- **Resource-exhaustion bounds**: binary files are detected and skipped by text
+  rules (`scripts/_lib/binary.py`), skill descriptions are capped at 1,024
+  characters, skill bodies at 500 lines and 5,000 tokens, and the aggregate
+  listing budget is ratcheted in CI (`scripts/check-listing-budget.py`).
+
 ### Release evidence
 
 - **SBOMs**: [`SBOM.spdx.json`](SBOM.spdx.json) (SPDX 2.3) and
-  `SBOM.cyclonedx.json` (CycloneDX 1.6) hash every shipped file; CI validates
-  both against their schemas.
+  `SBOM.cyclonedx.json` (CycloneDX 1.7, including per-skill digest and
+  capability properties) hash every shipped file; CI validates both against
+  their schemas.
 - **Provenance**: [`provenance.json`](provenance.json) is an unsigned in-toto
   statement of registry state, pinned to the SBOM's digest. The signed
   provenance of a release is the build attestation `release.yml` emits through
@@ -597,14 +678,27 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
+Primary entry points:
+
+- **User Manual**: [sebastienrousseau.com/agtmls](https://sebastienrousseau.com/agtmls/)
+  (rendered into `site/docs/` from in-repo Markdown on every release)
+- **CLI & Schema Reference**: [`docs/cli.md`](docs/cli.md)
+- **Developer Docs**: [`DEVELOPMENT.md`](DEVELOPMENT.md)
+- **Ecosystem & Family Map**: [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md)
+
 | Document | Purpose |
 | :--- | :--- |
 | [`CATALOG.md`](CATALOG.md) | Every skill, subagent and command in the registry. |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Layout, generator pipelines and adapter compilation. |
 | [`docs/cli.md`](docs/cli.md) | The command-line reference, with examples. |
+| [`docs/COMPARISON.md`](docs/COMPARISON.md) | Dated comparison against adjacent skill tools and scanners. |
 | [`docs/checks.md`](docs/checks.md) | Every check the gate runs, generated from `checks.json`. |
-| [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) | The AgtMLS repositories and their state. |
-| [`docs/POLICIES.md`](docs/POLICIES.md) | Toolchain floor and support policy. |
+| [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) | The AgtMLS repositories and their lockstep release state. |
+| [`docs/IMPLEMENTATION-PLAN.md`](docs/IMPLEMENTATION-PLAN.md) | Family roadmap, scored audit and findings tracker. |
+| [`docs/MIGRATION.md`](docs/MIGRATION.md) | Upgrade and snapshot-restore guide across `0.0.x` releases. |
+| [`docs/packaging.md`](docs/packaging.md) | Homebrew, Nix, APM, `skills.sh` and `gh skill` packaging guide. |
+| [`docs/POLICIES.md`](docs/POLICIES.md) | Toolchain floor, CI dependency inventory and support policy. |
+| [`SCOPE.md`](SCOPE.md) | In-scope deliverables and explicit non-goals. |
 | [`DEVELOPMENT.md`](DEVELOPMENT.md) | Developer workflow and local reproduction of CI. |
 | [`RELEASE.md`](RELEASE.md) | How a release is built, published and audited. |
 | [`AGENTS.md`](AGENTS.md) | Invariants for AI-assisted contributors. |
@@ -625,13 +719,20 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
   under **Breaking**, and CI checks the public Python API against the last
   release.
 - **Output stability**: every generated artifact is deterministic and checked in
-  CI with `--check`. The wheel and sdist are byte-reproducible: built with the
-  commit's time as `SOURCE_DATE_EPOCH`, they come out identical on Linux and
-  macOS and from any checkout path, which CI checks on every change. Build
-  provenance and `SHA256SUMS` tie each release asset to the commit that built
-  it.
-- **Minimum toolchain**: Python 3.10 is the floor. It is raised only when 3.10
-  reaches upstream end of life ([`docs/POLICIES.md`](docs/POLICIES.md)).
+  CI with `--check`. A behaviour change to emitted digests, lockfiles, SARIF or
+  JSON schemas counts as breaking even when no CLI flag moves. The wheel and
+  sdist are byte-reproducible: built with the commit's time as
+  `SOURCE_DATE_EPOCH`, they come out identical on Linux and macOS and from any
+  checkout path, which CI checks on every change. Build provenance and
+  `SHA256SUMS` tie each release asset to the commit that built it.
+- **Deprecation window**: removed or renamed skills keep alias entries in
+  `renames.json` and historical digests in `released-digests.json` so
+  `agtmls install --upgrade` migrates existing workspaces cleanly; CLI flags
+  and rule IDs are deprecated in [`CHANGELOG.md`](CHANGELOG.md) for at least
+  one release before removal.
+- **Minimum toolchain policy**: Python 3.10 is the floor (`requires-python =
+  ">=3.10"`). It rises only when 3.10 reaches upstream end of life, with the
+  rationale and CI matrix recorded in [`docs/POLICIES.md`](docs/POLICIES.md).
 
 ---
 

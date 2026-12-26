@@ -15,5 +15,9 @@
       "prompt": "which noyalib CI gate failed",
       "owner": "noyalib-ci-and-release"
     }
+  ],
+  "stay_quiet": [
+    "add a docstring to this single Python function",
+    "explain what a SQL left join returns"
   ]
 }

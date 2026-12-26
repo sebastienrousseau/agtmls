@@ -196,6 +196,15 @@ def skill_entry(skill_md: Path) -> dict[str, object]:
             "routing": (ROOT / "evals" / "cases" / f"{name}.json").exists(),
             "behavioral": (ROOT / "evals" / "behavioral" / "cases" / f"{name}.json").exists(),
         },
+        "verified": {
+            "status": (
+                "verified"
+                if (ROOT / "evals" / "cases" / f"{name}.json").exists()
+                and (ROOT / "evals" / "behavioral" / "cases" / f"{name}.json").exists()
+                else "unverified"
+            ),
+            "uplift_case": (ROOT / "evals" / "uplift" / "cases" / f"{name}.json").exists(),
+        },
     }
     skill["quality"] = quality_score(skill)
     return skill

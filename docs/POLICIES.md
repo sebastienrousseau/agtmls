@@ -26,3 +26,23 @@ CLI or the registry format, and `CHANGELOG.md` marks such changes under
 
 How to report a vulnerability, and what the analyzer does and does not
 prove, is in [`SECURITY.md`](../SECURITY.md).
+
+## CI dependency inventory
+
+The shipped package has zero runtime dependencies (`dependencies = []` in
+`pyproject.toml`). CI workflows install only hash-pinned tooling from
+`.github/requirements/*.txt`, gated by `scripts/check-dependencies.py` against
+`dependency-baseline.json` (which may only shrink) and audited against PyPI
+and OSV in `supply-chain.yml`:
+
+| Requirements file | Purpose |
+| :--- | :--- |
+| `build.txt` | PEP 517 `build` frontend and `hatchling` for reproducible sdist and wheel builds |
+| `coverage.txt` | `coverage.py` to hold the 100% statement and branch coverage floors |
+| `fuzz.txt` | `atheris` coverage-guided fuzzer for untrusted-input parsers |
+| `griffe.txt` | Public Python API breakage check against the previous release tag |
+| `ruff.txt` | Static lint check across `scripts/`, `src/` and `tests/` |
+| `sbom-validators.txt` | `spdx-tools` and `cyclonedx-python-lib` schema validators |
+| `skills-ref.txt` | Upstream `agentskills.io` reference validator |
+| `supply-chain.txt` | `pip-audit`, `actionlint` and `zizmor` for advisory and workflow auditing |
+| `twine.txt` | `twine check` during release dry runs |

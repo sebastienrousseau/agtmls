@@ -119,12 +119,12 @@ class NativeAgentParityTests(unittest.TestCase):
 
     def test_the_installer_script_accepts_every_native_agent(self) -> None:
         text = (ROOT / "scripts" / "setup-workspace.sh").read_text(encoding="utf-8")
-        labels = set()
-        for line in text.splitlines():
-            head = line.strip().split(")", 1)[0]
-            if line.strip().endswith(";;") and ")" in line and "*" not in head:
-                labels.update(head.split("|"))
-        self.assertLessEqual(self.native(), labels)
+        self.assertIn("capabilities.py", text)
+        from _lib import capabilities
+
+        for name in self.native():
+            dot, prompt = capabilities.agent_config(name, ROOT)
+            self.assertTrue(dot and prompt)
 
     def test_agent_paths_come_from_providers_json(self) -> None:
         data = json.loads((ROOT / "providers.json").read_text(encoding="utf-8"))
@@ -239,34 +239,45 @@ class CliDispatchTests(unittest.TestCase):
         "bench": [],
         "bump-version": ["--check"],
         "check": [],
+        "check-claims": ["transcript.json"],
         "diff": ["--from", "index.json"],
         "docs-site": ["--check"],
         "doctor": [],
         "evidence": ["--skill", "probe", "--command", "make test"],
-        "evolve": ["transcript.md", "--skill-name", "probe"],
+        "evidence-export": ["--format", "json"],
+        "evolve": ["transcript.md", "transcript2.md", "--skill-name", "probe", "--reason", "repeated"],
         "export": ["--provider", "generic"],
+        "fleet": ["."],
         "import-skill": ["source.md"],
         "index": ["--check"],
         "install": ["rust", "claude"],
+        "interop": ["--check"],
         "list": [],
         "mcp-resources": ["--check"],
         "next-version": [],
+        "oci-export": ["--out-dir", "dist/oci"],
+        "packaging": ["--check"],
         "plugin-manifests": ["--check"],
+        "policy": ["--policy", "agtmls-policy.json"],
         "profiles": [],
         "propose-skill": ["transcript.md", "--skill-name", "probe"],
         "providers": [],
         "provenance": ["--check"],
         "provider-install": ["--provider", "openai", "--target", "."],
+        "registry-verify": ["--registry", "file:///tmp/mirror"],
         "release-check": [],
         "release-dry-run": [],
         "release-pack": [],
+        "restore": ["--list"],
         "sbom": ["--check"],
         "scaffold-skill": ["probe"],
         "search": ["yaml"],
+        "serve-mcp": [],
         "show": ["cross-language-port"],
         "stats": [],
         "status": [],
         "uninstall": ["claude"],
+        "usage": ["--json"],
         "verify": ["claude"],
         "verify-release-assets": ["--tag", "v0.0.1"],
         "optimize": ["--check"],

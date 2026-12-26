@@ -51,22 +51,43 @@ def audit(where: str) -> dict | str:
         return f"no report (exit {proc.returncode}): {proc.stderr.strip()[:200]}"
 
 
-def reported(report: dict) -> set[str]:
+def all_findings(report: dict) -> list[dict]:
     config = report.get("agent_config", {})
     findings = [f for s in report["skills"] for f in s["findings"] + s["suppressed"]]
-    findings += config.get("findings", []) + config.get("suppressed", [])
-    return {f["rule"] for f in findings}
+    return findings + config.get("findings", []) + config.get("suppressed", [])
 
 
-def check(entry: dict, report: dict) -> list[str]:
-    """What the report misses: an expected rule, or an expected policy value."""
-    problems = [f"{entry['repo']}: {rule} not reported" for rule in sorted(set(entry["rules"]) - reported(report))]
+def reported(report: dict) -> set[str]:
+    return {f["rule"] for f in all_findings(report)}
+
+
+def _extension_problems(entry: dict, found: list[dict]) -> list[str]:
+    problems: list[str] = []
+    for ext in entry.get("must_not_report_in_extensions", []):
+        hits = sorted({f["file"] for f in found if str(f.get("file", "")).lower().endswith(ext.lower())})
+        if hits:
+            problems.append(f"{entry['repo']}: unexpected finding(s) in {ext} file(s): {', '.join(hits)}")
+    return problems
+
+
+def _policy_problems(entry: dict, report: dict) -> list[str]:
     policies = {s["path"]: s["policy"] for s in report["skills"]}
+    problems: list[str] = []
     for path, expected in sorted(entry.get("policy", {}).items()):
         actual = policies.get(path, {})
         problems += [f"{entry['repo']}: {path} {key} is {actual.get(key)!r}, expected {value!r}"
                      for key, value in sorted(expected.items()) if actual.get(key) != value]
     return problems
+
+
+def check(entry: dict, report: dict) -> list[str]:
+    """What the report misses or unexpectedly reports."""
+    found = all_findings(report)
+    seen = {f["rule"] for f in found}
+    problems = [f"{entry['repo']}: {rule} not reported" for rule in sorted(set(entry["rules"]) - seen)]
+    problems += [f"{entry['repo']}: {rule} must not be reported"
+                 for rule in sorted(set(entry.get("must_not_report", [])) & seen)]
+    return problems + _extension_problems(entry, found) + _policy_problems(entry, report)
 
 
 def run_one(entry: dict, clones: Path | None) -> list[str]:

@@ -14,5 +14,9 @@
     "use agent loop design for this task",
     "set up a recurring agent loop that stops once its checks pass"
   ],
-  "skill": "agent-loop-design"
+  "skill": "agent-loop-design",
+  "stay_quiet": [
+    "convert this CSV column from strings to integers",
+    "what HTTP status code means rate limited"
+  ]
 }

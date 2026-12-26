@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+version = 1
+
+[[annotations]]
+path = [
+  "*.json",
+  "*.jsonc",
+  "*.asc",
+  "*.svg",
+  "ALLOWED_SIGNERS",
+  ".agtmls/**",
+  ".agents/**",
+  ".claude-plugin/**",
+  ".codex-plugin/**",
+  ".cursor-plugin/**",
+  ".devcontainer/**",
+  ".github/demo.gif",
+  ".kimi-plugin/**",
+  "assets/**",
+  "attestations/**",
+  "benchmarks/**",
+  "completions/**",
+  "docs/evidence/**",
+  "evals/**",
+  "fuzz/corpus/**",
+  "packs/**",
+  "share/**",
+  "site/**",
+  "skills/**/metadata.json",
+  "templates/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
+SPDX-License-Identifier = "Apache-2.0 OR MIT"
+
+[[annotations]]
+path = [".github/requirements/*.txt", ".github/requirements/*.in"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
+SPDX-License-Identifier = "Apache-2.0 OR MIT"

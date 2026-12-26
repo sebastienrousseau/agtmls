@@ -15,5 +15,9 @@
       "prompt": "raise line coverage to 98 percent",
       "owner": "noyalib-coverage-campaign"
     }
+  ],
+  "stay_quiet": [
+    "create an empty .gitkeep file in assets/",
+    "explain what JSON stands for"
   ]
 }

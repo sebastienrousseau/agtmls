@@ -90,6 +90,9 @@ def print_coverage(coverage: dict) -> None:
     print(f"  source: git commit {commit}" if commit else "  source: not a git checkout, so it cannot be pinned to a commit")
     print(f"  {coverage['skills_audited']} distinct skill(s) audited from {coverage['skills_found']} location(s) "
           f"({coverage['duplicate_copies']} identical copies), {coverage['files_audited']} file(s) read")
+    binaries = coverage.get("binary_files") or {}
+    if binaries.get("count"):
+        print(f"  {binaries['count']} binary file(s) skipped: {_listed(binaries['paths'])}")
     if coverage["agent_configs_audited"]:
         print(f"  {len(coverage['agent_configs_audited'])} agent configuration file(s) audited")
     for name, paths in coverage["divergent_copies"].items():
@@ -356,6 +359,9 @@ def parse_args() -> tuple[argparse.ArgumentParser, argparse.Namespace]:
     parser.add_argument("path", nargs="?", type=Path, help="Path to a skill directory or Markdown file")
     parser.add_argument("--all", action="store_true", help="Audit all skills in the registry")
     parser.add_argument("--foreign", metavar="PATH|GIT-URL@SHA", help="Audit every skill in a repository that is not this registry")
+    parser.add_argument("--diff", metavar="BASE..HEAD", help="Audit a git diff for instruction-file and gate-loosening drift")
+    parser.add_argument("--diff-root", type=Path, default=ROOT, help="Git repository root for --diff")
+    parser.add_argument("--discovered", metavar="DIR", type=Path, help="Audit unmanaged skills discovered in a workspace")
     parser.add_argument("--strict", action="store_true", help="Fail on warnings (MEDIUM/LOW) as well as HIGH/CRITICAL")
     parser.add_argument("--pedantic", action="store_true", help="Also report emoji-presentation selectors (AGT-STEG-002, LOW)")
     parser.add_argument("--format", choices=["text", "json", "sarif"], default="text", help="Output format")
@@ -467,6 +473,12 @@ def report(fmt: str, scanned: int, found: tuple[list, list, list, list], baselin
 
 def main() -> int:
     parser, args = parse_args()
+    if args.diff:
+        from _lib import drift
+        return drift.run_diff_audit(args.diff, args.diff_root, args.format)
+    if args.discovered:
+        from _lib import discovered
+        return discovered.run_discovered_audit(args.discovered, args.format, args.strict)
     if not (args.foreign or args.path or args.all):
         parser.print_help(sys.stderr)
         return 2

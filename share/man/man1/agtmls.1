@@ -15,10 +15,10 @@ prompts, commands and subagents. Each skill is content-addressed, the index is
 signed, and an install is recorded in a lockfile that \fBverify\fR checks.
 .SH COMMANDS
 .TP
-\fBdoctor\fR [\-h] [\-\-target TARGET] [\-\-agent {aider,antigravity,claude,codex}] [\-\-skills\-only] [\-\-bundle BUNDLE] [\-\-installed]
+\fBdoctor\fR [\-h] [\-\-target TARGET] [\-\-agent {aider,antigravity,claude,codex}] [\-\-skills\-only] [\-\-bundle BUNDLE] [\-\-installed] [\-\-json]
 health checks for a checkout, or with \-\-installed the installed registry and a target.
 .TP
-\fBstatus\fR [\-h] [\-\-target TARGET] [\-\-agent {aider,antigravity,claude,codex}] [\-\-skills\-only] [\-\-bundle BUNDLE] [\-\-installed]
+\fBstatus\fR [\-h] [\-\-target TARGET] [\-\-agent {aider,antigravity,claude,codex}] [\-\-skills\-only] [\-\-bundle BUNDLE] [\-\-installed] [\-\-json]
 the same checks as doctor.
 .TP
 \fBcheck\fR [\-h]
@@ -63,8 +63,8 @@ rehearse a release without tagging or publishing.
 \fBverify-release-assets\fR [\-h] [\-\-tag TAG] [\-\-repo REPO] [\-\-out\-dir OUT_DIR]
 download a GitHub release and verify its checksums and tarball manifests.
 .TP
-\fBevolve\fR [\-h] \-\-skill\-name SKILL_NAME transcript
-turn a session transcript into a redacted skill\-evolution proposal.
+\fBevolve\fR [\-h] \-\-skill\-name SKILL_NAME [\-\-reason REASON] transcripts [transcripts ...]
+turn corroborated session transcripts into a redacted skill\-evolution proposal.
 .TP
 \fBevidence\fR [\-h] \-\-skill SKILL [\-\-command EVIDENCE_COMMANDS] [\-\-file FILE] [\-\-outcome OUTCOME]
 record a local skill invocation evidence event.
@@ -76,7 +76,13 @@ generate the MCP resource descriptors for the skills, or check them.
 generate every runtime's plugin manifest, or check them.
 .TP
 \fBsbom\fR [\-h] [\-\-write] [\-\-check]
-generate the SPDX 2.3 and CycloneDX 1.6 SBOMs, or check them.
+generate the SPDX 2.3 and CycloneDX 1.7 SBOMs, or check them.
+.TP
+\fBpackaging\fR [\-h] [\-\-write] [\-\-check]
+generate Homebrew and Nix packaging assets under pkg/, or check them.
+.TP
+\fBinterop\fR [\-h] [\-\-write] [\-\-check]
+generate APM and skills.sh interop manifests, or check them.
 .TP
 \fBprovenance\fR [\-h] [\-\-write] [\-\-check]
 generate the in\-toto SLSA provenance statement, or check it.
@@ -93,7 +99,34 @@ diff two index files.
 \fBrelease-check\fR [\-h]
 run the release\-focused checks.
 .TP
-\fBaudit\fR [\-h] [\-\-all] [\-\-foreign PATH|GIT\-URL@SHA] [\-\-strict] [\-\-pedantic] [\-\-json] [\-\-format {text,json,sarif}] [\-\-baseline BASELINE] [\-\-write\-baseline WRITE_BASELINE] [\-\-changed\-agent\-config BASE] [path]
+\fBrestore\fR [\-h] [\-\-list] [\-\-target TARGET] [\-\-json] [snapshot_id]
+list or restore pre\-write workspace snapshots.
+.TP
+\fBpolicy\fR [\-h] \-\-policy POLICY [\-\-audit\-json AUDIT_JSON] [\-\-target TARGET] [\-\-signed] [\-\-signer SIGNER] [\-\-publisher PUBLISHER] [\-\-json]
+validate and evaluate a local agtmls\-policy.json file.
+.TP
+\fBfleet\fR [\-h] [\-\-format {text,json,sarif}] [\-\-strict] directory
+run read\-only audit, lockfile verify and licence checks across repositories.
+.TP
+\fBcheck-claims\fR [\-h] [\-\-json] transcript
+verify session transcript claims against recorded tool outputs.
+.TP
+\fBusage\fR [\-h] [\-\-target TARGET] [\-\-record] [\-\-skill SKILL] [\-\-outcome {invoked,pass,fail,skipped}] [\-\-json]
+record or summarize opt\-in local skill usage with zero prompt text.
+.TP
+\fBserve-mcp\fR [\-h] [\-\-root ROOT]
+run the stdlib MCP server over stdio serving SEP\-2640 skill:// resources.
+.TP
+\fBevidence-export\fR [\-h] [\-\-format {json,csv}] [\-\-runs\-dir RUNS_DIR] [\-\-output OUTPUT]
+export supporting audit and invocation evidence as JSON or CSV.
+.TP
+\fBregistry-verify\fR [\-h] \-\-registry REGISTRY [\-\-policy POLICY] [\-\-json]
+verify a private file:// or https:// registry mirror against policy.
+.TP
+\fBoci-export\fR [\-h] \-\-out\-dir OUT_DIR [\-\-verify]
+export or verify an OCI 1.1 image layout of the registry.
+.TP
+\fBaudit\fR [\-h] [\-\-all] [\-\-foreign PATH|GIT\-URL@SHA] [\-\-diff BASE..HEAD] [\-\-diff\-root DIFF_ROOT] [\-\-discovered DIR] [\-\-strict] [\-\-pedantic] [\-\-json] [\-\-format {text,json,sarif}] [\-\-baseline BASELINE] [\-\-write\-baseline WRITE_BASELINE] [\-\-changed\-agent\-config BASE] [path]
 statically audit skills for prompt injection, steganography, and security risks.
 .TP
 \fBimport-skill\fR [\-h] [\-\-name NAME] [\-\-bundle BUNDLE] source
@@ -108,7 +141,7 @@ report filler and volatile lines in an always\-loaded markdown file.
 \fBpack\fR [\-h] [\-\-max\-tokens MAX_TOKENS] [\-\-allow\-partial] [\-\-output OUTPUT] [skills ...]
 pack skills and context into a token\-bounded Repomix XML block.
 .TP
-\fBinstall\fR [\-h] [\-\-target TARGET] [\-\-allow\-home] [\-\-skills\-only] [\-\-copy] [\-\-bundle BUNDLE] [\-\-profile PROFILE] [\-\-force] [\-\-dry\-run] [\-\-no\-verify] language {aider,antigravity,claude,codex}
+\fBinstall\fR [\-h] [\-\-target TARGET] [\-\-allow\-home] [\-\-skills\-only] [\-\-copy] [\-\-bundle BUNDLE] [\-\-profile PROFILE] [\-\-force] [\-\-dry\-run] [\-\-user] [\-\-upgrade] [\-\-no\-verify] language {aider,antigravity,claude,codex}
 install the skills, commands and prompt file for one agent into a repository.
 .TP
 \fBverify\fR [\-h] [\-\-target TARGET] [\-\-signatures] [\-\-live] [\-\-json] {aider,antigravity,claude,codex}

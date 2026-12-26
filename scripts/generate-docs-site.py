@@ -12,6 +12,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from _lib import docs_render  # noqa: E402  (scripts path first)
+
 OUT = ROOT / "site" / "index.html"
 
 
@@ -44,6 +47,11 @@ def render() -> str:
     provider_items = "".join(
         f"<li><code>{esc(name)}</code>: {esc(item['description'])}</li>"
         for name, item in sorted(providers["export_targets"].items())
+    )
+    doc_items = "".join(
+        f'<li><a href="docs/{esc(slug)}.html">{esc(title)}</a> (<code>{esc(rel)}</code>)</li>'
+        for slug, title, rel in docs_render.MANUAL_DOCS
+        if (ROOT / rel).is_file()
     )
     skills = "".join(rows)
     quality = index.get("quality", {}).get("average_score", 0)
@@ -93,6 +101,7 @@ footer {{ max-width: 1180px; margin: 0 auto; padding: 0 24px 32px; color: #4a556
 </tbody>
 </table>
 </section>
+<section><h2>Documentation Manual</h2><ul>{doc_items}</ul></section>
 <section><h2>Profiles</h2><ul>{profile_items}</ul></section>
 <section><h2>Export Targets</h2><ul>{provider_items}</ul></section>
 </main>
@@ -103,25 +112,36 @@ Dual-licensed under Apache-2.0 OR MIT.</p></footer>
 """
 
 
+def render_site() -> dict[str, str]:
+    """Render `site/index.html` and every manual page under `site/docs/`."""
+    return {"site/index.html": render(), **docs_render.render_manual_pages(ROOT)}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    rendered = render()
+    pages = render_site()
     if args.write:
-        OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(rendered, encoding="utf-8")
-        print(f"wrote {OUT.relative_to(ROOT)}")
+        for rel, content in sorted(pages.items()):
+            path = ROOT / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+        extra = len(pages) - 1
+        print("wrote site/index.html" if extra == 0 else f"wrote site/index.html (+{extra} manual page(s))")
         return 0
     if args.check:
-        current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-        if current != rendered:
-            print("FAIL: site/index.html is missing or stale; run python3 scripts/generate-docs-site.py --write")
+        stale = [
+            rel for rel, content in sorted(pages.items())
+            if not (ROOT / rel).is_file() or (ROOT / rel).read_text(encoding="utf-8") != content
+        ]
+        if stale:
+            print(f"FAIL: {', '.join(stale[:5])} missing or stale; run python3 scripts/generate-docs-site.py --write")
             return 1
-        print("OK: docs site is current")
+        print(f"OK: docs site is current ({len(pages)} page(s))")
         return 0
-    print(rendered, end="")
+    print(pages["site/index.html"], end="")
     return 0
 
 

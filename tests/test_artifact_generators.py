@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sys
 from unittest import mock
 
@@ -135,8 +136,7 @@ class DocsSiteTests(SubsetCase):
 
     def test_a_missing_page_is_reported_and_write_recreates_its_directory(self) -> None:
         self.preserve("site")
-        (self.path("site/index.html")).unlink()
-        self.path("site").rmdir()
+        shutil.rmtree(self.path("site"))
         self.assertEqual(self.drive("--check")[0], 1)
         self.assertEqual(self.drive("--write")[0], 0)
         self.assertTrue(self.path("site/index.html").exists())

@@ -19,7 +19,7 @@ REGISTRY_FILES := index.json profiles.json providers.json lifecycle.json checks.
 DESTDIR ?=
 PYTHON ?= python3
 
-.PHONY: help check test bench doctor clean build bump install uninstall man completions acceptance
+.PHONY: help check test bench doctor clean build bump install uninstall man completions acceptance demo
 
 help: ## Show this help message
 	@grep -h -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -44,6 +44,9 @@ completions: ## Generate shell completions for bash, zsh, fish
 
 man: ## Generate Unix manpage (agtmls.1)
 	$(PYTHON) scripts/generate-manpage.py --write
+
+demo: ## Render .github/demo.gif from .github/demo.tape via VHS
+	vhs .github/demo.tape
 
 bump: ## Bump patch version and regenerate artifacts
 	$(PYTHON) scripts/bump-version.py --version $$($(PYTHON) scripts/next-version.py)

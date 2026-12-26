@@ -14,5 +14,9 @@
     "use web research and source triage for this task",
     "find current sources on the web and judge which are credible"
   ],
-  "skill": "web-research-and-source-triage"
+  "skill": "web-research-and-source-triage",
+  "stay_quiet": [
+    "multiply two 2x2 matrices by hand",
+    "what does EOF stand for in Unix"
+  ]
 }

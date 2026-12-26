@@ -22,6 +22,7 @@ be replayed against any future reimplementation of the same ruleset.
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import subprocess
 import sys
@@ -43,6 +44,11 @@ def materialise(case: dict, root: Path) -> Path:
         path.write_text(content, encoding="utf-8")
         if name.endswith((".sh", ".bash")):
             path.chmod(0o755)
+    for name, encoded in case.get("binary_files", {}).items():
+        path = target / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(base64.b64decode(encoded))
+        path.chmod(0o755)
     return target
 
 

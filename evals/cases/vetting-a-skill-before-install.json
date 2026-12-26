@@ -15,5 +15,9 @@
       "prompt": "explain YAML merge keys",
       "owner": "yaml-domain-reference"
     }
+  ],
+  "stay_quiet": [
+    "reverse a string in Python",
+    "what is the syntax for a Markdown table"
   ]
 }

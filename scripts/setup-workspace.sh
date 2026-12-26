@@ -52,6 +52,7 @@ DRY_RUN=false
 # Symlinks assume the hub stays put. An installed wheel (uvx/pipx) lives in an
 # ephemeral cache, so --copy materialises real files instead of dangling links.
 COPY=false
+UPGRADE=false
 _args=("$@")
 _i=0
 while [[ $_i -lt ${#_args[@]} ]]; do
@@ -60,6 +61,7 @@ while [[ $_i -lt ${#_args[@]} ]]; do
     --copy) COPY=true ;;
     --force) FORCE=true ;;
     --dry-run) DRY_RUN=true ;;
+    --upgrade) UPGRADE=true ;;
     --bundle)
       _i=$((_i + 1))
       [[ $_i -lt ${#_args[@]} ]] && BUNDLES+=("${_args[$_i]}")
@@ -106,22 +108,14 @@ $SKILLS_ONLY && mode_note=" (skills-only)"
 $DRY_RUN && mode_note="$mode_note (dry-run)"
 echo "🚀 Configuring AgtMLS workspace in $TARGET_DIR for $LANGUAGE using $AGENT_CLI$mode_note"
 
-# 1. Map CLI tool to its dot-dir (skills/commands) and its AUTO-LOADED
-#    system-prompt path (repo root — see design note above).
-case "$AGENT_CLI" in
-  claude)          CLI_DIR=".claude"; SYS_PATH="CLAUDE.md" ;;
-  aider)           CLI_DIR=".aider";  SYS_PATH="CONVENTIONS.md" ;;
-  codex)           CLI_DIR=".codex";  SYS_PATH="AGENTS.md" ;;
-  antigravity|agy) CLI_DIR=".agents"; SYS_PATH="AGENTS.md" ;;
-  *)
-    # Falling back to .agent/ silently installed into a directory no runtime
-    # reads, reported success, and left the user debugging "why aren't my
-    # skills loading". Fail loudly instead.
-    echo "❌ Unknown agent CLI: '$AGENT_CLI'" >&2
-    echo "   Supported: claude | aider | codex | antigravity (agy)" >&2
-    exit 1
-    ;;
-esac
+# 1. Resolve CLI dot-dir and auto-loaded prompt path from providers.json
+#    through the single capability helper (Plan P1.5).
+if ! _cap=$(python3 "$AGTMLS_DIR/scripts/_lib/capabilities.py" resolve "$AGENT_CLI" 2>/dev/null); then
+  echo "❌ Unknown agent CLI: '$AGENT_CLI'" >&2
+  echo "   Supported: claude | aider | codex | antigravity (agy)" >&2
+  exit 1
+fi
+IFS=$'\t' read -r CLI_DIR SYS_PATH <<< "$_cap"
 
 # A real directory at a skill's install path that the lockfile does not
 # record is someone's own skill of the same name: --copy deleted it with
@@ -129,7 +123,7 @@ esac
 # written. The rule lives in _lib/installer.py, shared with Windows installs.
 _bundles=$(IFS=,; echo "${BUNDLES[*]:-}")
 _listed=$(IFS=,; echo "${LISTED[*]:-}")
-if ! python3 - "$AGTMLS_DIR" "$TARGET_DIR" "$CLI_DIR" "$LISTED_ONLY" "$_bundles" "$_listed" <<'PY'
+if ! $UPGRADE && ! python3 - "$AGTMLS_DIR" "$TARGET_DIR" "$CLI_DIR" "$LISTED_ONLY" "$_bundles" "$_listed" <<'PY'
 import sys
 from pathlib import Path
 root, target, cli_dir, listed_only, bundles, listed = sys.argv[1:7]
@@ -296,28 +290,50 @@ if $COPY; then
 else
   echo "🔗 Linking skills and commands"
 fi
-linked=0
-# python3 is already required by the rest of the toolchain (doctor, index,
-# every check); reading one JSON field is not a new dependency.
-while IFS=$'\t' read -r name rel bundle; do
-  [[ -n "$name" ]] || continue
-  entry="$AGTMLS_DIR/$rel"
-  # The rule of scripts/_lib/selection.py: a named bundle's skills, then
-  # every general skill, or with --listed-only only the skills --skill names.
-  want=false
-  if [[ -n "$bundle" ]]; then
-    for b in "${BUNDLES[@]:-}"; do [[ "$b" == "$bundle" ]] && want=true; done
-  fi
-  if ! $want && $LISTED_ONLY; then
-    for s in "${LISTED[@]:-}"; do [[ "$s" == "$name" ]] && want=true; done
-  elif ! $want && [[ -z "$bundle" ]]; then
-    want=true
-  fi
-  if $want; then
-    link_or_copy "$entry" "$TARGET_DIR/$CLI_DIR/skills/$name"
-    linked=$((linked + 1))
-  fi
-done < <(python3 - "$AGTMLS_DIR" <<'PY'
+if $UPGRADE; then
+  # Upgrade mode delegates skill replacement to the Python installer so
+  # released-digests.json preserves hand edits and renames.json converges.
+  _up_args=(python3 - "$AGTMLS_DIR" "$TARGET_DIR" "$CLI_DIR" "$COPY" "$DRY_RUN" "$FORCE" "$LISTED_ONLY" "$_bundles" "$_listed")
+  linked=$("${_up_args[@]}" <<'PY'
+import sys
+from pathlib import Path
+root, target, cli_dir, copy_s, dry_s, force_s, listed_s, bundles, listed = sys.argv[1:10]
+sys.path.insert(0, str(Path(root) / "scripts"))
+from _lib import installer
+count = installer.install_skills(
+    Path(root), Path(target) / cli_dir / "skills",
+    copy_s == "true", dry_s == "true",
+    {b for b in bundles.split(",") if b},
+    {s for s in listed.split(",") if s} if listed_s == "true" else None,
+    upgrade_mode=True, force=force_s == "true",
+)
+print(count)
+PY
+)
+  linked="${linked##*$'\n'}"
+else
+  linked=0
+  # python3 is already required by the rest of the toolchain (doctor, index,
+  # every check); reading one JSON field is not a new dependency.
+  while IFS=$'\t' read -r name rel bundle; do
+    [[ -n "$name" ]] || continue
+    entry="$AGTMLS_DIR/$rel"
+    # The rule of scripts/_lib/selection.py: a named bundle's skills, then
+    # every general skill, or with --listed-only only the skills --skill names.
+    want=false
+    if [[ -n "$bundle" ]]; then
+      for b in "${BUNDLES[@]:-}"; do [[ "$b" == "$bundle" ]] && want=true; done
+    fi
+    if ! $want && $LISTED_ONLY; then
+      for s in "${LISTED[@]:-}"; do [[ "$s" == "$name" ]] && want=true; done
+    elif ! $want && [[ -z "$bundle" ]]; then
+      want=true
+    fi
+    if $want; then
+      link_or_copy "$entry" "$TARGET_DIR/$CLI_DIR/skills/$name"
+      linked=$((linked + 1))
+    fi
+  done < <(python3 - "$AGTMLS_DIR" <<'PY'
 import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 sys.path.insert(0, str(root / "scripts"))
@@ -328,7 +344,8 @@ for skill in skill_roots.skill_dirs(root):
     # The bundle goes last: it may be empty, and `read` collapses adjacent tabs.
     print(f"{skill.name}\t{skill.relative_to(root).as_posix()}\t{meta.get('bundle') or ''}")
 PY
-)
+  )
+fi
 for b in "${BUNDLES[@]:-}"; do [[ -n "$b" ]] && echo "   + bundle: $b"; done
 if $COPY; then echo "   copied $linked skill(s)"; else echo "   linked $linked skill(s)"; fi
 

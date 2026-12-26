@@ -157,12 +157,51 @@ def render_spdx(paths: list[Path], created: str) -> dict:
     }
 
 
+def _skill_components() -> list[dict]:
+    """CycloneDX 1.7 skill components with digest and capability properties (Plan P2.13)."""
+    index_path = ROOT / "index.json"
+    if not index_path.is_file():
+        return []
+    skills = json.loads(index_path.read_text(encoding="utf-8")).get("skills", [])
+    components: list[dict] = []
+    for skill in skills:
+        policy = skill.get("safety_policy") or {}
+        integrity = str(skill.get("integrity", ""))
+        sha_hex = integrity.removeprefix("sha256:") if integrity.startswith("sha256:") else ""
+        props = [
+            {"name": "agtmls:bundle", "value": str(skill.get("bundle") or "general")},
+            {"name": "agtmls:risk_level", "value": str(policy.get("risk_level", "unknown"))},
+            {"name": "agtmls:network_access", "value": str(policy.get("network_access", "none"))},
+            {"name": "agtmls:executes_commands", "value": str(bool(policy.get("executes_commands", False))).lower()},
+            {"name": "agtmls:allowed_tools", "value": ",".join(skill.get("allowed_tools") or [])},
+        ]
+        comp: dict = {
+            "type": "data",
+            "bom-ref": f"skill://{skill['name']}",
+            "name": str(skill["name"]),
+            "properties": props,
+        }
+        if len(sha_hex) == 64:
+            comp["hashes"] = [{"alg": "SHA-256", "content": sha_hex}]
+        components.append(comp)
+    return components
+
+
 def render_cyclonedx(paths: list[Path], created: str) -> dict:
-    """CycloneDX 1.6 is what most enterprise scanners ingest."""
+    """CycloneDX 1.7 with shipped files and skill capability/digest components."""
     release = version()
+    file_components = [
+        {
+            "type": "file",
+            "bom-ref": p.relative_to(ROOT).as_posix(),
+            "name": p.relative_to(ROOT).as_posix(),
+            "hashes": [{"alg": "SHA-256", "content": checksums(p)["SHA256"]}],
+        }
+        for p in paths
+    ]
     return {
         "bomFormat": "CycloneDX",
-        "specVersion": "1.6",
+        "specVersion": "1.7",
         "serialNumber": f"urn:uuid:{NAMESPACE_UUID}",
         "version": 1,
         "metadata": {
@@ -180,21 +219,7 @@ def render_cyclonedx(paths: list[Path], created: str) -> dict:
                 "licenses": [{"expression": "Apache-2.0 OR MIT"}],
             },
         },
-        # CycloneDX has no top-level `files`: the schema sets
-        # additionalProperties false, so the previous shape was rejected by
-        # every 1.6 validator. Files are components of type "file", which is
-        # how the spec models them. The package still has no runtime
-        # dependencies -- that is stated by the absence of any component of
-        # type "library", not by an empty list.
-        "components": [
-            {
-                "type": "file",
-                "bom-ref": p.relative_to(ROOT).as_posix(),
-                "name": p.relative_to(ROOT).as_posix(),
-                "hashes": [{"alg": "SHA-256", "content": checksums(p)["SHA256"]}],
-            }
-            for p in paths
-        ],
+        "components": [*file_components, *_skill_components()],
     }
 
 
@@ -223,7 +248,7 @@ def main() -> int:
         if stale:
             print(f"FAIL: {', '.join(stale)} stale; run generate-sbom.py --write")
             return 1
-        print(f"OK: SBOM is current ({len(paths)} files, SPDX 2.3 + CycloneDX 1.6)")
+        print(f"OK: SBOM is current ({len(paths)} files, SPDX 2.3 + CycloneDX 1.7)")
         return 0
     out, render, locate = targets[0] if args.format == "spdx" else targets[1]
     print(stamp.settle(out, render, locate), end="")

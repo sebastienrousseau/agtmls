@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from _lib import (  # noqa: E402  (needs ROOT on the path first)
+    capabilities,
     cli_args,
     context_optimizer,
     installer,
@@ -32,17 +33,12 @@ def run(argv: list[str], cwd: Path = ROOT) -> int:
 
 def agent_paths(agent: str) -> tuple[str, str]:
     """The dot-directory and prompt file an agent reads, from providers.json."""
-    data = json.loads((ROOT / "providers.json").read_text(encoding="utf-8"))
-    item = data["native_agents"].get(agent)
-    if item is None:
-        raise ValueError(agent)
-    return str(Path(item["skills_dir"]).parent), item["prompt_file"]
+    return capabilities.agent_config(agent, ROOT)
 
 
 def skills_dirs(target: Path) -> dict[str, Path]:
     """Each native agent's skills directory in `target`, from providers.json."""
-    data = json.loads((ROOT / "providers.json").read_text(encoding="utf-8"))
-    return {agent: target / item["skills_dir"] for agent, item in data["native_agents"].items()}
+    return capabilities.skills_dirs(target, ROOT)
 
 
 unregister_aider_prompt = uninstall_steps.unregister_aider_prompt
@@ -321,16 +317,7 @@ def write_or_check(name: str):
 
 
 def doctor_command(args) -> int:
-    cmd = script("agtmls-doctor.py")
-    # The doctor runs with the registry as its working directory, so a
-    # relative target must be resolved here, against the caller's:
-    # `doctor --target .` from a wheel inspected the registry itself.
-    cli_args.option(cmd, "--target", args.target and args.target.resolve())
-    cli_args.option(cmd, "--agent", args.agent)
-    cli_args.switch(cmd, "--skills-only", args.skills_only)
-    cli_args.switch(cmd, "--installed", args.installed)
-    cli_args.repeated(cmd, "--bundle", args.bundle)
-    return run(cmd)
+    return run(script("agtmls-doctor.py", *cli_args.doctor_args(args)))
 
 
 def export_command(args) -> int:
@@ -411,6 +398,10 @@ def audit_command(args) -> int:
         cmd.append(str(args.path))
     cli_args.switch(cmd, "--all", args.all)
     cli_args.option(cmd, "--foreign", args.foreign and cli_args.foreign_target(args.foreign))
+    cli_args.option(cmd, "--diff", args.diff)
+    if args.diff:
+        cli_args.option(cmd, "--diff-root", (args.diff_root or Path.cwd()).resolve())
+    cli_args.option(cmd, "--discovered", args.discovered and args.discovered.resolve())
     cli_args.switch(cmd, "--strict", args.strict)
     cli_args.switch(cmd, "--pedantic", args.pedantic)
     cli_args.option(cmd, "--format", cli_args.audit_format(args))
@@ -476,23 +467,26 @@ def record_install(args, target: Path) -> int:
     return 0
 
 
+def _maybe_refuse_drift(args) -> int | None:
+    return None if args.no_verify or args.dry_run else refuse_drift()
+
+
 def install_command(args) -> int:
+    if args.user:
+        refused = _maybe_refuse_drift(args)
+        return refused if refused is not None else run(script("install-user-skills.py", *cli_args.user_install_args(args)))
     cmd = [str(ROOT / "scripts" / "setup-workspace.sh"), args.language, args.agent]
-    for flag, on in (("--skills-only", args.skills_only), ("--copy", args.copy),
-                     ("--force", args.force), ("--dry-run", args.dry_run)):
-        cli_args.switch(cmd, flag, on)
+    cli_args.install_flags(args, cmd)
     if not install_selection(args, cmd):
         return 1
     target = args.target.resolve()
     if not args.allow_home and installer.refuse_home(target):
         return 2
-    refused = None if args.no_verify or args.dry_run else refuse_drift()
+    refused = _maybe_refuse_drift(args)
     if refused is not None:
         return refused
     rc = run(cmd, cwd=target)
-    if rc != 0 or args.dry_run:
-        return rc
-    return record_install(args, target)
+    return rc if rc != 0 or args.dry_run else record_install(args, target)
 
 
 def scaffold_skill_command(args) -> int:
@@ -567,15 +561,26 @@ HANDLERS = {
     "bump-version": bump_version_command,
     "release-dry-run": release_dry_run_command,
     "verify-release-assets": verify_release_assets_command,
-    "evolve": lambda args: run(script("evolve-session.py", str(args.transcript), "--skill-name", args.skill_name)),
+    "evolve": lambda args: run(script("evolve-session.py", *cli_args.evolve_args(args))),
     "evidence": evidence_command,
     "mcp-resources": write_or_check("generate-mcp-resources.py"),
     "plugin-manifests": write_or_check("generate-plugin-manifests.py"),
     "sbom": write_or_check("generate-sbom.py"),
+    "packaging": write_or_check("generate-packaging.py"),
+    "interop": write_or_check("generate-interop.py"),
     "provenance": write_or_check("generate-provenance.py"),
     "provider-install": provider_install_command,
     "bench": lambda args: run(script("bench.py")),
     "diff": diff_command,
+    "restore": lambda args: run(script("restore-snapshot.py", *cli_args.restore_args(args))),
+    "policy": lambda args: run(script("policy-check.py", *cli_args.policy_args(args))),
+    "fleet": lambda args: run(script("fleet-audit.py", *cli_args.fleet_args(args))),
+    "check-claims": lambda args: run(script("check-claims.py", *cli_args.claims_args(args))),
+    "usage": lambda args: run(script("session-usage.py", *cli_args.usage_args(args))),
+    "serve-mcp": lambda args: run(script("serve-mcp.py", *cli_args.serve_mcp_args(args))),
+    "evidence-export": lambda args: run(script("export-evidence.py", *cli_args.evidence_export_args(args))),
+    "registry-verify": lambda args: run(script("verify-registry.py", *cli_args.registry_verify_args(args))),
+    "oci-export": lambda args: run(script("export-oci.py", *cli_args.oci_export_args(args))),
     "release-check": lambda args: run(script("release-check.py")),
     "audit": audit_command,
     "import-skill": import_skill_command,

@@ -25,6 +25,7 @@ default v0.0.1-v0.0.5 went out with.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -75,11 +76,22 @@ def body(notes: str, sums: str, generated: str, commits: list[dict] | None = Non
     return "\n\n".join(parts) + "\n"
 
 
+def hash_assets(directory: Path) -> str:
+    """SHA-256 lines for every regular file in `directory`, sorted by name."""
+    lines = [
+        f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}"
+        for path in sorted(directory.iterdir()) if path.is_file()
+    ]
+    return "\n".join(lines) + ("\n" if lines else "")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--tag", required=True)
     parser.add_argument("--notes-dir", type=Path, required=True)
-    parser.add_argument("--sums", type=Path, required=True)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--sums", type=Path)
+    group.add_argument("--assets", type=Path, help="directory of release assets to hash (includes SHA256SUMS)")
     parser.add_argument("--generated", type=Path, required=True,
                         help="the body GitHub's releases/generate-notes returned")
     parser.add_argument("--commits", type=Path,
@@ -98,10 +110,9 @@ def main() -> int:
             print(f"FAIL: {problem}")
         return 1
     commits = json.loads(args.commits.read_text(encoding="utf-8")) if args.commits else None
+    sums_text = hash_assets(args.assets) if args.assets else args.sums.read_text(encoding="utf-8")
     try:
-        composed = body(
-            text, args.sums.read_text(encoding="utf-8"), args.generated.read_text(encoding="utf-8"), commits
-        )
+        composed = body(text, sums_text, args.generated.read_text(encoding="utf-8"), commits)
     except ValueError as exc:
         print(f"FAIL: {exc}")
         return 1

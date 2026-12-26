@@ -15,5 +15,9 @@
       "prompt": "CI is red on noyalib",
       "owner": "noyalib-ci-and-release"
     }
+  ],
+  "stay_quiet": [
+    "add 17 and 25",
+    "what timezone is UTC+0"
   ]
 }

@@ -26,11 +26,19 @@ jobs:
         # PRs run the supported floor and ceiling; main and tags run all five.
         python-version: ${{ (github.event_name == 'pull_request' && fromJSON('["3.10","3.14"]')) || fromJSON('["3.10","3.11","3.12","3.13","3.14"]') }}
     steps:
-      # Runtime egress and process monitoring; audit records, never blocks.
+      # Runtime egress and process monitoring with least-privilege allow-list.
       - name: Harden the runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -100,6 +108,14 @@ jobs:
         run: python3 scripts/validate-doc-links.py
       - name: Validate Readme
         run: python3 scripts/validate-readme.py
+      - name: Validate Prose Hygiene
+        run: python3 scripts/validate-prose-hygiene.py
+      - name: Validate Implementation Plan
+        run: python3 scripts/validate-implementation-plan.py
+      - name: Check Dependencies
+        run: python3 scripts/check-dependencies.py
+      - name: Check Listing Budget
+        run: python3 scripts/check-listing-budget.py
       - name: Validate Json Files
         run: python3 scripts/validate-json-files.py
       - name: Validate Python Scripts
@@ -144,12 +160,18 @@ jobs:
         run: python3 scripts/generate-plugin-manifests.py --check
       - name: Generate Skill Index Check
         run: python3 scripts/generate-skill-index.py --check
+      - name: Generate Released Digests Check
+        run: python3 scripts/generate-released-digests.py --check
       - name: Generate Catalog Check
         run: python3 scripts/generate-catalog.py --check
       - name: Generate Docs Site Check
         run: python3 scripts/generate-docs-site.py --check
       - name: Generate Mcp Resources Check
         run: python3 scripts/generate-mcp-resources.py --check
+      - name: Generate Packaging Check
+        run: python3 scripts/generate-packaging.py --check
+      - name: Generate Interop Check
+        run: python3 scripts/generate-interop.py --check
       - name: Generate Benchmarks Doc Check
         run: python3 scripts/generate-benchmarks-doc.py --check
       - name: Generate Checks Doc Check
@@ -247,11 +269,11 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      # Runtime egress and process monitoring; audit records, never blocks.
+      # Zero outbound network access needed for gate aggregation.
       - name: Harden the runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
       - name: Every leg of the matrix passed
         env:
           RESULT: ${{ needs.checks.result }}
@@ -266,11 +288,11 @@ jobs:
     needs: checks
     runs-on: ubuntu-latest
     steps:
-      # Runtime egress and process monitoring; audit records, never blocks.
+      # Zero outbound network access needed for status-check aggregation.
       - name: Harden the runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
       - name: Confirm every matrix leg passed
         env:
           RESULT: ${{ needs.checks.result }}

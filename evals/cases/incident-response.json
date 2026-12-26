@@ -15,5 +15,9 @@
       "prompt": "how do I add a Cargo feature",
       "owner": "noyalib-config-and-flags"
     }
+  ],
+  "stay_quiet": [
+    "update the copyright year in LICENSE to 2026",
+    "sort a Python dictionary by value"
   ]
 }

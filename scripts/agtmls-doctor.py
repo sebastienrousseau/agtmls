@@ -102,20 +102,27 @@ def expected_skill_names(bundles: list[str]) -> list[str]:
 
 
 class Reporter:
-    def __init__(self) -> None:
+    def __init__(self, quiet: bool = False) -> None:
         self.failures = 0
         self.warnings = 0
+        self.quiet = quiet
+        self.events: list[dict[str, str]] = []
+
+    def _record(self, level: str, message: str) -> None:
+        self.events.append({"level": level, "message": message})
+        if not self.quiet:
+            print(f"{level:<4} {message}")
 
     def ok(self, message: str) -> None:
-        print(f"OK   {message}")
+        self._record("OK", message)
 
     def warn(self, message: str) -> None:
         self.warnings += 1
-        print(f"WARN {message}")
+        self._record("WARN", message)
 
     def fail(self, message: str) -> None:
         self.failures += 1
-        print(f"FAIL {message}")
+        self._record("FAIL", message)
 
 
 def run_check(script: str, args: list[str], reporter: Reporter) -> None:
@@ -150,6 +157,11 @@ def parse_args(agents: dict) -> argparse.Namespace:
         action="store_true",
         help="the registry is an installed package, not a checkout: inspect the registry "
              "and the target, not the repository's documents, evals or gate",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="emit machine-readable JSON including per-skill token inventory by delivery class",
     )
     return parser.parse_args()
 
@@ -325,9 +337,11 @@ def check_target(r: Reporter, args: argparse.Namespace, agents: dict) -> None:
 
 
 def main() -> int:
+    from _lib import context_cost
+
     agents = native_agents()
     args = parse_args(agents)
-    r = Reporter()
+    r = Reporter(quiet=args.json)
     check_documents(r, args.installed)
     check_plugin_manifest(r)
     check_eval_coverage(r, args.installed)
@@ -335,6 +349,16 @@ def main() -> int:
     user_skill_links(r)
     if args.target:
         check_target(r, args, agents)
+    if args.json:
+        payload = {
+            "ok": r.failures == 0,
+            "failures": r.failures,
+            "warnings": r.warnings,
+            "events": r.events,
+            "skills": context_cost.skill_token_inventory(ROOT),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 1 if r.failures else 0
     print()
     if r.failures:
         print(f"FAIL: {r.failures} failure(s), {r.warnings} warning(s)")
