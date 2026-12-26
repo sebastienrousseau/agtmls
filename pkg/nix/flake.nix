@@ -17,7 +17,7 @@
         let
           agtmls = pkgs.python312Packages.buildPythonApplication {
             pname = "agtmls";
-            version = "0.0.35";
+            version = "0.0.36";
             pyproject = true;
             src = ../..;
             build-system = [ pkgs.python312Packages.hatchling ];

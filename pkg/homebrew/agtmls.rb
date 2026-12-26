@@ -7,7 +7,7 @@ class Agtmls < Formula
 
   desc "The universal agent skills registry — polyglot engineering skills and system prompts, symlinked or installed into consumer repos."
   homepage "https://github.com/sebastienrousseau/agtmls"
-  url "https://files.pythonhosted.org/packages/source/a/agtmls/agtmls-0.0.35.tar.gz"
+  url "https://files.pythonhosted.org/packages/source/a/agtmls/agtmls-0.0.36.tar.gz"
   license "Apache-2.0 OR MIT"
 
   depends_on "python@3.12"

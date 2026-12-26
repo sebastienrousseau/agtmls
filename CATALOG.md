@@ -4,7 +4,7 @@
 
 # AgtMLS Catalog
 
-Registry version: `0.0.35`
+Registry version: `0.0.36`
 Skills: `33`
 Commands: `4`
 
