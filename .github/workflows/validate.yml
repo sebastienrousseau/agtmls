@@ -26,11 +26,19 @@ jobs:
         # PRs run the supported floor and ceiling; main and tags run all five.
         python-version: ${{ (github.event_name == 'pull_request' && fromJSON('["3.10","3.14"]')) || fromJSON('["3.10","3.11","3.12","3.13","3.14"]') }}
     steps:
-      # Runtime egress and process monitoring; audit records, never blocks.
+      # Runtime egress and process monitoring with least-privilege allow-list.
       - name: Harden the runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -261,11 +269,11 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      # Runtime egress and process monitoring; audit records, never blocks.
+      # Zero outbound network access needed for gate aggregation.
       - name: Harden the runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
       - name: Every leg of the matrix passed
         env:
           RESULT: ${{ needs.checks.result }}
@@ -280,11 +288,11 @@ jobs:
     needs: checks
     runs-on: ubuntu-latest
     steps:
-      # Runtime egress and process monitoring; audit records, never blocks.
+      # Zero outbound network access needed for status-check aggregation.
       - name: Harden the runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
-          egress-policy: audit
+          egress-policy: block
       - name: Confirm every matrix leg passed
         env:
           RESULT: ${{ needs.checks.result }}

@@ -279,7 +279,7 @@ zero-dependency offline CLI, pre-write snapshots and local policy enforcement.
 | --- | --- | --- | --- |
 | Architecture and Features | 10/10 | None (all 10/10 bar items shipped and gated) | Done |
 | Performance and Resources | 8/10 | Local 4B prompt profile spike and compact Modelfiles unmeasured | P2.7 (D3), P2.8 |
-| Security and Supply Chain | 9/10 | Seven members lack Scorecard; Linux egress still in audit mode | P0.1, P0.2, P1.30 |
+| Security and Supply Chain | 9/10 | Seven members lack Scorecard and sibling Dependabot PRs remain open | P0.1, P0.2 |
 | Verification and Reliability | 9/10 | Real-model trigger gate and spec/Rust sync for P0.3/P0.4/P1.26 remain open | P0.3, P0.4, P1.13, P1.18 |
 | Product, DX and Observability | 9/10 | Lockstep 0.0.36 not yet tagged; member README plan links open | P0.6, P0.8 |
 
@@ -328,9 +328,9 @@ tags and `index.json`, Sigstore provenance, SPDX and CycloneDX schema
 validation, remote alert/issue preflight (`--check-remote`), and 0 open alerts
 on `agtmls`.
 
-**Blockers.** Seven sibling repos lack Scorecard workflows (F4: P0.2), sibling
-Dependabot PRs (F1: P0.1), `harden-runner` egress block (F2: P1.30),
-Branch-Protection 3 (F5: P1.25/D8).
+**Blockers.** Seven sibling repos lack Scorecard workflows (F4: P0.2) and
+sibling Dependabot PRs (F1: P0.1). `harden-runner` egress block (F2: P1.30)
+and `main` branch protection (F5: P1.25/D8) are now done.
 
 **Plan blind spots.** Plan 6 assumed `harden-runner` runs on `windows.yml`;
 StepSecurity `harden-runner` is Linux-only.
@@ -385,13 +385,13 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 
 | # | Category | Score | Evidence | Gate That Holds It |
 | --- | --- | --- | --- | --- |
-| C1 | Identity and README | 10 | Template headings, six badges (Docs linked to live manual), `.github/demo.tape` + `make demo` + `.github/demo.gif` + `cloudcdn.pro` demo reference (publish via handover script), `docs/COMPARISON.md`, Homebrew/Nix/Windows installs, fuzzing/limits/deprecation sections, all eight family members, zero em dashes, CI image-host and doc-link gates | `checks (all)` (`validate-readme.py`, `validate-prose-hygiene.py`, `test_versioning.py`) |
+| C1 | Identity and README | 10 | Template headings, six badges (Docs linked to live manual), `.github/demo.tape` + `make demo` + `.github/demo.gif` live at `cloudcdn.pro/agtmls/v1/images/demo-0.0.36.gif` (HTTP 200), `docs/COMPARISON.md`, Homebrew/Nix/Windows installs, fuzzing/limits/deprecation sections, all eight family members, zero em dashes, CI image-host and doc-link gates | `checks (all)` (`validate-readme.py`, `validate-prose-hygiene.py`, `test_versioning.py`) |
 | C2 | Documentation | 10 | `docs/IMPLEMENTATION-PLAN.md`, `docs/MIGRATION.md`, `docs/packaging.md`, `SCOPE.md`, `docs/ECOSYSTEM.md`, `ARCHITECTURE.md`, 5 ADRs, zero em dashes, and multi-page static HTML manual rendered under `site/docs/` | `checks (all)`, `docs` |
 | C3 | Build and Install UX | 10 | `uvx`, `pipx`, `pip`, `Makefile` + `GNUmakefile`, manpage/completions, snapshots/restore, `released-digests.json` + `renames.json` `--upgrade`, crash-safe tx, single capability table | `checks (all)`, `devcontainer` |
 | C4 | Releases and Pre-built Binaries | 9 | Signed tags and index, Sigstore provenance, SBOMs, OIDC PyPI, full-asset checksums, em-dash check, `--check-remote` preflight. Costs: v0.0.36 pending tag | `release.yml`, `verify-release-assets` |
 | C5 | Packaging and Distribution | 10 | PyPI wheel/sdist, 7 runtime plugin manifests, Homebrew (`pkg/homebrew/agtmls.rb`), Nix (`pkg/nix/flake.nix`), `docs/packaging.md`, APM/`skills.sh`/`gh skill` interop, container N/A in `docs/PUBLISHING.md` (D1 B) | `checks (all)`, `interop.yml` |
 | C6 | Quality Gates in CI | 10 | Full gate, 100.0% floors (`all`, `core`, `unit`), empty complexity baseline, Python 3.10 to 3.14 on Linux/macOS + Windows, fuzzing, conformance, API-diff, bench | 12 required checks on `main` |
-| C7 | Supply Chain and Security | 9 | Zero runtime deps, `dependency-baseline.json`, `REUSE.toml`, CycloneDX 1.7 skill SBOM, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, `audit --diff` drift rules, plugin surfaces, `main` protection (D8). Costs: egress block, member Scorecards, CII 0 | `supply-chain`, `codeql`, `scorecard` |
+| C7 | Supply Chain and Security | 9 | Zero runtime deps, `dependency-baseline.json`, `REUSE.toml`, CycloneDX 1.7 skill SBOM, `pip-audit`, OSV, `zizmor`, `actionlint`, CodeQL, `harden-runner` `egress-policy: block` across all 13 Linux/macOS workflows (P1.30), `audit --diff` drift rules, plugin surfaces, `main` protection (D8). Costs: member Scorecards, CII 0 | `supply-chain`, `codeql`, `scorecard` |
 | C8 | Community and Governance | 9 | `.compliance.yml`, updated `AGENTS.md`/`GEMINI.md`, CI-checked family table across 3 docs, `CITATION.cff`, templates, devcontainer. Ceiling 9 with one maintainer | `checks (all)` |
 | | **Average** | **9.6** | | |
 
@@ -507,7 +507,7 @@ Weekly interop verification (P2.14). **Gate:** `checks (all)`, `docs`.
 | P1.27 Audit default plugin surfaces | Kept | Done | `scripts/_lib/foreign.py` audits plugin `commands/`, `agents/`, `bin/` and README scripts | None left in `NOT AUDITED` |
 | P1.28 Gate-loosening drift rules | Kept | Done | `scripts/_lib/drift.py` (`AGT-DRIFT-004`..`006`) for skip markers, lowered floors, `continue-on-error`, grown baselines | Branch loosening gate exits 1 |
 | P1.29 Portfolio checker hashed reqs | Kept | Open | Update `code-portfolio-compliance` to recognise hashed `.txt` lockfiles | C7.L2 passes for `agtmls` |
-| P1.30 Harden-runner egress block | Modified | Blocked | Move Linux workflow jobs to `egress-policy: block` (`windows.yml` excluded, Linux-only) | Linux jobs on `block` (Blocked on 5 audit runs' egress logs) |
+| P1.30 Harden-runner egress block | Modified | Done | Moved all 13 Linux/macOS workflows (31 `harden-runner` steps) to `egress-policy: block` with least-privilege `allowed-endpoints` (`docs.yml` online link check uses `audit` only on schedule/dispatch; `windows.yml` excluded) | All PR workflows pass under `egress-policy: block` |
 | P1.31 Deferred rules HOOK-009 and LIC-001 | Kept | Blocked | Spec foreign-only rule form, then `AGT-LIC-001`; `AGT-HOOK-009` if zero FP | Parity shipped or rejected in ledger |
 | P1.32 Workflow YAML reader | Cut | Dropped | Data patterns cover `AGT-CI-001` to `005` (D17) | Not applicable |
 
