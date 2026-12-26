@@ -27,56 +27,11 @@ Every engine in the family consumes the normative rules and schemas from
 `agtmls-spec`. The Python registry and Rust engine implement the same L1 to L5
 conformance vectors, feeding downstream editor, CI, MCP and WebAssembly tools.
 
-```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    fontSize: "15px"
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
-    lineColor: "#64748B"
-    primaryTextColor: "#F8FAFC"
-    edgeLabelBackground: "#1E293B"
----
-flowchart TB
-    subgraph SPEC["Normative Specification"]
-        direction LR
-        SP["<b>agtmls-spec</b><br/>TOML rules, schemas, L1 to L5 vectors"]:::spec
-    end
+<!-- markdownlint-disable-next-line MD013 -->
+![AgtMLS Eight-Repository Lockstep Ecosystem](https://cloudcdn.pro/agtmls/v1/images/ecosystem-architecture-v1.svg)
 
-    subgraph ENGINES["Reference & Polyglot Engines"]
-        direction LR
-        PY["<b>agtmls</b><br/>Python stdlib registry & CLI"]:::core
-        RS["<b>agtmls-core</b><br/>Rust verification & audit engine"]:::core
-    end
-
-    subgraph SURFACES["Developer, CI & Runtime Surfaces"]
-        direction LR
-        WA["<b>agtmls-wasm</b><br/>Node & browser WASM"]:::surface
-        AC["<b>agtmls-action</b><br/>GitHub Action + SARIF"]:::surface
-    end
-
-    subgraph TOOLS["Editor, Protocol & Governance"]
-        direction LR
-        LS["<b>agtmls-lsp</b><br/>Editor diagnostics & fixes"]:::runtime
-        MC["<b>agtmls-mcp</b><br/>Stdio MCP server"]:::runtime
-        SC["<b>agtmls-scorecard</b><br/>Rubric CI gate"]:::runtime
-    end
-
-    SPEC ==> ENGINES
-    ENGINES ==> SURFACES
-    ENGINES ==> TOOLS
-
-    style SPEC fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
-    style ENGINES fill:#0F172A,stroke:#2DD4BF,stroke-width:2px,color:#F8FAFC
-    style SURFACES fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
-    style TOOLS fill:#0F172A,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC
-
-    classDef spec fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
-    classDef core fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
-    classDef surface fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF
-    classDef runtime fill:#1E293B,stroke:#94A3B8,stroke-width:2px,color:#FFFFFF
-```
+Source vector:
+[`docs/diagrams/ecosystem-architecture.svg`](diagrams/ecosystem-architecture.svg).
 
 ## Versioning policy
 

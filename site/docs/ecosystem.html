@@ -14,8 +14,9 @@ table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #fff
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
 th { background: #eef2f6; }
 pre { background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }
-figure.diagram { margin: 18px 0; border: 1px solid #334155; border-radius: 8px; overflow: hidden; background: #0f172a; }
-figure.diagram figcaption { padding: 8px 14px; font-size: 0.85em; font-weight: 600; color: #cbd5e1; background: #1e293b; border-bottom: 1px solid #334155; }
+figure.diagram { margin: 20px 0; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #ffffff; }
+figure.diagram img { display: block; width: 100%; height: auto; }
+figure.diagram figcaption { padding: 8px 14px; font-size: 0.86em; font-weight: 600; color: #334155; background: #f8fafc; border-top: 1px solid #e2e8f0; }
 pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
 </style>
@@ -32,54 +33,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 <table><thead><tr><th>Repository</th><th>Role</th><th>Release Model</th><th>Language</th></tr></thead><tbody><tr><td><a href="https://github.com/sebastienrousseau/agtmls"><code>agtmls</code></a></td><td>Lead repository: content-addressed skill registry, CLI and reference verifier</td><td>Lockstep</td><td>Python (stdlib only)</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-action"><code>agtmls-action</code></a></td><td>GitHub Action auditing skills and workflows with SARIF output and sticky PR comments</td><td>Lockstep</td><td>TypeScript / Composite</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-core"><code>agtmls-core</code></a></td><td>Rust engine: digests, rule evaluator, index signatures, attestations (spec level L5)</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-lsp"><code>agtmls-lsp</code></a></td><td>Language server: live diagnostics, frontmatter completion and capability-narrowing actions</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-mcp"><code>agtmls-mcp</code></a></td><td>Model Context Protocol server over stdio: search, inspect, audit and verify</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-scorecard"><code>agtmls-scorecard</code></a></td><td>Automated rubric scorer evaluating repositories against [<code>docs/SCORECARD.md</code>](SCORECARD.md)</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-spec"><code>agtmls-spec</code></a></td><td>Normative specification, rules as data (<code>AGT-*.toml</code>), schemas and conformance corpus (L1 to L5)</td><td>Lockstep</td><td>Specification / TOML</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-wasm"><code>agtmls-wasm</code></a></td><td><code>@sebastienrousseau/agtmls-wasm</code>: Rust engine compiled to WebAssembly for Node and browsers</td><td>Lockstep</td><td>Rust / WebAssembly</td></tr></tbody></table>
 <h2>Family architecture</h2>
 <p>Every engine in the family consumes the normative rules and schemas from <code>agtmls-spec</code>. The Python registry and Rust engine implement the same L1 to L5 conformance vectors, feeding downstream editor, CI, MCP and WebAssembly tools.</p>
-<figure class="diagram"><figcaption>Mermaid diagram</figcaption><pre class="mermaid-source"><code>---
-config:
-  theme: base
-  themeVariables:
-    fontSize: &quot;15px&quot;
-    fontFamily: &quot;ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif&quot;
-    lineColor: &quot;#64748B&quot;
-    primaryTextColor: &quot;#F8FAFC&quot;
-    edgeLabelBackground: &quot;#1E293B&quot;
----
-flowchart TB
-    subgraph SPEC[&quot;Normative Specification&quot;]
-        direction LR
-        SP[&quot;&lt;b&gt;agtmls-spec&lt;/b&gt;&lt;br/&gt;TOML rules, schemas, L1 to L5 vectors&quot;]:::spec
-    end
-
-    subgraph ENGINES[&quot;Reference &amp; Polyglot Engines&quot;]
-        direction LR
-        PY[&quot;&lt;b&gt;agtmls&lt;/b&gt;&lt;br/&gt;Python stdlib registry &amp; CLI&quot;]:::core
-        RS[&quot;&lt;b&gt;agtmls-core&lt;/b&gt;&lt;br/&gt;Rust verification &amp; audit engine&quot;]:::core
-    end
-
-    subgraph SURFACES[&quot;Developer, CI &amp; Runtime Surfaces&quot;]
-        direction LR
-        WA[&quot;&lt;b&gt;agtmls-wasm&lt;/b&gt;&lt;br/&gt;Node &amp; browser WASM&quot;]:::surface
-        AC[&quot;&lt;b&gt;agtmls-action&lt;/b&gt;&lt;br/&gt;GitHub Action + SARIF&quot;]:::surface
-    end
-
-    subgraph TOOLS[&quot;Editor, Protocol &amp; Governance&quot;]
-        direction LR
-        LS[&quot;&lt;b&gt;agtmls-lsp&lt;/b&gt;&lt;br/&gt;Editor diagnostics &amp; fixes&quot;]:::runtime
-        MC[&quot;&lt;b&gt;agtmls-mcp&lt;/b&gt;&lt;br/&gt;Stdio MCP server&quot;]:::runtime
-        SC[&quot;&lt;b&gt;agtmls-scorecard&lt;/b&gt;&lt;br/&gt;Rubric CI gate&quot;]:::runtime
-    end
-
-    SPEC ==&gt; ENGINES
-    ENGINES ==&gt; SURFACES
-    ENGINES ==&gt; TOOLS
-
-    style SPEC fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
-    style ENGINES fill:#0F172A,stroke:#2DD4BF,stroke-width:2px,color:#F8FAFC
-    style SURFACES fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
-    style TOOLS fill:#0F172A,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC
-
-    classDef spec fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
-    classDef core fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
-    classDef surface fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF
-    classDef runtime fill:#1E293B,stroke:#94A3B8,stroke-width:2px,color:#FFFFFF</code></pre></figure>
+<figure class="diagram"><img src="https://cloudcdn.pro/agtmls/v1/images/ecosystem-architecture-v1.svg" alt="AgtMLS Eight-Repository Lockstep Ecosystem"><figcaption>AgtMLS Eight-Repository Lockstep Ecosystem</figcaption></figure>
+<p>Source vector: [<code>docs/diagrams/ecosystem-architecture.svg</code>](diagrams/ecosystem-architecture.svg).</p>
 <h2>Versioning policy</h2>
 <p>Every member advances by <code>0.0.1</code> together on its <code>feat/v&lt;next&gt;</code> branch, clears its hygiene checks (<code>AGENTS.md</code> section 0), updates sibling version pins, and tags <code>v&lt;next&gt;</code> in lockstep. The rubric every member targets is defined in [<code>docs/SCORECARD.md</code>](SCORECARD.md).</p>
 </main>

@@ -40,66 +40,11 @@ downward from `agtmls-spec` and authored content into the stdlib-only core,
 delivery surfaces, and external runtimes; lower layers never depend on upper
 layers.
 
-```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    fontSize: "15px"
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
-    lineColor: "#64748B"
-    primaryTextColor: "#F8FAFC"
-    edgeLabelBackground: "#1E293B"
----
-flowchart TB
-    subgraph L1["Layer 1: Specification & Conformance"]
-        direction LR
-        S1["<b>agtmls-spec</b><br/>57 TOML rules + schemas"]:::spec
-        S2["<b>Conformance Corpus</b><br/>L1 to L5 test vectors"]:::spec
-    end
+<!-- markdownlint-disable-next-line MD013 -->
+![AgtMLS Five-Layer Architecture](https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg)
 
-    subgraph L2["Layer 2: Authored Registry Content"]
-        direction LR
-        C1["<b>Skills & Packs</b><br/>33 skills + packs/noyalib"]:::content
-        C2["<b>Prompts & Agents</b><br/>10 prompts, 4 cmds, 4 agents"]:::content
-    end
-
-    subgraph L3["Layer 3: Verification & Security Core (stdlib)"]
-        direction LR
-        K1["<b>Integrity & State</b><br/>digest, lockfile, tx, restore"]:::core
-        K2["<b>Security & Governance</b><br/>analyzer, drift, policy"]:::security
-    end
-
-    subgraph L4["Layer 4: CLI, MCP & Supply-Chain Surfaces"]
-        direction LR
-        D1["<b>CLI & Fleet</b><br/>agtmls, fleet, doctor, export"]:::surface
-        D2["<b>MCP & Supply Chain</b><br/>skill://, CycloneDX, Sigstore"]:::surface
-    end
-
-    subgraph L5["Layer 5: Agent Runtimes & Family Engines"]
-        direction LR
-        R1["<b>Agent Runtimes</b><br/>Claude, Codex, Antigravity, Aider"]:::runtime
-        R2["<b>Polyglot Family</b><br/>Rust core, WASM, Action, LSP"]:::runtime
-    end
-
-    L1 ==> L2
-    L2 ==> L3
-    L3 ==> L4
-    L4 ==> L5
-
-    style L1 fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
-    style L2 fill:#0F172A,stroke:#818CF8,stroke-width:2px,color:#F8FAFC
-    style L3 fill:#0F172A,stroke:#2DD4BF,stroke-width:2px,color:#F8FAFC
-    style L4 fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
-    style L5 fill:#0F172A,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC
-
-    classDef spec fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
-    classDef content fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#FFFFFF
-    classDef core fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
-    classDef security fill:#9A3412,stroke:#FB923C,stroke-width:2px,color:#FFFFFF
-    classDef surface fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF
-    classDef runtime fill:#1E293B,stroke:#94A3B8,stroke-width:2px,color:#FFFFFF
-```
+Source vector:
+[`docs/diagrams/layered-architecture.svg`](diagrams/layered-architecture.svg).
 
 ## Modules
 
@@ -116,52 +61,11 @@ flowchart TB
 
 ## Data flow
 
-```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    fontSize: "15px"
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
-    lineColor: "#64748B"
-    primaryTextColor: "#F8FAFC"
-    edgeLabelBackground: "#1E293B"
----
-flowchart TB
-    A["<b>Authored Sources</b><br/>skills/, packs/, prompts/, commands/, agents/"]:::content
+<!-- markdownlint-disable-next-line MD013 -->
+![Deterministic Generation, Verification and Distribution Flow](https://cloudcdn.pro/agtmls/v1/images/data-flow-v1.svg)
 
-    subgraph GEN["1. Deterministic Generation & Signing"]
-        direction LR
-        G1["<b>Frontmatter & Index</b><br/>index.json, released-digests"]:::spec
-        G2["<b>Artifacts & Evidence</b><br/>site/, manifests, SBOMs, MCP"]:::spec
-    end
-
-    subgraph OPS["2. Verification, Install & Governance"]
-        direction LR
-        O1["<b>Install & Upgrade</b><br/>digest check -> tx -> lockfile"]:::core
-        O2["<b>Verify & Restore</b><br/>drift check, pre-write snapshots"]:::core
-    end
-
-    subgraph SEC["3. Static Security & Distribution"]
-        direction LR
-        E1["<b>Audit & Fleet</b><br/>57 rules, drift, policy, SARIF"]:::security
-        E2["<b>Export & Packaging</b><br/>13 exports, 7 plugins, OCI, Nix"]:::surface
-    end
-
-    A ==> GEN
-    GEN ==> OPS
-    OPS ==> SEC
-
-    style GEN fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
-    style OPS fill:#0F172A,stroke:#2DD4BF,stroke-width:2px,color:#F8FAFC
-    style SEC fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
-
-    classDef content fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#FFFFFF
-    classDef spec fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
-    classDef core fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
-    classDef security fill:#9A3412,stroke:#FB923C,stroke-width:2px,color:#FFFFFF
-    classDef surface fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF
-```
+Source vector:
+[`docs/diagrams/data-flow.svg`](diagrams/data-flow.svg).
 
 The digest is a SHA-256 over the sorted list of `(path, sha256(content))`
 pairs of a skill's files. The release version is not part of any skill, so a

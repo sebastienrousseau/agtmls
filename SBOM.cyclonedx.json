@@ -2602,7 +2602,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "69613230f1ad4b91494252529578478f7fb74ff09af679771d24983d7b7cacfa"
+          "content": "3ca02e4624a96deb24c57ae82a9951f30440ec4596f69945d42ba67f492bce31"
         }
       ],
       "name": "scripts/_lib/docs_render.py",
@@ -7016,7 +7016,7 @@
       "type": "application",
       "version": "0.0.36"
     },
-    "timestamp": "2026-12-26T11:59:34Z",
+    "timestamp": "2026-12-26T12:21:00Z",
     "tools": {
       "components": [
         {

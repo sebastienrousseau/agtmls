@@ -304,66 +304,9 @@ verification/security core logic, delivery surfaces, and runtime consumers into
 five explicit layers. Lower layers never import higher ones, and every derived
 artifact flows strictly downward from authored sources and `agtmls-spec`.
 
-```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    fontSize: "15px"
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
-    lineColor: "#64748B"
-    primaryTextColor: "#F8FAFC"
-    edgeLabelBackground: "#1E293B"
----
-flowchart TB
-    subgraph L1["Layer 1: Specification & Conformance"]
-        direction LR
-        S1["<b>agtmls-spec</b><br/>57 TOML rules + schemas"]:::spec
-        S2["<b>Conformance Corpus</b><br/>L1 to L5 test vectors"]:::spec
-    end
-
-    subgraph L2["Layer 2: Authored Registry Content"]
-        direction LR
-        C1["<b>Skills & Packs</b><br/>33 skills + packs/noyalib"]:::content
-        C2["<b>Prompts & Agents</b><br/>10 prompts, 4 cmds, 4 agents"]:::content
-    end
-
-    subgraph L3["Layer 3: Verification & Security Core (stdlib)"]
-        direction LR
-        K1["<b>Integrity & State</b><br/>digest, lockfile, tx, restore"]:::core
-        K2["<b>Security & Governance</b><br/>analyzer, drift, policy"]:::security
-    end
-
-    subgraph L4["Layer 4: CLI, MCP & Supply-Chain Surfaces"]
-        direction LR
-        D1["<b>CLI & Fleet</b><br/>agtmls, fleet, doctor, export"]:::surface
-        D2["<b>MCP & Supply Chain</b><br/>skill://, CycloneDX, Sigstore"]:::surface
-    end
-
-    subgraph L5["Layer 5: Agent Runtimes & Family Engines"]
-        direction LR
-        R1["<b>Agent Runtimes</b><br/>Claude, Codex, Antigravity, Aider"]:::runtime
-        R2["<b>Polyglot Family</b><br/>Rust core, WASM, Action, LSP"]:::runtime
-    end
-
-    L1 ==> L2
-    L2 ==> L3
-    L3 ==> L4
-    L4 ==> L5
-
-    style L1 fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
-    style L2 fill:#0F172A,stroke:#818CF8,stroke-width:2px,color:#F8FAFC
-    style L3 fill:#0F172A,stroke:#2DD4BF,stroke-width:2px,color:#F8FAFC
-    style L4 fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
-    style L5 fill:#0F172A,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC
-
-    classDef spec fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
-    classDef content fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#FFFFFF
-    classDef core fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
-    classDef security fill:#9A3412,stroke:#FB923C,stroke-width:2px,color:#FFFFFF
-    classDef surface fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF
-    classDef runtime fill:#1E293B,stroke:#94A3B8,stroke-width:2px,color:#FFFFFF
-```
+<p align="center">
+  <img src="https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg" alt="AgtMLS Five-Layer Architecture: Specification and Conformance, Authored Registry Content, Verification and Security Core, CLI/MCP/Supply-Chain Surfaces, and Agent Runtimes and Polyglot Family Engines" width="100%" />
+</p>
 
 | Layer | Responsibility | Key paths |
 | :--- | :--- | :--- |
@@ -381,55 +324,9 @@ verification flow and trust boundaries.
 Seven general skills (`bundle: null`) govern day-to-day engineering in any
 language, in order:
 
-```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    fontSize: "15px"
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
-    lineColor: "#64748B"
-    primaryTextColor: "#F8FAFC"
-    edgeLabelBackground: "#1E293B"
----
-flowchart TB
-    subgraph P1["Stage 1: Plan & Build"]
-        direction LR
-        A["<b>1. Decompose</b><br/>writing-plans"]:::plan --> B["<b>2. Build</b><br/>test-driven-development"]:::build
-    end
-
-    subgraph P2["Stage 2: Diagnose & Verify"]
-        direction LR
-        C["<b>3. Diagnose</b><br/>systematic-debugging"]:::diag --> D["<b>4. Verify</b><br/>verification-before-completion"]:::verify
-    end
-
-    subgraph P3["Stage 3: Polish & Review"]
-        direction LR
-        E["<b>5. Polish</b><br/>anti-slop-pr-and-writing"]:::polish --> F["<b>6. Review</b><br/>receiving-code-review"]:::review
-    end
-
-    subgraph P4["Stage 4: Handoff"]
-        direction LR
-        G["<b>7. Handoff</b><br/>handoff"]:::handoff
-    end
-
-    P1 ==> P2
-    P2 ==> P3
-    P3 ==> P4
-
-    style P1 fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
-    style P2 fill:#0F172A,stroke:#4ADE80,stroke-width:2px,color:#F8FAFC
-    style P3 fill:#0F172A,stroke:#C084FC,stroke-width:2px,color:#F8FAFC
-    style P4 fill:#0F172A,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC
-
-    classDef plan fill:#0C4A6E,stroke:#38BDF8,stroke-width:2px,color:#FFFFFF
-    classDef build fill:#115E59,stroke:#2DD4BF,stroke-width:2px,color:#FFFFFF
-    classDef diag fill:#9A3412,stroke:#FB923C,stroke-width:2px,color:#FFFFFF
-    classDef verify fill:#166534,stroke:#4ADE80,stroke-width:2px,color:#FFFFFF
-    classDef polish fill:#581C87,stroke:#C084FC,stroke-width:2px,color:#FFFFFF
-    classDef review fill:#312E81,stroke:#818CF8,stroke-width:2px,color:#FFFFFF
-    classDef handoff fill:#1E293B,stroke:#94A3B8,stroke-width:2px,color:#FFFFFF
-```
+<p align="center">
+  <img src="https://cloudcdn.pro/agtmls/v1/images/discipline-pipeline-v1.svg" alt="Engineering Discipline Skills Pipeline: Decompose, Build (TDD), Diagnose, Verify, Polish Prose and Diffs, Code Review Rigor, and Session Handoff" width="100%" />
+</p>
 
 | Phase | Skill | Invariant enforced |
 | :--- | :--- | :--- |

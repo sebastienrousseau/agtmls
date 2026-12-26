@@ -46,6 +46,7 @@ class DocsSiteManualTests(unittest.TestCase):
             "| Layer | Role |\n"
             "| :--- | :--- |\n"
             "| Core | Digest |\n\n"
+            "![Architecture diagram](https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg)\n\n"
             "```sh\necho hi\n```\n\n"
             "```mermaid\nflowchart TB\n  A --> B\n```\n"
         )
@@ -55,6 +56,7 @@ class DocsSiteManualTests(unittest.TestCase):
         self.assertIn("<strong>bold</strong>", rendered)
         self.assertIn("<ul><li>bullet one</li><li>bullet two</li></ul>", rendered)
         self.assertIn("<table><thead><tr><th>Layer</th><th>Role</th></tr></thead><tbody><tr><td>Core</td><td>Digest</td></tr></tbody></table>", rendered)
+        self.assertIn('<img src="https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg" alt="Architecture diagram">', rendered)
         self.assertIn("<pre><code>echo hi</code></pre>", rendered)
         self.assertIn('<figure class="diagram"><figcaption>Mermaid diagram</figcaption>', rendered)
 

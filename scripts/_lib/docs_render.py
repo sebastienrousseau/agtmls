@@ -31,6 +31,7 @@ AUTHOR_FOOTER = (
 INLINE_CODE_RE = re.compile(r"`([^`]+)`")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
+IMAGE_RE = re.compile(r"^!\[([^\]]*)\]\((https?://[^)]+)\)$")
 HEADING_RE = re.compile(r"^(#{1,4})\s+(.*)$")
 TABLE_SEP_RE = re.compile(r"^\|?(?:\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?$")
 
@@ -88,6 +89,15 @@ def _render_code_block(lang: str, code_lines: list[str]) -> str:
     return f"<pre><code>{escaped}</code></pre>"
 
 
+def _render_image(alt: str, src: str) -> str:
+    safe_alt = html.escape(alt)
+    safe_src = html.escape(src)
+    return (
+        f'<figure class="diagram"><img src="{safe_src}" alt="{safe_alt}">'
+        f"<figcaption>{safe_alt}</figcaption></figure>"
+    )
+
+
 def _handle_prose(
     stripped: str, para: list[str], bullets: list[str], table: list[str], out: list[str]
 ) -> None:
@@ -99,7 +109,13 @@ def _handle_prose(
         _flush_all(para, bullets, table, out)
         level = len(heading.group(1))
         out.append(f"<h{level}>{_inline(heading.group(2))}</h{level}>")
-    elif stripped.startswith("|") and stripped.endswith("|"):
+        return
+    img = IMAGE_RE.match(stripped)
+    if img:
+        _flush_all(para, bullets, table, out)
+        out.append(_render_image(img.group(1), img.group(2)))
+        return
+    if stripped.startswith("|") and stripped.endswith("|"):
         _flush_paragraph(para, out)
         _flush_list(bullets, out)
         table.append(stripped)
@@ -166,8 +182,9 @@ table {{ width: 100%; border-collapse: collapse; margin: 16px 0; background: #ff
 th, td {{ text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }}
 th {{ background: #eef2f6; }}
 pre {{ background: #eef2f6; padding: 14px; overflow-x: auto; border-radius: 6px; }}
-figure.diagram {{ margin: 18px 0; border: 1px solid #334155; border-radius: 8px; overflow: hidden; background: #0f172a; }}
-figure.diagram figcaption {{ padding: 8px 14px; font-size: 0.85em; font-weight: 600; color: #cbd5e1; background: #1e293b; border-bottom: 1px solid #334155; }}
+figure.diagram {{ margin: 20px 0; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #ffffff; }}
+figure.diagram img {{ display: block; width: 100%; height: auto; }}
+figure.diagram figcaption {{ padding: 8px 14px; font-size: 0.86em; font-weight: 600; color: #334155; background: #f8fafc; border-top: 1px solid #e2e8f0; }}
 pre.mermaid-source {{ margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }}
 code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }}
 </style>
