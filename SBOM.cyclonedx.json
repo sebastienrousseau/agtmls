@@ -1641,6 +1641,17 @@
       "type": "file"
     },
     {
+      "bom-ref": "evals/results/p113-real-trigger-2026-12-26.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ca89a3461721ddf967ac65fb6993ebcc9f5c65077e48185cba91cfae9140b33"
+        }
+      ],
+      "name": "evals/results/p113-real-trigger-2026-12-26.json",
+      "type": "file"
+    },
+    {
       "bom-ref": "evals/routing-floor.json",
       "hashes": [
         {
@@ -1689,7 +1700,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "43917f62c3c5f3b945e109f01127666f3cad979ddf13bed464c2980d9421bc11"
+          "content": "91c50ae851944bd0e35f9f74bfb6ef78ba45d27d0970d1e09b12137955406b21"
         }
       ],
       "name": "evals/skill-impact.md",
@@ -7016,7 +7027,7 @@
       "type": "application",
       "version": "0.0.36"
     },
-    "timestamp": "2026-12-26T12:21:00Z",
+    "timestamp": "2026-12-26T14:55:48Z",
     "tools": {
       "components": [
         {
