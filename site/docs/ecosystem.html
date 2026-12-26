@@ -3,13 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ecosystem - AgtMLS Manual</title>
+<title>AgtMLS Ecosystem: Eight Polyglot Family Repositories</title>
+<meta name="description" content="Overview of the eight lockstep AgtMLS repositories spanning Python, Rust, WebAssembly, LSP, MCP, GitHub Actions, specification schemas, and scorecards.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Sebastien Rousseau">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.svg">
+<link rel="apple-touch-icon" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<link rel="canonical" href="https://sebastienrousseau.com/agtmls/docs/ecosystem.html">
+<link rel="alternate" hreflang="en" href="https://sebastienrousseau.com/agtmls/docs/ecosystem.html">
+<link rel="alternate" hreflang="x-default" href="https://sebastienrousseau.com/agtmls/docs/ecosystem.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AgtMLS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AgtMLS Ecosystem: Eight Polyglot Family Repositories">
+<meta property="og:description" content="Overview of the eight lockstep AgtMLS repositories spanning Python, Rust, WebAssembly, LSP, MCP, GitHub Actions, specification schemas, and scorecards.">
+<meta property="og:url" content="https://sebastienrousseau.com/agtmls/docs/ecosystem.html">
+<meta property="og:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AgtMLS Ecosystem: Eight Polyglot Family Repositories">
+<meta name="twitter:description" content="Overview of the eight lockstep AgtMLS repositories spanning Python, Rust, WebAssembly, LSP, MCP, GitHub Actions, specification schemas, and scorecards.">
+<meta name="twitter:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta name="twitter:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AgtMLS Ecosystem: Eight Polyglot Family Repositories","description":"Overview of the eight lockstep AgtMLS repositories spanning Python, Rust, WebAssembly, LSP, MCP, GitHub Actions, specification schemas, and scorecards.","url":"https://sebastienrousseau.com/agtmls/docs/ecosystem.html","mainEntityOfPage":"https://sebastienrousseau.com/agtmls/docs/ecosystem.html","image":"https://cloudcdn.pro/agtmls/v1/logos/agtmls.png","inLanguage":"en","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"Sebastien Rousseau","url":"https://sebastienrousseau.com/"},"isPartOf":{"@type":"WebSite","name":"AgtMLS","url":"https://sebastienrousseau.com/agtmls/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgtMLS Registry Catalog","item":"https://sebastienrousseau.com/agtmls/"},{"@type":"ListItem","position":2,"name":"Ecosystem","item":"https://sebastienrousseau.com/agtmls/docs/ecosystem.html"}]}]}</script>
 <style>
 body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.6; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { position: static; display: inline-block; padding: 8px 12px; background: #0f172a; color: #ffffff; }
 header, main, footer { max-width: 1020px; margin: 0 auto; padding: 20px 24px; }
 header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
 header > div { max-width: 1020px; margin: 0 auto; }
+a { color: #0b4f8a; }
 nav { font-size: 0.92em; margin-top: 8px; }
+nav a[aria-current="page"] { font-weight: 700; color: #0f172a; text-decoration: none; }
 table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #ffffff; border: 1px solid #d9dee5; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
 th { background: #eef2f6; }
@@ -19,24 +49,26 @@ figure.diagram img { display: block; width: 100%; height: auto; }
 figure.diagram figcaption { padding: 8px 14px; font-size: 0.86em; font-weight: 600; color: #334155; background: #f8fafc; border-top: 1px solid #e2e8f0; }
 pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+footer { color: #334155; font-size: 0.92em; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <header><div>
-<a href="../index.html">AgtMLS Registry Catalog</a>
-<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+<a href="../">AgtMLS Registry Catalog</a>
+<nav aria-label="Manual navigation"><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html" aria-current="page">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
 </div></header>
-<main data-page="ecosystem">
-<h1>AgtMLS Ecosystem</h1>
-<p>The AgtMLS family consists of eight repositories that release in lockstep at one version (decision D18). The single family roadmap and audit scorecard live in [<code>docs/IMPLEMENTATION-PLAN.md</code>](IMPLEMENTATION-PLAN.md); architectural details live in [<code>docs/ARCHITECTURE.md</code>](ARCHITECTURE.md).</p>
-<h2>Family repositories</h2>
-<table><thead><tr><th>Repository</th><th>Role</th><th>Release Model</th><th>Language</th></tr></thead><tbody><tr><td><a href="https://github.com/sebastienrousseau/agtmls"><code>agtmls</code></a></td><td>Lead repository: content-addressed skill registry, CLI and reference verifier</td><td>Lockstep</td><td>Python (stdlib only)</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-action"><code>agtmls-action</code></a></td><td>GitHub Action auditing skills and workflows with SARIF output and sticky PR comments</td><td>Lockstep</td><td>TypeScript / Composite</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-core"><code>agtmls-core</code></a></td><td>Rust engine: digests, rule evaluator, index signatures, attestations (spec level L5)</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-lsp"><code>agtmls-lsp</code></a></td><td>Language server: live diagnostics, frontmatter completion and capability-narrowing actions</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-mcp"><code>agtmls-mcp</code></a></td><td>Model Context Protocol server over stdio: search, inspect, audit and verify</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-scorecard"><code>agtmls-scorecard</code></a></td><td>Automated rubric scorer evaluating repositories against [<code>docs/SCORECARD.md</code>](SCORECARD.md)</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-spec"><code>agtmls-spec</code></a></td><td>Normative specification, rules as data (<code>AGT-*.toml</code>), schemas and conformance corpus (L1 to L5)</td><td>Lockstep</td><td>Specification / TOML</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-wasm"><code>agtmls-wasm</code></a></td><td><code>@sebastienrousseau/agtmls-wasm</code>: Rust engine compiled to WebAssembly for Node and browsers</td><td>Lockstep</td><td>Rust / WebAssembly</td></tr></tbody></table>
-<h2>Family architecture</h2>
+<main id="content" data-page="ecosystem">
+<h1 id="agtmls-ecosystem">AgtMLS Ecosystem</h1>
+<p>The AgtMLS family consists of eight repositories that release in lockstep at one version (decision D18). The single family roadmap and audit scorecard live in <a href="implementation-plan.html"><code>docs/IMPLEMENTATION-PLAN.md</code></a>; architectural details live in <a href="architecture.html"><code>docs/ARCHITECTURE.md</code></a>.</p>
+<h2 id="family-repositories">Family repositories</h2>
+<table><thead><tr><th>Repository</th><th>Role</th><th>Release Model</th><th>Language</th></tr></thead><tbody><tr><td><a href="https://github.com/sebastienrousseau/agtmls" rel="noopener noreferrer"><code>agtmls</code></a></td><td>Lead repository: content-addressed skill registry, CLI and reference verifier</td><td>Lockstep</td><td>Python (stdlib only)</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-action" rel="noopener noreferrer"><code>agtmls-action</code></a></td><td>GitHub Action auditing skills and workflows with SARIF output and sticky PR comments</td><td>Lockstep</td><td>TypeScript / Composite</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-core" rel="noopener noreferrer"><code>agtmls-core</code></a></td><td>Rust engine: digests, rule evaluator, index signatures, attestations (spec level L5)</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-lsp" rel="noopener noreferrer"><code>agtmls-lsp</code></a></td><td>Language server: live diagnostics, frontmatter completion and capability-narrowing actions</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-mcp" rel="noopener noreferrer"><code>agtmls-mcp</code></a></td><td>Model Context Protocol server over stdio: search, inspect, audit and verify</td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-scorecard" rel="noopener noreferrer"><code>agtmls-scorecard</code></a></td><td>Automated rubric scorer evaluating repositories against <a href="scorecard.html"><code>docs/SCORECARD.md</code></a></td><td>Lockstep</td><td>Rust</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-spec" rel="noopener noreferrer"><code>agtmls-spec</code></a></td><td>Normative specification, rules as data (<code>AGT-*.toml</code>), schemas and conformance corpus (L1 to L5)</td><td>Lockstep</td><td>Specification / TOML</td></tr><tr><td><a href="https://github.com/sebastienrousseau/agtmls-wasm" rel="noopener noreferrer"><code>agtmls-wasm</code></a></td><td><code>@sebastienrousseau/agtmls-wasm</code>: Rust engine compiled to WebAssembly for Node and browsers</td><td>Lockstep</td><td>Rust / WebAssembly</td></tr></tbody></table>
+<h2 id="family-architecture">Family architecture</h2>
 <p>Every engine in the family consumes the normative rules and schemas from <code>agtmls-spec</code>. The Python registry and Rust engine implement the same L1 to L5 conformance vectors, feeding downstream editor, CI, MCP and WebAssembly tools.</p>
-<figure class="diagram"><img src="https://cloudcdn.pro/agtmls/v1/images/ecosystem-architecture-v1.svg" alt="AgtMLS Eight-Repository Lockstep Ecosystem"><figcaption>AgtMLS Eight-Repository Lockstep Ecosystem</figcaption></figure>
-<p>Source vector: [<code>docs/diagrams/ecosystem-architecture.svg</code>](diagrams/ecosystem-architecture.svg).</p>
-<h2>Versioning policy</h2>
-<p>Every member advances by <code>0.0.1</code> together on its <code>feat/v&lt;next&gt;</code> branch, clears its hygiene checks (<code>AGENTS.md</code> section 0), updates sibling version pins, and tags <code>v&lt;next&gt;</code> in lockstep. The rubric every member targets is defined in [<code>docs/SCORECARD.md</code>](SCORECARD.md).</p>
+<figure class="diagram"><img src="https://cloudcdn.pro/agtmls/v1/images/ecosystem-architecture-v1.svg" alt="AgtMLS Eight-Repository Lockstep Ecosystem" width="1600" height="989" loading="lazy" decoding="async"><figcaption>AgtMLS Eight-Repository Lockstep Ecosystem</figcaption></figure>
+<p>Source vector: <a href="https://github.com/sebastienrousseau/agtmls/blob/main/docs/diagrams/ecosystem-architecture.svg" rel="noopener noreferrer"><code>docs/diagrams/ecosystem-architecture.svg</code></a>.</p>
+<h2 id="versioning-policy">Versioning policy</h2>
+<p>Every member advances by <code>0.0.1</code> together on its <code>feat/v&lt;next&gt;</code> branch, clears its hygiene checks (<code>AGENTS.md</code> section 0), updates sibling version pins, and tags <code>v&lt;next&gt;</code> in lockstep. The rubric every member targets is defined in <a href="scorecard.html"><code>docs/SCORECARD.md</code></a>.</p>
 </main>
 <footer><p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. Dual-licensed under Apache-2.0 OR MIT.</p></footer>
 </body>

@@ -118,15 +118,15 @@ class DocsSiteTests(SubsetCase):
     SUBSET = ("index.json", "profiles.json", "providers.json", "site")
 
     def test_write_then_check_agree(self) -> None:
-        self.preserve("site/index.html")
+        self.preserve("site")
         code, output = self.drive("--write")
-        self.assertEqual((code, output.strip()), (0, "wrote site/index.html"))
+        self.assertEqual((code, output.strip()), (0, "wrote site/index.html (+4 site file(s))"))
         code, output = self.drive("--check")
         self.assertEqual(code, 0, output)
         self.assertIn("OK: docs site is current", output)
 
     def test_a_hand_edited_page_is_stale(self) -> None:
-        self.preserve("site/index.html")
+        self.preserve("site")
         self.drive("--write")
         page = self.path("site/index.html")
         page.write_text(page.read_text(encoding="utf-8").replace("Skills", "Skils", 1), encoding="utf-8")
@@ -139,7 +139,8 @@ class DocsSiteTests(SubsetCase):
         shutil.rmtree(self.path("site"))
         self.assertEqual(self.drive("--check")[0], 1)
         self.assertEqual(self.drive("--write")[0], 0)
-        self.assertTrue(self.path("site/index.html").exists())
+        for rel in ("site/index.html", "site/sitemap.xml", "site/robots.txt", "site/llms.txt", "site/404.html"):
+            self.assertTrue(self.path(rel).exists(), rel)
 
     def test_skill_data_is_escaped_not_injected(self) -> None:
         """Every cell is registry data; unescaped, a skill name is markup."""

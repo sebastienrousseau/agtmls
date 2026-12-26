@@ -3,13 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Publishing - AgtMLS Manual</title>
+<title>Publishing AgtMLS Releases with Trusted Provenance</title>
+<meta name="description" content="Reproducible release guide for AgtMLS: PyPI Trusted Publishers, SSH signatures, Sigstore SLSA attestations, SBOMs, and OCI container images.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Sebastien Rousseau">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/svg+xml" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.svg">
+<link rel="apple-touch-icon" href="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<link rel="canonical" href="https://sebastienrousseau.com/agtmls/docs/publishing.html">
+<link rel="alternate" hreflang="en" href="https://sebastienrousseau.com/agtmls/docs/publishing.html">
+<link rel="alternate" hreflang="x-default" href="https://sebastienrousseau.com/agtmls/docs/publishing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AgtMLS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Publishing AgtMLS Releases with Trusted Provenance">
+<meta property="og:description" content="Reproducible release guide for AgtMLS: PyPI Trusted Publishers, SSH signatures, Sigstore SLSA attestations, SBOMs, and OCI container images.">
+<meta property="og:url" content="https://sebastienrousseau.com/agtmls/docs/publishing.html">
+<meta property="og:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Publishing AgtMLS Releases with Trusted Provenance">
+<meta name="twitter:description" content="Reproducible release guide for AgtMLS: PyPI Trusted Publishers, SSH signatures, Sigstore SLSA attestations, SBOMs, and OCI container images.">
+<meta name="twitter:image" content="https://cloudcdn.pro/agtmls/v1/logos/agtmls.png">
+<meta name="twitter:image:alt" content="AgtMLS content-addressed agent skills registry logo">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Publishing AgtMLS Releases with Trusted Provenance","description":"Reproducible release guide for AgtMLS: PyPI Trusted Publishers, SSH signatures, Sigstore SLSA attestations, SBOMs, and OCI container images.","url":"https://sebastienrousseau.com/agtmls/docs/publishing.html","mainEntityOfPage":"https://sebastienrousseau.com/agtmls/docs/publishing.html","image":"https://cloudcdn.pro/agtmls/v1/logos/agtmls.png","inLanguage":"en","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"Sebastien Rousseau","url":"https://sebastienrousseau.com/"},"isPartOf":{"@type":"WebSite","name":"AgtMLS","url":"https://sebastienrousseau.com/agtmls/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgtMLS Registry Catalog","item":"https://sebastienrousseau.com/agtmls/"},{"@type":"ListItem","position":2,"name":"Publishing","item":"https://sebastienrousseau.com/agtmls/docs/publishing.html"}]}]}</script>
 <style>
 body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #172026; background: #f7f8fa; line-height: 1.6; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { position: static; display: inline-block; padding: 8px 12px; background: #0f172a; color: #ffffff; }
 header, main, footer { max-width: 1020px; margin: 0 auto; padding: 20px 24px; }
 header { background: #ffffff; border-bottom: 1px solid #d9dee5; max-width: none; }
 header > div { max-width: 1020px; margin: 0 auto; }
+a { color: #0b4f8a; }
 nav { font-size: 0.92em; margin-top: 8px; }
+nav a[aria-current="page"] { font-weight: 700; color: #0f172a; text-decoration: none; }
 table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #ffffff; border: 1px solid #d9dee5; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e9ef; vertical-align: top; }
 th { background: #eef2f6; }
@@ -19,25 +49,27 @@ figure.diagram img { display: block; width: 100%; height: auto; }
 figure.diagram figcaption { padding: 8px 14px; font-size: 0.86em; font-weight: 600; color: #334155; background: #f8fafc; border-top: 1px solid #e2e8f0; }
 pre.mermaid-source { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 0; font-size: 0.9em; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+footer { color: #334155; font-size: 0.92em; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <header><div>
-<a href="../index.html">AgtMLS Registry Catalog</a>
-<nav><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
+<a href="../">AgtMLS Registry Catalog</a>
+<nav aria-label="Manual navigation"><a href="architecture.html">Architecture</a> | <a href="cli.html">CLI Reference</a> | <a href="comparison.html">Ecosystem Comparison</a> | <a href="migration.html">Migration Guide</a> | <a href="packaging.html">Packaging and Distribution</a> | <a href="publishing.html" aria-current="page">Publishing</a> | <a href="policies.html">Policies</a> | <a href="ecosystem.html">Ecosystem</a> | <a href="scorecard.html">Scorecard Rubric</a> | <a href="implementation-plan.html">Implementation Plan</a> | <a href="security.html">Security Model</a> | <a href="scope.html">Scope and Non-Goals</a></nav>
 </div></header>
-<main data-page="publishing">
-<h1>Publishing the ecosystem</h1>
+<main id="content" data-page="publishing">
+<h1 id="publishing-the-ecosystem">Publishing the ecosystem</h1>
 <p>Every release workflow is written and uses <strong>Trusted Publishing</strong>, so no long-lived token exists in any repository or any GitHub secret. That is the point: a token that does not exist cannot leak, be committed, or be stolen from a workflow run.</p>
 <p>The cost is a one-time registration per package, done in a browser. It cannot be scripted, and nothing publishes until it is done.</p>
-<h2>What is already true</h2>
+<h2 id="what-is-already-true">What is already true</h2>
 <table><thead><tr><th>Package</th><th>Registry</th><th>Workflow</th><th>Job environment</th></tr></thead><tbody><tr><td><code>agtmls</code></td><td>PyPI</td><td><code>agtmls/.github/workflows/release.yml</code></td><td><code>pypi</code></td></tr><tr><td><code>agtmls-core</code>, <code>agtmls-cli</code></td><td>crates.io</td><td><code>agtmls-core/.github/workflows/release.yml</code></td><td><code>crates-io</code></td></tr><tr><td><code>@sebastienrousseau/agtmls-wasm</code></td><td>npmjs</td><td><code>agtmls-wasm/.github/workflows/release.yml</code></td><td><code>npm</code></td></tr></tbody></table>
 <p>Each job already declares <code>permissions: id-token: write</code>, which is what mints the OIDC identity the registry exchanges for a short-lived token.</p>
-<h2>One-time setup</h2>
-<h3>1. Create the GitHub environment</h3>
+<h2 id="one-time-setup">One-time setup</h2>
+<h3 id="1-create-the-github-environment">1. Create the GitHub environment</h3>
 <p>For each repository above: <strong>Settings → Environments → New environment</strong>, named exactly as the table says. Add yourself as a <strong>required reviewer</strong>.</p>
 <p>The reviewer gate is the part worth not skipping. Trusted Publishing means any workflow run on that repository which reaches the publish job can publish; the environment is what puts a human between a merged pull request and the registry.</p>
-<h3>2. Register the trusted publisher</h3>
+<h3 id="2-register-the-trusted-publisher">2. Register the trusted publisher</h3>
 <p><strong>PyPI</strong>: pypi.org → *Your projects* → <code>agtmls</code> → *Publishing* → *Add a new publisher* → GitHub:</p>
 <pre><code>Owner:        sebastienrousseau
 Repository:   agtmls
@@ -52,24 +84,24 @@ Environment:  crates-io</code></pre>
 Workflow:     release.yml
 Environment:  npm</code></pre>
 <p>For a package that does not exist yet, npm and PyPI both accept a *pending* publisher, registered before the first release. crates.io requires the crate to exist, so the first <code>agtmls-core</code> publish needs a token; delete it afterwards.</p>
-<h3>3. Rehearse before releasing</h3>
+<h3 id="3-rehearse-before-releasing">3. Rehearse before releasing</h3>
 <p>Every workflow takes a <code>dry_run</code> input, defaulting to true:</p>
 <pre><code>gh workflow run release.yml --repo sebastienrousseau/agtmls-wasm -f dry_run=true</code></pre>
 <p>A dry run builds, validates and runs <code>npm publish --dry-run</code> or the equivalent. It proves the pipeline without putting anything on a registry.</p>
-<h3>4. Release</h3>
+<h3 id="4-release">4. Release</h3>
 <pre><code>git tag -s v&lt;version&gt; &lt;commit&gt; -m &quot;AgtMLS v&lt;version&gt;&quot;
 python3 scripts/release-preflight.py --tag v&lt;version&gt; --commit &lt;commit&gt; \
     --notes docs/release-notes/v&lt;version&gt;.md --pending-checksums
 git push origin refs/tags/v&lt;version&gt;</code></pre>
 <p>The tag is the trigger. Each workflow checks the tag against the version in the repository and refuses if they disagree, so a mistyped tag fails before it publishes rather than after.</p>
-<h2>Order matters once</h2>
+<h2 id="order-matters-once">Order matters once</h2>
 <p><code>agtmls-cli</code> depends on <code>agtmls-core</code> by exact version, so the core must be on the index before the CLI can resolve it. The workflow publishes them in that order with a pause between; nothing else in the ecosystem has a publish-order constraint.</p>
 <p><code>agtmls-wasm</code> and <code>agtmls-mcp</code> depend on <code>agtmls-core</code> by <strong>pinned git revision</strong> until it is on crates.io. After the first crates.io release, change both to a version pin: a git dependency is reproducible but it is not something a downstream consumer can audit as easily as a registry version.</p>
-<h2>Checking your work</h2>
+<h2 id="checking-your-work">Checking your work</h2>
 <pre><code>python3 scripts/check-publishing-readiness.py</code></pre>
 <p>It reports, per package, whether the workflow exists, whether it declares <code>id-token: write</code>, and whether the environment name matches what the registry will be told. It cannot see the registry side; that is the part you confirm in the browser.</p>
-<h2>Container images (Decision D1 B)</h2>
-<p>Container images are marked <strong>not applicable</strong> for <code>agtmls</code>. The CLI is pure stdlib Python with zero runtime dependencies; CI consumers run pinned <code>uvx agtmls==&lt;version&gt;</code> or <code>sebastienrousseau/agtmls-action</code>, while local package managers use PyPI, Homebrew (<code>pkg/homebrew/agtmls.rb</code>), or Nix (<code>pkg/nix/flake.nix</code>; see [<code>docs/packaging.md</code>](packaging.md)). Shipping a container image would add a base-image patching surface without solving a deployment problem those channels do not already cover.</p>
+<h2 id="container-images-decision-d1-b">Container images (Decision D1 B)</h2>
+<p>Container images are marked <strong>not applicable</strong> for <code>agtmls</code>. The CLI is pure stdlib Python with zero runtime dependencies; CI consumers run pinned <code>uvx agtmls==&lt;version&gt;</code> or <code>sebastienrousseau/agtmls-action</code>, while local package managers use PyPI, Homebrew (<code>pkg/homebrew/agtmls.rb</code>), or Nix (<code>pkg/nix/flake.nix</code>; see <a href="packaging.html"><code>docs/packaging.md</code></a>). Shipping a container image would add a base-image patching surface without solving a deployment problem those channels do not already cover.</p>
 </main>
 <footer><p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. Dual-licensed under Apache-2.0 OR MIT.</p></footer>
 </body>

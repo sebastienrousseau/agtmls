@@ -10,7 +10,7 @@ incorrect public claims.
 ## Reporting
 
 Report privately through
-[GitHub Security Advisories](https://github.com/sebastienrousseau/agtmls/security/advisories/new),
+[GitHub Security Advisories](https://github.com/sebastienrousseau/agtmls/security/advisories),
 which opens a channel only you and the maintainer can read. Do not open a
 public issue for a vulnerability, and do not publish details before a fix is
 available.

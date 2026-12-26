@@ -27,6 +27,7 @@ from _lib import (
     lockfile,
     oci_layout,
     private_registry,
+    site_seo,
     trigger_gate,
 )
 
@@ -40,23 +41,41 @@ class DocsSiteManualTests(unittest.TestCase):
         md = (
             "<!-- comment -->\n"
             "# Title\n\n"
-            "Paragraph with `code`, **bold**, and [link](https://example.test).\n\n"
+            "## Repeat\n\n"
+            "## Repeat\n\n"
+            "## !!!\n\n"
+            "Paragraph with `code`, **bold**, [ext](https://example.test), "
+            "[anchor](#repeat), [sec](../SECURITY.md#boundaries-and-heuristics), "
+            "and [repo](../README.md).\n\n"
             "- bullet one\n"
             "- bullet two\n\n"
             "| Layer | Role |\n"
             "| :--- | :--- |\n"
             "| Core | Digest |\n\n"
             "![Architecture diagram](https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg)\n\n"
+            "![Fallback diagram](https://cloudcdn.pro/agtmls/v1/images/other.svg)\n\n"
             "```sh\necho hi\n```\n\n"
             "```mermaid\nflowchart TB\n  A --> B\n```\n"
         )
-        rendered = docs_render.markdown_to_html(md)
-        self.assertIn("<h1>Title</h1>", rendered)
+        rendered = docs_render.markdown_to_html(md, source_rel="docs/ARCHITECTURE.md")
+        self.assertIn('<h1 id="title">Title</h1>', rendered)
+        self.assertIn('<h2 id="repeat">Repeat</h2>', rendered)
+        self.assertIn('<h2 id="repeat-1">Repeat</h2>', rendered)
+        self.assertIn('<h2 id="section">!!!</h2>', rendered)
         self.assertIn("<code>code</code>", rendered)
         self.assertIn("<strong>bold</strong>", rendered)
+        self.assertIn('href="https://example.test" rel="noopener noreferrer"', rendered)
+        self.assertIn('href="#repeat"', rendered)
+        self.assertIn('href="security.html#boundaries-and-heuristics"', rendered)
+        self.assertIn('href="https://github.com/sebastienrousseau/agtmls/blob/main/README.md" rel="noopener noreferrer"', rendered)
         self.assertIn("<ul><li>bullet one</li><li>bullet two</li></ul>", rendered)
         self.assertIn("<table><thead><tr><th>Layer</th><th>Role</th></tr></thead><tbody><tr><td>Core</td><td>Digest</td></tr></tbody></table>", rendered)
-        self.assertIn('<img src="https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg" alt="Architecture diagram">', rendered)
+        self.assertIn(
+            '<img src="https://cloudcdn.pro/agtmls/v1/images/layered-architecture-v1.svg" '
+            'alt="Architecture diagram" width="1600" height="1534" loading="lazy" decoding="async">',
+            rendered,
+        )
+        self.assertIn('width="1600" height="989"', rendered)
         self.assertIn("<pre><code>echo hi</code></pre>", rendered)
         self.assertIn('<figure class="diagram"><figcaption>Mermaid diagram</figcaption>', rendered)
 
@@ -65,8 +84,12 @@ class DocsSiteManualTests(unittest.TestCase):
         (self.tmp / "docs" / "ARCHITECTURE.md").write_text("# Arch\n", encoding="utf-8")
         pages = docs_render.render_manual_pages(self.tmp)
         self.assertEqual(list(pages), ["site/docs/architecture.html"])
+        self.assertIn('href="../"', pages["site/docs/architecture.html"])
+        self.assertNotIn("index.html", pages["site/docs/architecture.html"])
+        self.assertIn("/docs/architecture.html", site_seo.render_sitemap(["architecture"]))
+        self.assertIn("Architecture", site_seo.render_llms([("architecture", "Architecture")]))
 
-        # Validate missing, missing-author, and inline-script manual pages.
+        # Validate missing, broken, duplicate title/desc, and valid manual pages.
         val_mod = load_script("validate-docs-site.py")
         with mock.patch.object(val_mod, "ROOT", self.tmp):
             self.assertTrue(any("missing" in e for e in val_mod.manual_problems()))
@@ -74,7 +97,22 @@ class DocsSiteManualTests(unittest.TestCase):
             out_page.parent.mkdir(parents=True)
             out_page.write_text("<script>alert(1)</script>", encoding="utf-8")
             probs = val_mod.manual_problems()
-            self.assertEqual(len(probs), 2)
+            self.assertTrue(any("missing author attribution" in p for p in probs))
+            self.assertTrue(any("missing <title>" in p for p in probs))
+            self.assertTrue(any("missing meta description" in p for p in probs))
+            self.assertTrue(any("without inline scripts" in p for p in probs))
+            # Short title + short desc + duplicate title/desc branches
+            out_page.write_text(
+                f"<title>Short</title><meta name=\"description\" content=\"Too short\"><h1>X</h1>{val_mod.AUTHOR_LINE}",
+                encoding="utf-8",
+            )
+            seen_t = {"Short"}
+            seen_d = {"Too short"}
+            probs2 = val_mod.manual_problems(seen_t, seen_d)
+            self.assertTrue(any("title length" in p for p in probs2))
+            self.assertTrue(any("duplicate title" in p for p in probs2))
+            self.assertTrue(any("meta description length" in p for p in probs2))
+            self.assertTrue(any("duplicate meta description" in p for p in probs2))
             out_page.write_text(pages["site/docs/architecture.html"], encoding="utf-8")
             self.assertEqual(val_mod.manual_problems(), [])
 

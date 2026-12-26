@@ -2613,7 +2613,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3ca02e4624a96deb24c57ae82a9951f30440ec4596f69945d42ba67f492bce31"
+          "content": "eba844f21a0acdebb0513db16074e84a1ca375dab349ed0043dc4e8ba81fcf14"
         }
       ],
       "name": "scripts/_lib/docs_render.py",
@@ -2914,6 +2914,17 @@
         }
       ],
       "name": "scripts/_lib/signatures.py",
+      "type": "file"
+    },
+    {
+      "bom-ref": "scripts/_lib/site_seo.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e82743e1c6ebec442a18bd9c5b664c5ead96e8605c31b8a1cdcdf7c3a63ddf45"
+        }
+      ],
+      "name": "scripts/_lib/site_seo.py",
       "type": "file"
     },
     {
@@ -3328,7 +3339,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7f9c3f62c961104a13a2962dd58bcead9a984f38e84328db80d09cefe5de0a1e"
+          "content": "de8dddac7f43fe0e676b52a1372005c9827cfd60bd156edb3dfa8f4bf2d6d129"
         }
       ],
       "name": "scripts/generate-docs-site.py",
@@ -4076,7 +4087,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a3edc92297eb760cd6ddb7d190da61f5416700802f83d6f926157f52850bc6be"
+          "content": "795b571bf8c8891deef07c1f1b0ccff5168a18d156384dd0d47a9599e1fc06f5"
         }
       ],
       "name": "scripts/validate-docs-site.py",
@@ -7027,7 +7038,7 @@
       "type": "application",
       "version": "0.0.36"
     },
-    "timestamp": "2026-12-26T14:55:48Z",
+    "timestamp": "2026-12-26T18:11:30Z",
     "tools": {
       "components": [
         {

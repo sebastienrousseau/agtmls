@@ -1,0 +1,22 @@
+# AgtMLS
+
+> Browse verified AgtMLS agent skills, safety policies, install profiles, export targets, and the technical manual for Claude, Codex, Aider, and Antigravity.
+
+## Catalog
+
+- [AgtMLS Registry Catalog](https://sebastienrousseau.com/agtmls/): Browse verified AgtMLS agent skills, safety policies, install profiles, export targets, and the technical manual for Claude, Codex, Aider, and Antigravity.
+
+## Manual
+
+- [Architecture](https://sebastienrousseau.com/agtmls/docs/architecture.html): Explore the five-layer AgtMLS architecture, deterministic content-addressed digest flow, static security analysis, and polyglot family integration.
+- [CLI Reference](https://sebastienrousseau.com/agtmls/docs/cli.html): Complete command-line reference for agtmls: install, verify, audit, doctor, export, lockfile management, MCP tools, exit codes, and JSON output.
+- [Ecosystem Comparison](https://sebastienrousseau.com/agtmls/docs/comparison.html): Objective comparison of AgtMLS against agent skill managers, prompt libraries, and MCP registries across digest pinning, auditing, and portability.
+- [Migration Guide](https://sebastienrousseau.com/agtmls/docs/migration.html): Step-by-step guide for migrating existing agent skills, commands, and instructions into lockfile-pinned, digest-verified AgtMLS workspaces.
+- [Packaging and Distribution](https://sebastienrousseau.com/agtmls/docs/packaging.html): Install and package AgtMLS across PyPI, uvx, mise, Homebrew, Nix flakes, OCI container layouts, and offline air-gapped developer environments.
+- [Publishing](https://sebastienrousseau.com/agtmls/docs/publishing.html): Reproducible release guide for AgtMLS: PyPI Trusted Publishers, SSH signatures, Sigstore SLSA attestations, SBOMs, and OCI container images.
+- [Policies](https://sebastienrousseau.com/agtmls/docs/policies.html): Review AgtMLS governance rules, Apache-2.0 OR MIT dual licensing, strict 0.0.x SemVer sequencing, deprecation windows, and zero-dependency guarantees.
+- [Ecosystem](https://sebastienrousseau.com/agtmls/docs/ecosystem.html): Overview of the eight lockstep AgtMLS repositories spanning Python, Rust, WebAssembly, LSP, MCP, GitHub Actions, specification schemas, and scorecards.
+- [Scorecard Rubric](https://sebastienrousseau.com/agtmls/docs/scorecard.html): Engineering and repository quality rubric defining AgtMLS 10/10 criteria across security, conformance, supply-chain attestations, and coverage.
+- [Implementation Plan](https://sebastienrousseau.com/agtmls/docs/implementation-plan.html): Detailed AgtMLS engineering roadmap tracking completed milestones, security controls, polyglot parity, trigger evaluations, and release gates.
+- [Security Model](https://sebastienrousseau.com/agtmls/docs/security.html): Security policy, threat model, static rule heuristics, verification boundaries, and private vulnerability disclosure commitments for AgtMLS.
+- [Scope and Non-Goals](https://sebastienrousseau.com/agtmls/docs/scope.html): Clear boundaries of what AgtMLS owns as a stdlib-only, content-addressed agent skills registry and which runtime concerns stay explicitly out of scope.
