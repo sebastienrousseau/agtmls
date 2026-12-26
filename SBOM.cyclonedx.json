@@ -2921,7 +2921,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e82743e1c6ebec442a18bd9c5b664c5ead96e8605c31b8a1cdcdf7c3a63ddf45"
+          "content": "378ec94ff02090f7357993bbdac8cdab480b9c32e7e3d24ac3e1bff1f213dd5f"
         }
       ],
       "name": "scripts/_lib/site_seo.py",
@@ -7038,7 +7038,7 @@
       "type": "application",
       "version": "0.0.36"
     },
-    "timestamp": "2026-12-26T18:11:30Z",
+    "timestamp": "2026-12-26T19:30:08Z",
     "tools": {
       "components": [
         {

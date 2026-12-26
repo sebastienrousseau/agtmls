@@ -17,6 +17,8 @@ LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
 LOGO_SVG_URL = "https://cloudcdn.pro/agtmls/v1/logos/agtmls.svg"
 OG_IMAGE_URL = "https://cloudcdn.pro/agtmls/v1/logos/agtmls.png"
 OG_IMAGE_ALT = "AgtMLS content-addressed agent skills registry logo"
+MODIFIED_DATE = "2026-12-26"
+MODIFIED_ISO = "2026-12-26T00:00:00Z"
 
 AUTHOR_FOOTER = (
     '<footer><p>© 2026 <a href="https://sebastienrousseau.com/" rel="author">'
@@ -131,12 +133,30 @@ IMAGE_DIMENSIONS: dict[str, tuple[int, int]] = {
 }
 
 
+def _organization_node() -> dict[str, object]:
+    return {
+        "@type": "Organization",
+        "@id": f"{BASE_URL}/#organization",
+        "name": SITE_NAME,
+        "url": f"{BASE_URL}/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": OG_IMAGE_URL,
+            "width": 512,
+            "height": 512,
+        },
+        "sameAs": [REPO_URL, AUTHOR_URL],
+    }
+
+
 def index_json_ld(version: str) -> dict[str, object]:
-    """Return Schema.org WebSite + SoftwareApplication JSON-LD for the catalog home."""
+    """Return Schema.org WebSite + Organization + SoftwareSourceCode JSON-LD."""
     author = {"@type": "Person", "name": AUTHOR_NAME, "url": AUTHOR_URL}
+    publisher = {"@id": f"{BASE_URL}/#organization"}
     return {
         "@context": "https://schema.org",
         "@graph": [
+            _organization_node(),
             {
                 "@type": "WebSite",
                 "name": SITE_NAME,
@@ -144,40 +164,51 @@ def index_json_ld(version: str) -> dict[str, object]:
                 "description": INDEX_DESCRIPTION,
                 "inLanguage": "en",
                 "author": author,
+                "publisher": publisher,
             },
             {
-                "@type": "SoftwareApplication",
+                "@type": "SoftwareSourceCode",
                 "name": SITE_NAME,
-                "applicationCategory": "DeveloperApplication",
-                "operatingSystem": "Linux, macOS, Windows",
-                "softwareVersion": version,
+                "description": INDEX_DESCRIPTION,
+                "programmingLanguage": "Python",
+                "version": version,
                 "url": f"{BASE_URL}/",
                 "codeRepository": REPO_URL,
                 "license": LICENSE_URL,
                 "image": OG_IMAGE_URL,
                 "author": author,
+                "publisher": publisher,
             },
         ],
     }
 
 
 def article_json_ld(slug: str, label: str, title: str, description: str) -> dict[str, object]:
-    """Return Schema.org TechArticle + BreadcrumbList JSON-LD for a manual page."""
+    """Return Schema.org Article + Organization + BreadcrumbList JSON-LD."""
     url = f"{BASE_URL}/docs/{slug}.html"
     author = {"@type": "Person", "name": AUTHOR_NAME, "url": AUTHOR_URL}
     return {
         "@context": "https://schema.org",
         "@graph": [
+            _organization_node(),
             {
-                "@type": "TechArticle",
+                "@type": "Article",
                 "headline": title,
                 "description": description,
                 "url": url,
                 "mainEntityOfPage": url,
-                "image": OG_IMAGE_URL,
+                "image": {
+                    "@type": "ImageObject",
+                    "url": OG_IMAGE_URL,
+                    "width": 512,
+                    "height": 512,
+                },
+                "datePublished": MODIFIED_DATE,
+                "dateModified": MODIFIED_DATE,
                 "inLanguage": "en",
                 "license": LICENSE_URL,
                 "author": author,
+                "publisher": {"@id": f"{BASE_URL}/#organization"},
                 "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": f"{BASE_URL}/"},
             },
             {
@@ -233,6 +264,8 @@ def render_head(
             '<meta property="og:image:width" content="512">',
             '<meta property="og:image:height" content="512">',
             f'<meta property="og:image:alt" content="{OG_IMAGE_ALT}">',
+            f'<meta property="og:updated_time" content="{MODIFIED_ISO}">',
+            f'<meta property="article:modified_time" content="{MODIFIED_ISO}">',
             '<meta name="twitter:card" content="summary">',
             f'<meta name="twitter:title" content="{t}">',
             f'<meta name="twitter:description" content="{d}">',
